@@ -52,7 +52,7 @@ The English names Yogesh and Naina are rendered as complete vector wordmarks set
 
 Edit config.js, save and reload. Use YYYY-MM-DD for dates. The greeting, family details, story, closing, temple invocation, event titles, addresses and maps are editable. Both names appear together in a horizontal reveal. Edit welcomePrayer for the two languages of the guest opening. The illustrated couple, family and venue are artistic depictions.
 
-blessingHold and nameReveal control the reading pause and light animation in milliseconds. The default Banaras theme uses the earrings as the light sources. The alternate theme starts with Shiva and Parvati and uses floating diyas for the reveal. The mehndiSecret field controls the message after discovery.
+blessingHold and nameReveal control the reading pause and light animation in milliseconds. The default Banaras theme uses the earrings as the light sources. The alternate theme starts with Shiva and Parvati and uses floating diyas for the reveal. On the Mehndi page, either palm’s initial reveals the same heart. The initials come from the English names in `config.js`. Edit `mehndiSecret` in each language to change the three lines inside the heart. Separate lines with `\n` and use `{bride}` and `{groom}` for the configured names.
 
 scrollDuration controls wheel transitions in milliseconds, with a range of 1200–4200. Default 2200. Set motion to false to simplify transitions. Phone tilt needs a compatible browser. If a permission icon appears, tap it to allow tilt. The boat drifts without sensor input. Use boatDrift and boatTilt to control these settings separately.
 

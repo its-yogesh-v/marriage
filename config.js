@@ -60,7 +60,7 @@ window.WEDDING_CONFIG = {
     en: "Your presence and blessings would make our celebration truly special.",
     hi: "आपके आगमन और आशीर्वाद से हमारा यह शुभ अवसर और भी विशेष हो जाएगा।"
   },
-  mehndiSecret: { en: "His name, hidden in her hands.", hi: "उनकी मेहंदी में, उनका नाम।" },
+  mehndiSecret: { en: "His name on her palm.\nHer name on his.\nTwo hearts, one destiny.", hi: "{bride} की हथेली पर {groom},\n{groom} की हथेली पर {bride}।\nदो दिल, एक तक़दीर।" },
   blessingHold: 3200,  // time to read the blessing in milliseconds
   nameReveal: 3650,    // total travel and reveal time in milliseconds
   scrollDuration: 2200, // milliseconds per laptop transition
