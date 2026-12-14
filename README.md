@@ -1,0 +1,51 @@
+# Yogesh weds Naina
+
+Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest link builder](https://its-yogesh-v.github.io/marriage/#admin). Swipe up, scroll, use the arrow keys or tap the scroll cue to move between scenes. Tap the speaker for music.
+
+## Guest links
+
+[Krishna Thakur’s invitation](https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur)
+
+```text
+https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur
+```
+
+[English and Hindi example](https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur&guest_hindi=कृष्णा+ठाकुर&lang=en&theme=1)
+
+```text
+https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur&guest_hindi=कृष्णा+ठाकुर&lang=en&theme=1
+```
+
+All query parameters are optional. Start with `?`, join fields with `&` and use `+` for spaces.
+
+| Parameter | Example | What it controls |
+| --- | --- | --- |
+| `guest` | `Krishna+Thakur` | English name on the Ganesha greeting and the family welcome. |
+| `guest_hindi` | `कृष्णा+ठाकुर` | Hindi name when the guest switches to Hindi. |
+| `lang` | `en` or `hi` | Opening language. Otherwise the card uses the saved preference or the configured default. |
+| `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the optional greeting. Defaults to the theme in `config.js`. |
+| `whatsapp` | `91XXXXXXXXXX` | RSVP recipient for this link. Replace Xs with digits. Use 8–15 digits including the country code. |
+
+One name works in both languages. Omit both names for the generic invitation. The card adds “and family” automatically. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
+
+The WhatsApp field overrides the configured number. The default is blank, so omitting it opens the chat picker. Blank or invalid values also open the picker. Guests tap Send in WhatsApp. Anyone with the link can see the name and any number in it.
+
+Press **A** or append `#admin` to open the link builder. The older `#personalize` shortcut also works. Put shortcuts after any query parameters.
+
+## Invitation settings
+
+The English names Yogesh and Naina are rendered as complete vector wordmarks set in Runethia Regular by Sronstudio for this personal invitation. The font file is not distributed. Other spellings use the fallback typeface. Hindi lettering stays in Devanagari.
+
+Edit config.js, save and reload. Use YYYY-MM-DD for dates. The greeting, family details, story, closing, temple invocation, event titles, addresses and maps are editable. Both names appear together in a horizontal reveal. Edit welcomePrayer for the two languages of the guest opening. The illustrated couple, family and venue are artistic depictions.
+
+blessingHold and nameReveal control the reading pause and light animation in milliseconds. The default Banaras theme uses the earrings as the light sources. The alternate theme starts with Shiva and Parvati and uses floating diyas for the reveal. The mehndiSecret field controls the message after discovery.
+
+scrollDuration controls wheel transitions in milliseconds, with a range of 1200–4200. Default 2200. Set motion to false to simplify transitions. Phone tilt needs a compatible browser. If a permission icon appears, tap it to allow tilt. The boat drifts without sensor input. Use boatDrift and boatTilt to control these settings separately.
+
+## Audio and local testing
+
+The music settings in `config.js` assign an excerpt to each scene. The opening mantra plays on personalised links. Tap the speaker before scrolling to hear the first track. Some browsers require a tap to begin playback.
+
+For local testing, run `python3 -m http.server 8000` in the repository and open [the preview](http://localhost:8000/Preview.html). The HTTP server lets the invitation load its music. Use the standalone HTML export for an offline copy.
+
+For GitHub Pages, select **Deploy from a branch**, then **main** and **/(root)**. No build step is required.

@@ -1,0 +1,84 @@
+// Edit this file, save, then refresh index.html.
+// Use YYYY-MM-DD for dates. Weekdays and Hindi numerals are automatic.
+// Use \n for an intentional line break. Leave unknown times and venues blank.
+window.WEDDING_CONFIG = {
+  theme: 1,                  // 1 = Banaras, 2 = Shiv–Parvati
+  language: "en",            // "en" or "hi" on a first visit
+  whatsapp: "",              // Blank opens the chat picker. Any number added here is public.
+  groom: { en: "Yogesh", hi: "योगेश" },
+  bride: { en: "Naina", hi: "नैना" },
+  boatTilt: true,
+  boatDrift: true, // False for tilt-only movement
+  groomFamily: { en: "S/o Durga Prasad, Varanasi", hi: "सुपुत्र श्री दुर्गा प्रसाद, वाराणसी" },
+  brideFamily: { en: "D/o Surendra Sharma, Hajipur", hi: "सुपुत्री श्री सुरेन्द्र शर्मा, हाजीपुर" },
+  guest: { en: "", hi: "" }, // A guest name in the URL overrides this greeting.
+  wedding: {
+    date: "2027-04-25",
+    time: { en: "Night ceremony", hi: "रात्रि" },
+    city: { en: "Varanasi", hi: "वाराणसी" },
+    venue: { en: "Sanskriti Banquet\n& Lawn", hi: "संस्कृति बैंक्वेट\nएंड लॉन" },
+    address: { en: "Ring Road, Dandupur, Varanasi, Uttar Pradesh", hi: "रिंग रोड, दांदूपुर, वाराणसी, उत्तर प्रदेश" },
+    map: "https://maps.app.goo.gl/XPXGkpFxjd3Z4qbH9"
+  },
+  mehndi: {
+    name: { en: "Mehndi", hi: "मेहंदी" },
+    date: "2027-04-24",
+    tentative: false,
+    time: { en: "", hi: "" },
+    venue: { en: "At our family home", hi: "हमारे घर पर" },
+    map: ""
+  },
+  haldi: {
+    name: { en: "Haldi", hi: "हल्दी" },
+    date: "2027-04-23",
+    tentative: false,
+    time: { en: "", hi: "" },
+    venue: { en: "At home", hi: "निवास स्थान पर" },
+    map: ""
+  },
+  invitation: {
+    heading: { en: "The wedding of", hi: "शुभ विवाह" },
+    blessing: { en: "With the blessings of", hi: "शिव-पार्वती के आशीर्वाद से" },
+    title: { en: "Shiva & Parvati", hi: "सादर निमंत्रण" },
+    message: { en: "Please join us with your family in Kashi as we take our wedding vows.", hi: "काशी में हमारे विवाह के शुभ अवसर पर आप सपरिवार पधारें और हमें अपना आशीर्वाद दें।" },
+    festivities: { en: "Before the wedding", hi: "विवाह से पहले की रस्में" },
+    venue: { en: "Wedding venue", hi: "विवाह स्थल" },
+    rsvp: {
+      en: "Hi {groom} and {bride}! {guest}Confirming attendance for your wedding on {date} in {city}. Looking forward to celebrating with you!",
+      hi: "नमस्ते {groom} और {bride}! {guest}हम {date} को {city} में आपके विवाह में ज़रूर आएँगे। शुभकामनाएँ!"
+    }
+  },
+  welcomePrayer: { en: "॥ Shri Ganeshaya Namah ॥", hi: "॥ श्री गणेशाय नमः ॥" },
+  invocation: "॥ श्री गणेशाय नमः ॥",
+  story: {
+    from: { en: "Bengaluru", hi: "बेंगलुरु" },
+    to: { en: "Delhi", hi: "दिल्ली" },
+    request: {en: "It began with a simple request,\nacross two cities, miles apart.", hi: "एक छोटी सी पहल,\nदो शहरों के बीच अनगिनत बातें।"},
+    meeting: {en: "What seemed like a coincidence\nwas destiny writing our forever.", hi: "फिर एक मुलाकात,\nऔर तक़दीर ने लिख दी उम्र भर की कहानी।"}
+  },
+  greeting: {
+    en: "Your presence and blessings would make our celebration truly special.",
+    hi: "आपके आगमन और आशीर्वाद से हमारा यह शुभ अवसर और भी विशेष हो जाएगा।"
+  },
+  mehndiSecret: { en: "His name, hidden in her hands.", hi: "उनकी मेहंदी में, उनका नाम।" },
+  blessingHold: 3200,  // time to read the blessing in milliseconds
+  nameReveal: 3650,    // total travel and reveal time in milliseconds
+  scrollDuration: 2200, // milliseconds per laptop transition
+  personalWelcome: {
+    en: "Our families warmly welcome {guest} to Kashi for our wedding.",
+    hi: "काशी में हमारे विवाह पर {guest} का हार्दिक स्वागत है।"
+  },
+  closing: { en: "Our families welcome you to Kashi. Come bless us as we begin our life together.", hi: "काशी में आप सभी का हार्दिक स्वागत है। हमारे नए जीवन की शुरुआत पर अपना आशीर्वाद देने ज़रूर आइए।" },
+  motion: true,   // false uses simple scene changes
+  music: {
+    ganesha: "audio/ganesha.mp3",
+    banaras: "audio/tum-tak.mp3",
+    shiv: "audio/sundar-hain-shiv.mp3",
+    names: "audio/kesariya.mp3",
+    story: "audio/nazm.mp3",
+    haldi: "audio/navrai.mp3",
+    mehndi: "audio/mehendi.mp3",
+    venue: "audio/kudmayi.mp3",
+    closing: "audio/shubh.mp3"
+  }
+};
