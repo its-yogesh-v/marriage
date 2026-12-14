@@ -48,4 +48,4 @@ The music settings in `config.js` assign an excerpt to each scene. The opening m
 
 For local testing, run `python3 -m http.server 8000` in the repository and open [the preview](http://localhost:8000/Preview.html). The HTTP server lets the invitation load its music. Use the standalone HTML export for an offline copy.
 
-For GitHub Pages, select **Deploy from a branch**, then **main** and **/(root)**. No build step is required.
+GitHub Pages serves the root of `gh-pages`. Make edits on `main`, then fast-forward `gh-pages` to the reviewed commit to publish them. No local build step is required.
