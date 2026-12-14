@@ -4,33 +4,47 @@ Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest li
 
 ## Guest links
 
-[Krishna Thakur’s invitation](https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur)
+**[Short link for Pawan Thakur](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur)**
 
 ```text
-https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur
+https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur
 ```
 
-[English and Hindi example](https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur&guest_hindi=कृष्णा+ठाकुर&lang=en&theme=1)
+The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. Enter an override only if needed. The greeting, closing and WhatsApp reply use the same spelling.
+
+The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` stand for guest, Hindi spelling, language, theme and WhatsApp respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
+
+The builder and [preview](https://its-yogesh-v.github.io/marriage/Preview.html) start with Pawan Thakur. The base invitation stays generic.
+
+### Full query format
+
+[Pawan Thakur’s invitation](https://its-yogesh-v.github.io/marriage/?guest=Pawan+Thakur) · [Krishna Thakur’s invitation](https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur)
 
 ```text
-https://its-yogesh-v.github.io/marriage/?guest=Krishna+Thakur&guest_hindi=कृष्णा+ठाकुर&lang=en&theme=1
+https://its-yogesh-v.github.io/marriage/?guest=Pawan+Thakur
+```
+
+[English and Hindi example](https://its-yogesh-v.github.io/marriage/?guest=Pawan+Thakur&guest_hindi=पवन+ठाकुर&lang=en&theme=1)
+
+```text
+https://its-yogesh-v.github.io/marriage/?guest=Pawan+Thakur&guest_hindi=पवन+ठाकुर&lang=en&theme=1
 ```
 
 All query parameters are optional. Start with `?`, join fields with `&` and use `+` for spaces.
 
 | Parameter | Example | What it controls |
 | --- | --- | --- |
-| `guest` | `Krishna+Thakur` | English name on the Ganesha greeting and the family welcome. |
-| `guest_hindi` | `कृष्णा+ठाकुर` | Hindi name when the guest switches to Hindi. |
+| `guest` | `Pawan+Thakur` | English name on the Ganesha greeting and the family welcome. |
+| `guest_hindi` | `पवन+ठाकुर` | Optional correction to the suggested Hindi spelling. |
 | `lang` | `en` or `hi` | Opening language. Otherwise the card uses the saved preference or the configured default. |
 | `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the optional greeting. Defaults to the theme in `config.js`. |
 | `whatsapp` | `91XXXXXXXXXX` | RSVP recipient for this link. Replace Xs with digits. Use 8–15 digits including the country code. |
 
-One name works in both languages. Omit both names for the generic invitation. The card adds “and family” automatically. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
+With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card adds “and family” automatically. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
 
 The WhatsApp field overrides the configured number. The default is blank, so omitting it opens the chat picker. Blank or invalid values also open the picker. Guests tap Send in WhatsApp. Anyone with the link can see the name and any number in it.
 
-Press **A** or append `#admin` to open the link builder. The older `#personalize` shortcut also works. Put shortcuts after any query parameters.
+Press **A** or append `#admin` to open the link builder. The older `#personalize` shortcut also works. Put these shortcuts after any query parameters or open them on the base address.
 
 ## Invitation settings
 

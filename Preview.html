@@ -4,9 +4,14 @@
 </style>
 <form method="get" action="index.html">
 <small>Invitation preview</small><h1>Yogesh &amp; Naina</h1>
-<label>Guest name in English<input name="guest" value="Rahul Sharma" maxlength="90"></label>
-<label>नाम हिंदी में<input name="guest_hindi" value="राहुल शर्मा" maxlength="90"></label>
+<label>Guest name in English<input name="guest" value="Pawan Thakur" maxlength="90"></label>
+<label>हिंदी नाम (वैकल्पिक)<input name="guest_hindi" placeholder="स्वतः · वैकल्पिक" maxlength="90"></label>
 <label>WhatsApp recipient (optional, include country code)<input type="tel" inputmode="tel" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label><label>Opening language<select name="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
 <button>Preview invitation</button><a href="index.html">Continue without a guest name</a>
 <p style="font-size:14px">Anyone with this link can see the names and number.</p></form>
-<script>document.querySelector('form').addEventListener('submit',function(e){const n=this.elements.whatsapp;const digits=n.value.replace(/[+() -]/g,'');if(n.value.trim()&&!/^[1-9][0-9]{7,14}$/.test(digits)){e.preventDefault();n.setCustomValidity('Enter 8 to 15 digits, including the country code');n.reportValidity();n.oninput=()=>n.setCustomValidity('');return}n.value=digits;if(!digits)n.removeAttribute('name')});window.addEventListener('pageshow',()=>document.querySelector('input[type=tel]').name='whatsapp')</script></html>
+<script>document.querySelector('form').addEventListener('submit',function(e){const n=this.elements.whatsapp;const digits=n.value.replace(/[+() -]/g,'');if(n.value.trim()&&!/^[1-9][0-9]{7,14}$/.test(digits)){e.preventDefault();n.setCustomValidity('Enter 8 to 15 digits, including the country code');n.reportValidity();n.oninput=()=>n.setCustomValidity('');return}e.preventDefault();const q=new URLSearchParams(),f=this.elements;
+if(f.guest.value.trim())q.set('g',f.guest.value.trim());
+if(f.guest_hindi.value.trim())q.set('h',f.guest_hindi.value.trim());
+if(f.lang.value==='hi'||!q.size)q.set('l',f.lang.value);
+if(digits)q.set('w',digits);
+location.assign('index.html#'+q.toString());});</script></html>
