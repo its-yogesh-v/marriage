@@ -33,7 +33,7 @@ window.WEDDING_CONFIG = {
     date: "2027-04-23",
     tentative: false,
     time: { en: "", hi: "" },
-    venue: { en: "At home", hi: "निवास स्थान पर" },
+    venue: { en: "At our family home", hi: "हमारे घर पर" },
     map: ""
   },
   invitation: {
