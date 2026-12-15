@@ -8,6 +8,7 @@ window.WEDDING_CONFIG = {
   groom: { en: "Yogesh", hi: "योगेश" },
   bride: { en: "Naina", hi: "नैना" },
   boatTilt: true,
+  boatTiltStrength: 2, // multiplier for sensor-driven travel and rotation
   boatDrift: true, // False for tilt-only movement
   groomFamily: { en: "S/o Durga Prasad, Varanasi", hi: "सुपुत्र श्री दुर्गा प्रसाद, वाराणसी" },
   brideFamily: { en: "D/o Surendra Sharma, Hajipur", hi: "सुपुत्री श्री सुरेन्द्र शर्मा, हाजीपुर" },
@@ -61,7 +62,8 @@ window.WEDDING_CONFIG = {
     hi: "आपके आगमन और आशीर्वाद से हमारा यह शुभ अवसर और भी विशेष हो जाएगा।"
   },
   mehndiSecret: { en: "His name on her palm.\nHer name on his.\nTwo hearts, one destiny.", hi: "{bride} की हथेली पर {groom},\n{groom} की हथेली पर {bride}।\nदो दिल, एक तक़दीर।" },
-  blessingHold: 3200,  // time to read the blessing in milliseconds
+  autoScrollDelay: 10000, // milliseconds per scene until interaction, 0 disables
+  blessingHold: 5200,  // time to read the blessing in milliseconds
   nameReveal: 3650,    // total travel and reveal time in milliseconds
   scrollDuration: 2200, // milliseconds per laptop transition
   personalWelcome: {

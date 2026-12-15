@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- Set theme to 1 for Banaras or 2 for Shiv-Parvati. -->
 <script id="config" type="application/json">{}</script>
-<script src="config.js?v=b005ef73"></script>
+<script src="config.js?v=a7a88a83"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <script id="audioPack" type="application/json">{}</script>
@@ -1565,27 +1565,43 @@ function createHaldiRiver(){
 const haldiRiver=reduced?null:createHaldiRiver();
 
 river.append(boat);
+const tiltStrength=Number.isFinite(config.boatTiltStrength)?Math.max(0,config.boatTiltStrength):2;
 function tide(t){
  currents.forEach(render=>render(t));
  if(!river.parentElement.classList.contains('live'))return;
  const automatic=t-lastReading>1.3||!lastReading;
  lean+=((automatic?0:goal)-lean)*.07;
  const wave=automatic&&config.boatDrift!==false?1:0;
- const x=lean*.84+wave*.65*Math.sin(t*1.13),y=wave*(.84*Math.sin(t*1.94)+.065*Math.sin(t*3.2));
- boat.style.transform='translate('+x+'%,'+y+'%) rotate('+(lean*.67+wave*.55*Math.sin(t*1.75))+ 'deg) scale(1)'
+ const tilt=lean*tiltStrength;
+ const x=tilt*.84+wave*.65*Math.sin(t*1.13),y=wave*(.84*Math.sin(t*1.94)+.065*Math.sin(t*3.2));
+ boat.style.transform='translate('+x+'%,'+y+'%) rotate('+(tilt*.67+wave*.55*Math.sin(t*1.75))+ 'deg) scale(1)'
 }
 if(navigator.maxTouchPoints>0&&!reduced&&config.boatTilt!==false&&window.DeviceOrientationEvent){
  function sense(e){
-  if(!Number.isFinite(e.gamma)||!river.parentElement.classList.contains('live')){tiltBase=null;return}
+  if(!Number.isFinite(e.gamma))return;
+  if(tiltButton&&!tiltButton.hidden)tiltButton.hidden=true;
+  if(!river.parentElement.classList.contains('live')){tiltBase=null;return}
   if(tiltBase===null)tiltBase=e.gamma;
   if(Math.abs(e.gamma-tiltBase)>.65||lastReading)lastReading=performance.now()/1000;
   goal=2*clamp(.5+(e.gamma-tiltBase)/46)-1
  }
- const listen=()=>addEventListener('deviceorientation',sense);
+ // Start immediately when supported, including on a return visit with permission.
+ let tiltButton;
+ addEventListener('deviceorientation',sense);
  if(typeof DeviceOrientationEvent.requestPermission==='function'){
   river.parentElement.insertAdjacentHTML('beforeend','<button id="tilt" aria-label="Enable boat tilt / फ़ोन झुकाकर नाव हिलाएँ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(18 12 12)"/><path d="M5 5Q1 9 2 14M19 19Q23 15 22 10"/></svg></button>');
-  get('tilt').onclick=async function(){try{if(await DeviceOrientationEvent.requestPermission()==='granted')listen()}catch{}this.hidden=true}
- }else listen()
+  tiltButton=get('tilt');
+  tiltButton.onclick=async()=>{
+   try{
+    const permission=await DeviceOrientationEvent.requestPermission();
+    if(permission==='granted'){
+     removeEventListener('deviceorientation',sense);
+     addEventListener('deviceorientation',sense);
+    }
+    tiltButton.hidden=true;
+   }catch{} // Keep the control available if the browser needs a fresh tap.
+  }
+ }
 }
 function flags(t){
  for(const [x,y] of [[.13,.377],[.222,.439],[.294,.464],[.948,.419],[.742,.506]]){
@@ -1876,6 +1892,28 @@ function set(p){
 }
 // Seven chapter stops. The blessing holds for reading and proceeds straight into the names.
 let blockedUntil=0,joinTime=0,joinDuration=0,joining=false;
+// Auto-advance only after a full reading interval on a settled scene.
+// The blessing and the name reveal remain a single continuous chapter.
+const idleDelay=Number(config.autoScrollDelay??10000);
+let autoScroll=!reduced&&!builder.open&&Number.isFinite(idleDelay)&&idleDelay>0;
+let autoTimer;
+function stopAutoScroll(){
+ autoScroll=false;
+ clearTimeout(autoTimer);
+}
+function scheduleAutoScroll(){
+ clearTimeout(autoTimer);
+ if(!autoScroll||document.hidden||builder.open||joining||position!==selected||selected>=L)return;
+ autoTimer=setTimeout(()=>{
+  if(!autoScroll||document.hidden||builder.open||joining||dragging||position!==selected||selected>=L)return;
+  // No gesture here, so leave audio permission and playback to the guest.
+  tween(selected+1,scrollDuration());
+ },idleDelay);
+}
+for(const type of ['pointerdown','touchstart','wheel','keydown','click']){
+ window.addEventListener(type,stopAutoScroll,{capture:true,passive:true,once:true});
+}
+document.addEventListener('visibilitychange',scheduleAutoScroll);
 function cancelMotion(){
  cancelAnimationFrame(animation);joining=false;
 }
@@ -1891,6 +1929,7 @@ function unfoldBlessing(hold){
 function settleOn(dest){
  if(dest===1){unfoldBlessing(Math.max(0,Number(config.blessingHold)||0));return}
  set(dest);
+ scheduleAutoScroll();
 }
 function tween(dest,duration){
  if(builder.open)return;
@@ -1908,9 +1947,12 @@ function tween(dest,duration){
  }
  animation=requestAnimationFrame(move);
 }
+function scrollDuration(){
+ return Math.min(4200,Math.max(1200,Number(config.scrollDuration)||2200))
+}
 function jump(i){
  unlock();
- tween(i,Math.min(4200,Math.max(1200,Number(config.scrollDuration)||2200)))
+ tween(i,scrollDuration())
 }
 function advance(dir){
  if(position>=1&&position<=2){
@@ -1990,7 +2032,7 @@ stage.addEventListener('click',e=>{
  const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(selected===L){entry=performance.now();return}
  if(ids[selected]==='mehndi')return;
- if(position>=1&&position<=2){if(!joining)unfoldBlessing(950);return}
+ if(position>=1&&position<=2){if(!joining)unfoldBlessing(2950);return}
  burst(x,y,ids[selected]==='haldi',ids[selected]==='haldi'?24:12)
 });
 
@@ -2003,7 +2045,7 @@ function paint(time){
  if(joining&&time>=joinTime){
   const u=clamp((time-joinTime)/joinDuration);
   set(1+u);
-  if(u>=1){joining=false;glideStart=time}
+  if(u>=1){joining=false;glideStart=time;scheduleAutoScroll()}
  }
  if(!w)resize();ctx.clearRect(0,0,w,h);const t=time/1000,i=Math.floor(position),f=position-i,age=(time-entry)/1000;
  if(selected===3){
