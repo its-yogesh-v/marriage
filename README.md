@@ -102,7 +102,7 @@ The golden light travels from the floating diya to the crescent on Shiva’s hea
 
 Reduced motion disables tilt and automatic scene changes. Hiding the tab or opening the builder pauses playback. Music starts automatically where allowed. If the browser blocks audio, tap the invitation or the speaker. Muting lasts for the current visit.
 
-scrollDuration controls wheel transitions in milliseconds, with a range of 1200–4200. Default 2200. Set motion to false to simplify transitions. Phone tilt starts automatically on compatible phones. `boatTiltStrength` defaults to `2` for double the original travel and rotation. Set it to `1` for the original sensitivity. If a permission icon appears, tap it to allow tilt. The boat drifts without sensor input. Use boatDrift and boatTilt to control these settings separately.
+scrollDuration controls wheel transitions in milliseconds, with a range of 1200–4200. Default 2200. The Mehndi lights take 3650 ms at this setting and scale with scrollDuration up to 5200 ms. Scroll back to reverse the effect. Set motion to false to simplify transitions. Phone tilt starts automatically on compatible phones. `boatTiltStrength` defaults to `2` for double the original travel and rotation. Set it to `1` for the original sensitivity. If a permission icon appears, tap it to allow tilt. The boat drifts without sensor input. Use boatDrift and boatTilt to control these settings separately.
 
 ## Audio and local testing
 
