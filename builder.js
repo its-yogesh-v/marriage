@@ -2,25 +2,10 @@
 function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,params,defaultURL}){
  const el=id=>root.querySelector('#'+id);
  const choice=name=>root.querySelector('input[name="'+name+'"]:checked')?.value;
- const defaults={
-  groom:{haldi:config.haldi.date,mehndi:config.mehndi.date},
-  bride:{haldi:config.haldi.brideDate??'',mehndi:config.mehndi.brideDate??''}
- };
- const dates=JSON.parse(JSON.stringify(defaults));
  let side=['b','bride'].includes(params.get('side'))?'bride':'groom';
- const fields=['haldi','mehndi'];
  const status=el('hint'),out=el('shareLink'),bulk=el('bulk'),rows=el('rows'),list=el('guestList');
  let batch=[],revision=0;
  root.querySelector('[name=side][value='+side+']').checked=true;
- for(const event of fields){
-  const input=el(event+'Date');
-  if(params.has(event)){
-   input.value=params.get(event);
-   if(input.value)dates[side][event]=input.value;
-  }
-  input.max=config.wedding.date;
-  input.value=dates[side][event];
- }
  function selection(){
   const lang=choice('lang'),hi=lang==='hi',phone=el('linkPhone').value.trim(),recipient=waNumber(phone);
   const raw=el('baseUrl')?.value.trim()||defaultURL;
@@ -29,15 +14,12 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
    url=new URL(raw);
    if((url.protocol!=='https:'&&url.origin!==location.origin)||url.username||url.password)url=null;
   }catch{}
-  const d=dates[side];
   if(!url)throw Error('Enter the full published invitation URL.');
   if(phone&&!recipient)throw Error('Check the RSVP number or leave it blank.');
-  if(fields.some(k=>!d[k]||!el(k+'Date').validity.valid))throw Error('Choose both dates on or before the wedding.');
-  if(d.haldi>d.mehndi)throw Error('Choose Haldi on or before Mehndi. Both can be on the same day.');
   const names=(side==='bride'?[config.bride,config.groom]:[config.groom,config.bride]).map(n=>n[lang]||n.en);
   const theme=choice('theme')||String(config.theme);
   url.search='';url.hash='';
-  return {lang,hi,recipient,url,names,theme,side,dates:{...d}};
+  return {lang,hi,recipient,url,names,theme,side};
  }
  function invite(en,override,s){
   const q=new URLSearchParams(),auto=hindiName(en),hi=override||auto;
@@ -46,8 +28,6 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   if(s.lang!==config.language||!q.size)q.set('l',s.lang);
   if(s.theme!==String(config.theme))q.set('t',s.theme);
   if(s.side==='bride')q.set('s','b');
-  if(s.dates.haldi!==defaults[s.side].haldi)q.set('a',s.dates.haldi);
-  if(s.dates.mehndi!==defaults[s.side].mehndi)q.set('m',s.dates.mehndi);
   if(s.recipient)q.set('w',s.recipient);
   const url=new URL(s.url);url.hash=q.toString();
   const name=s.hi?hi||en:en||hi;
@@ -90,11 +70,7 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
  }
  root.addEventListener('input',e=>{
   if(e.target===el('sheet'))return;
-  if(e.target.name==='side'){
-   side=choice('side');
-   for(const k of fields)el(k+'Date').value=dates[side][k];
-  }
-  for(const k of fields)dates[side][k]=el(k+'Date').value;
+  if(e.target.name==='side')side=choice('side');
   if(e.target===list)revision++;
   if(!['englishName','hindiName'].includes(e.target.id))invalidate();
   update();
@@ -215,5 +191,5 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   a.download='wedding-'+side+'-invitations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
  };
  update();
- return {update,dates};
+ return {update};
 }

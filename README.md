@@ -11,7 +11,7 @@ Both builders start with **Groom**. Switching to **Bride** changes the order of 
 | [Yogesh weds Naina](https://its-yogesh-v.github.io/marriage/) | 23 April 2027 | 24 April 2027 |
 | [Naina weds Yogesh](https://its-yogesh-v.github.io/marriage/#s=b) | 24 April 2027 | 24 April 2027 |
 
-Change the two dates in the builder for one invitation or a batch. Switching sides retains each side’s edits while the builder is open. Haldi can be on the same day as Mehndi and always appears first. For site-wide defaults, edit `date` (groom) and `brideDate` (bride) under both `haldi` and `mehndi` in `config.js`. The full builder’s **Export settings** saves both schedules. Existing links without an explicit date follow the published defaults.
+Choose **Groom** or **Bride** once for a single invitation or a batch. Each side uses its fixed schedule from `config.js`. Haldi appears first even when both events fall on 24 April. Older links with custom dates now follow the selected family’s schedule.
 
 ## Guest links
 
@@ -25,7 +25,7 @@ The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hi
 
 Choose **English** or **हिंदी** under **Opening language** before sharing. **Copy link** copies the personalised URL. **Open link** opens it in a new tab and keeps your entries in the builder. Guests can switch languages at any time. The selection also sets the default language for exported files.
 
-The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` stand for guest, Hindi spelling, language, theme and WhatsApp respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. Use `s=b` for the bride, `a` for Haldi and `m` for Mehndi. [Pawan Thakur’s bride-side invitation in Hindi](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&l=hi&s=b) uses the bride’s default dates. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
+The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` stand for guest, Hindi spelling, language, theme and WhatsApp respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. Use `s=b` for the bride. [Pawan Thakur’s bride-side invitation in Hindi](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&l=hi&s=b) uses the bride’s dates. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
 
 The builder and [compact builder](https://its-yogesh-v.github.io/marriage/Preview.html) start with Pawan Thakur. The base invitation stays generic.
 
@@ -41,7 +41,7 @@ Pawan Thakur,पवन ठाकुर
 Krishna Thakur,कृष्ण ठाकुर
 ```
 
-Choose **Generate links** after pasting. Each row has Copy and WhatsApp actions. **Download CSV** saves the names, links and invitation messages. Changing the side, dates, language, theme or RSVP number clears the previous results. Generate them again to apply the changes. The guest list is processed locally. Keep the exported CSV private.
+Choose **Generate links** after pasting. Each row has Copy and WhatsApp actions. **Download CSV** saves the names, links and invitation messages. Changing the side, language, theme or RSVP number clears the previous results. Generate them again to apply the changes. The guest list is processed locally. Keep the exported CSV private.
 
 ### Full query format
 
@@ -65,8 +65,6 @@ All query parameters are optional. Start with `?`, join fields with `&` and use 
 | `guest_hindi` | `पवन+ठाकुर` | Optional correction to the suggested Hindi spelling. |
 | `lang` | `en` or `hi` | Opening language. Otherwise the card uses the saved preference or the configured default. |
 | `side` | `groom` or `bride` | Name order and ceremony schedule. Defaults to groom. |
-| `haldi` | `2027-04-23` | Haldi date for this link, in YYYY-MM-DD format. |
-| `mehndi` | `2027-04-24` | Mehndi date for this link, in YYYY-MM-DD format. |
 | `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the optional greeting. Defaults to the theme in `config.js`. |
 | `whatsapp` | `XXXXXXXXXX` | RSVP recipient for this link. Enter 10 digits for India (+91) or a full international number. |
 

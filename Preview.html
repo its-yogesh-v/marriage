@@ -19,9 +19,6 @@ input[name="guest_hindi"]::placeholder{color:#78405a;opacity:1}
 #copyFallback{width:100%;font:14px/1.4 system-ui}
 #status{font-size:15px;margin:0 0 10px}
 #status:empty{display:none}
-.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dates label{min-width:0;margin-top:0}
-.dates input{font:15px system-ui;min-width:0;max-width:100%;padding:9px 6px;min-height:44px;box-sizing:border-box}
 #builder #sideNames,#sideNames{margin:8px 0 12px;font:italic 17px Georgia,serif;color:#ffe6ad;text-align:center}
 #shareWhatsApp{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;background:#165846;color:#fff9db;border:1px solid #8eae87;padding:12px 5px}
 #bulk,details.exports{text-align:left;border-top:1px solid #edc47d66;margin-top:16px;padding-top:5px;min-width:0}
@@ -36,8 +33,6 @@ summary{cursor:pointer;padding:11px 0;font:600 16px/1.4 Georgia,serif;color:#f4d
 #rows button:last-child{background:transparent;color:#ffedbe;border:1px solid #f3c479}
 button:disabled{opacity:.5;cursor:default}
 #bulk textarea,#shareLink{font:15px/1.4 system-ui;width:100%;resize:vertical;padding:10px;box-sizing:border-box}
-#builder .dates input{color-scheme:dark}
-@media(max-width:360px){.dates{gap:6px}.dates input{font-size:13px}}
 
 body{padding:20px 0;background:radial-gradient(ellipse at top,#822337,#310418);font-size:16px}
 form{width:min(94vw,470px);min-width:0;padding:26px clamp(14px,6vw,31px);border-radius:14px}
@@ -53,7 +48,7 @@ small{font-size:10px;letter-spacing:.22em}
 #bulk{margin-bottom:12px}
 .openingLanguage{margin-top:13px}
 .openingLanguage legend{font-size:14px}
-</style><script src="config.js?v=9bfe9cfd"></script><script src="builder.js?v=e1561202"></script>
+</style><script src="config.js?v=9bfe9cfd"></script><script src="builder.js?v=0c223bdb"></script>
 <form autocomplete="off"><small>Invitation link builder</small><h1>Wedding invitations</h1>
 <fieldset class="openingLanguage">
 <legend>Opening language</legend>
@@ -69,10 +64,6 @@ small{font-size:10px;letter-spacing:.22em}
 </div>
 </fieldset>
 <p id="sideNames" aria-live="polite"></p>
-<div class="dates">
-<label>Haldi<input type="date" id="haldiDate" required></label>
-<label>Mehndi<input type="date" id="mehndiDate" required></label>
-</div>
 <label>Guest name in English<input id="englishName" name="guest" value="Pawan Thakur" autocomplete="off" maxlength="90"></label>
 <label>Guest name in Hindi<input id="hindiName" name="guest_hindi" lang="hi" aria-describedby="spelling" autocomplete="off" maxlength="90"></label>
 <p id="spelling" aria-live="polite"></p>
@@ -84,7 +75,7 @@ small{font-size:10px;letter-spacing:.22em}
 <p>Paste one guest per line, or choose a CSV or Excel (.xlsx) file. Use column A for names and column B for optional Hindi spellings.</p>
 <label>Guest list<textarea rows="4" id="guestList" placeholder="Pawan Thakur&#10;Krishna Thakur" autocomplete="off"></textarea></label>
 <label class="fileLabel">Import guest list<input type="file" accept=".csv,.xlsx,.txt,.tsv" id="sheet"></label>
-<p>All links use the side, dates, language and RSVP number above. Your list stays on this device.</p>
+<p>All links use the side, language and RSVP number above. Your list stays on this device.</p>
 <button type="button" id="generate">Generate links</button>
 <p role="status" id="bulkStatus"></p>
 <div id="bulkActions" hidden>

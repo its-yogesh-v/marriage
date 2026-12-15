@@ -719,9 +719,6 @@ main{width:100%;height:100%;box-shadow:none}
 }
 @keyframes hennaPulse{0%{scale:.4;opacity:0}28%{opacity:1}100%{scale:2.8;opacity:0}}
 
-.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dates label{min-width:0;margin-top:0}
-.dates input{font:15px system-ui;min-width:0;max-width:100%;padding:9px 6px;min-height:44px;box-sizing:border-box}
 #builder #sideNames,#sideNames{margin:8px 0 12px;font:italic 17px Georgia,serif;color:#ffe6ad;text-align:center}
 #shareWhatsApp{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;background:#165846;color:#fff9db;border:1px solid #8eae87;padding:12px 5px}
 #bulk,details.exports{text-align:left;border-top:1px solid #edc47d66;margin-top:16px;padding-top:5px;min-width:0}
@@ -736,8 +733,6 @@ summary{cursor:pointer;padding:11px 0;font:600 16px/1.4 Georgia,serif;color:#f4d
 #rows button:last-child{background:transparent;color:#ffedbe;border:1px solid #f3c479}
 button:disabled{opacity:.5;cursor:default}
 #bulk textarea,#shareLink{font:15px/1.4 system-ui;width:100%;resize:vertical;padding:10px;box-sizing:border-box}
-#builder .dates input{color-scheme:dark}
-@media(max-width:360px){.dates{gap:6px}.dates input{font-size:13px}}
 html[data-side=bride] #stage #blessing .scriptCover svg:first-child{width:17.95cqh}
 html[data-side=bride] #stage #blessing .scriptCover svg:last-child{width:19cqh}
 html[data-side=bride] #stage #names .signature:first-of-type:lang(en){height:16cqw}
@@ -865,10 +860,6 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 </div>
 </fieldset>
 <p id="sideNames" aria-live="polite"></p>
-<div class="dates">
-<label>Haldi<input type="date" id="haldiDate" required></label>
-<label>Mehndi<input type="date" id="mehndiDate" required></label>
-</div>
 <details class="exports"><summary>Export settings</summary>
 <label>WhatsApp for exports (optional, +91 by default)<input id="phone" placeholder="10 digits or +country code and number" inputmode="tel" type="tel" maxlength="24" autocomplete="off"></label>
 <button id="saveConfig">Download config.js</button><button id="download">Export standalone HTML</button>
@@ -886,7 +877,7 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 <p>Paste one guest per line, or choose a CSV or Excel (.xlsx) file. Use column A for names and column B for optional Hindi spellings.</p>
 <label>Guest list<textarea rows="4" id="guestList" placeholder="Pawan Thakur&#10;Krishna Thakur" autocomplete="off"></textarea></label>
 <label class="fileLabel">Import guest list<input type="file" accept=".csv,.xlsx,.txt,.tsv" id="sheet"></label>
-<p>All links use the side, dates, language and RSVP number above. Your list stays on this device.</p>
+<p>All links use the side, language and RSVP number above. Your list stays on this device.</p>
 <button type="button" id="generate">Generate links</button>
 <p role="status" id="bulkStatus"></p>
 <div id="bulkActions" hidden>
@@ -997,7 +988,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="builder.js?v=e1561202"></script>
+<script src="builder.js?v=0c223bdb"></script>
 <script>
 
 const siteTemplate='<!doctype html>\n'+'<html lang="en"><head>'+document.head.innerHTML+'</head><body>'+document.body.innerHTML+'</body></html>';
@@ -1034,8 +1025,8 @@ function linkParams(input){
 }
 const first=config.theme===2?'2':'1', opts=linkParams(location.search);
 // Compact links keep guest fields after # so preview requests get only the shared page.
-const compactFields={g:'guest',h:'guest_hindi',l:'lang',t:'theme',w:'whatsapp',s:'side',a:'haldi',m:'mehndi'};
-const shortHash=/^#[ghltwsam]=/.test(location.hash)?location.hash:'';
+const compactFields={g:'guest',h:'guest_hindi',l:'lang',t:'theme',w:'whatsapp',s:'side'};
+const shortHash=/^#[ghltws]=/.test(location.hash)?location.hash:'';
 if(shortHash){
  const fields=linkParams(shortHash.slice(1));
  for(const [key,name] of Object.entries(compactFields)){
@@ -1051,8 +1042,6 @@ document.documentElement.dataset.side=lead;
 // The ceremony order stays the same when both dates are identical.
 const events=['haldi','mehndi'];
 function eventDate(key){
- const date=opts.get(key);
- if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=details.date&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date)return date;
  return brideFirst?config[key].brideDate??config[key].date:config[key].date;
 }
 const ids=['blessing','kashi','names','story',...events,'venue','closing'];
@@ -1423,7 +1412,6 @@ builder.addEventListener('close',()=>{
 byId('localAdmin').onclick=()=>{location.hash='admin';openBuilder()};
 
 byId('download').onclick=async()=>{
- if(!validSchedules())return;
  const phone=waNumber(byId('phone').value);
  if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter 10 digits for India or a full international number.';byId('phone').focus();return}
  const newConfig=JSON.stringify(settings(phone)).replace(/</g,'\\u003c');
@@ -1445,7 +1433,7 @@ byId('download').onclick=async()=>{
 };
 window.addEventListener('hashchange',()=>{
  if(['#admin','#personalize'].includes(location.hash)){openBuilder();return}
- if((shortHash||/^#[ghltwsam]=/.test(location.hash))&&location.hash!==shortHash)location.reload();
+ if((shortHash||/^#[ghltws]=/.test(location.hash))&&location.hash!==shortHash)location.reload();
 });
 openBuilder();
 const textFor=(en,hi)=>document.documentElement.lang==='hi'?hi:en;
@@ -2712,21 +2700,10 @@ paintHandle=requestAnimationFrame(paint);
 
 new MutationObserver(refreshContact).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 refreshContact();
-function validSchedules(){
- for(const [side,d] of Object.entries(invitations.dates)){
-  if(!d.haldi||!d.mehndi||d.haldi>d.mehndi||d.mehndi>details.date){
-   byId('exportHint').textContent='Check the '+side+' dates before exporting. Haldi can be on the same day as Mehndi or earlier.';
-   return false;
-  }
- }
- return true;
-}
 function settings(phone){
- const {groom,bride}=invitations.dates;
- return {...config,haldi:{...config.haldi,date:groom.haldi,brideDate:bride.haldi},mehndi:{...config.mehndi,date:groom.mehndi,brideDate:bride.mehndi},theme:Number(chosenTheme()),whatsapp:phone,language:chosenLanguage()};
+ return {...config,theme:Number(chosenTheme()),whatsapp:phone,language:chosenLanguage()};
 }
 byId('saveConfig').onclick=()=>{
- if(!validSchedules())return;
  const phone=waNumber(byId('phone').value);
  if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter 10 digits for India or a full international number.';byId('phone').focus();return}
  const source='// 1 = Banaras, 2 = Shiv–Parvati. 10-digit WhatsApp numbers default to +91.\nwindow.WEDDING_CONFIG = '+JSON.stringify(settings(phone),null,2)+';\n';
