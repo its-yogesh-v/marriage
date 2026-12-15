@@ -11,6 +11,8 @@
 .openingLanguage input:checked+span{background:#f8d9a6;color:#39152a;box-shadow:0 1px 4px #0003}
 .openingLanguage input:focus-visible+span{outline:2px solid white;outline-offset:2px}
 @media(forced-colors:active){.openingLanguage input:checked+span{border:2px solid Highlight}}
+input[name="guest_hindi"]::placeholder{color:#78405a;opacity:1}
+#spelling{text-align:left;font:14px/1.45 system-ui;color:#ffdeaa;margin:6px 0 0;overflow-wrap:anywhere}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions button{padding:12px 4px;font-size:16px}
 #openLink{background:transparent;color:#ffebbd;border:1px solid #efc27a}
@@ -28,7 +30,8 @@
 </div>
 </fieldset>
 <label>Guest name in English<input name="guest" value="Pawan Thakur" maxlength="90"></label>
-<label>हिंदी नाम (वैकल्पिक)<input name="guest_hindi" placeholder="स्वतः · वैकल्पिक" maxlength="90"></label>
+<label>Guest name in Hindi<input name="guest_hindi" lang="hi" aria-describedby="spelling" autocomplete="off" maxlength="90"></label>
+<p id="spelling" aria-live="polite"></p>
 <label>WhatsApp recipient (optional, +91 by default)<input type="tel" inputmode="tel" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label>
 <div class="actions">
 <button type="submit" id="copyLink">Copy link</button>
@@ -38,6 +41,65 @@
 <p id="status" role="status"></p><a href="index.html">Continue without a guest name</a>
 <p style="font-size:14px">Anyone with this link can see the names and number.</p></form>
 <script>
+// Keep this standalone copy of the name helpers in sync with index.html.
+function clean(value){
+  return Array.from((value||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u202A-\u202E\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()).slice(0,90).join('');
+}
+// Indian English spellings often lose vowel length, retroflexion and silent a's.
+// Keep these common spellings local. The sender can always specify guest_hindi.
+const hindiName = (() => {
+ const known=new Map();
+ for(const item of `
+mr:श्री mrs:श्रीमती ms:सुश्री dr:डॉ prof:प्रो shri,sri,sh:श्री smt,shrimati:श्रीमती ji,jee:जी and:एवं family,parivar:परिवार saparivar:सपरिवार uncle:अंकल aunty,auntie:आंटी bhai:भाई bhaiya,bhaiyya:भैया didi:दीदी bhabhi:भाभी chacha:चाचा chachi:चाची mama:मामा mami:मामी
+pawan,pavan:पवन krishna,krishn,krishnaa:कृष्णा thakur:ठाकुर yogesh:योगेश naina:नैना vishwakarma,vishwakarmaa,vishvakarma:विश्वकर्मा sharma,sharmaa:शर्मा durga:दुर्गा prasad:प्रसाद surendra:सुरेन्द्र
+aakash,akash:आकाश aarav:आरव aarohi:आरोही aarti,arti:आरती aayush,ayush:आयुष aayushi,ayushi:आयुषी abhinav:अभिनव abhishek:अभिषेक aditi:अदिति aditya:आदित्य ajay:अजय akanksha,aakanksha:आकांक्षा akshay:अक्षय aman:अमन amit:अमित amita:अमिता amrit:अमृत anand:आनंद anjali:अंजलि ankit:अंकित ankita:अंकिता anil:अनिल anup,anoop:अनूप anita,aneeta:अनीता anisha:अनीशा anshul:अंशुल anshika:अंशिका anurag:अनुराग anushka:अनुष्का archana:अर्चना arjun:अर्जुन arun:अरुण asha:आशा ashish,ashishh,aashish:आशीष ashok:अशोक ayan:अयान
+bharat:भारत bhavna,bhawna:भावना chandan:चंदन chand:चंद chandra:चंद्र deepak,dipak:दीपक deepika,dipika:दीपिका dev:देव devi:देवी dhruv:ध्रुव dinesh:दिनेश divya:दिव्या ganesh:गणेश gaurav:गौरव gauri:गौरी geeta,gita:गीता gopal:गोपाल govind:गोविंद hari:हरि harsh:हर्ष harish:हरीश hema:हेमा himanshu:हिमांशु isha,eesha:ईशा
+jaya:जया jay,jai:जय jitendra:जितेंद्र jyoti:ज्योति kajal:काजल karan:करण kavita:कविता kiran:किरण komal:कोमल kunal:कुणाल lakshmi,laxmi:लक्ष्मी madhuri:माधुरी mahesh:महेश manish,maneesh:मनीष manisha:मनीषा manoj:मनोज maya:माया meena,mina:मीना mohan:मोहन mukesh:मुकेश
+nandini:नंदिनी neeraj,niraj:नीरज neha:नेहा nikhil:निखिल nitin:नितिन nisha:निशा pankaj:पंकज payal:पायल pooja,puja:पूजा praful:प्रफुल्ल pratap:प्रताप prateek,pratik:प्रतीक priti,preeti:प्रीति priya:प्रिया priyanka:प्रियंका radha:राधा rahul:राहुल raj:राज rajan:राजन rajat:रजत rajesh:राजेश rajendra:राजेंद्र ram:राम rama:रमा ramesh:रमेश rani:रानी ravi:रवि ravindra:रवींद्र rekha:रेखा rishi:ऋषि rishabh:ऋषभ rohan:रोहन rohit:रोहित rupesh,roopesh:रूपेश
+sachin:सचिन sakshi:साक्षी sandeep,sandip:संदीप sanjay:संजय sanjeev,sanjiv:संजीव santosh:संतोष sarita:सरिता seema,sima:सीमा shiv:शिव shivam:शिवम shivani:शिवानी shivansh:शिवांश shreya:श्रेया shruti:श्रुति shweta,sweta:श्वेता shubham:शुभम sneha:स्नेहा sonu:सोनू suman:सुमन sunil:सुनील sunita:सुनीता suresh:सुरेश swati:स्वाति tanvi:तन्वी uday:उदय uma:उमा varun:वरुण vijay:विजय vikas:विकास vikram:विक्रम vinay:विनय vinod:विनोद vishal:विशाल vivek:विवेक yash:यश
+agarwal,agrawal,aggarwal:अग्रवाल arora:अरोड़ा banerjee:बनर्जी bansal:बंसल bhatt,bhat:भट्ट chauhan,chouhan:चौहान chaudhary,choudhary,choudhury:चौधरी das:दास devi:देवी dubey:दुबे dubeyji:दुबे जी dwivedi:द्विवेदी ghosh:घोष goel,goyal:गोयल gupta:गुप्ता jain:जैन jha:झा joshi:जोशी kapoor,kapur:कपूर khan:खान kumar:कुमार kumari:कुमारी lal:लाल maurya:मौर्य mehta:मेहता mishra,misra:मिश्रा modi:मोदी mukherjee:मुखर्जी pandey,pande:पांडेय patel:पटेल patil:पाटिल prajapati:प्रजापति rai:राय rajput:राजपूत rao:राव reddy:रेड्डी roy:रॉय sah:साह sahu:साहू shah:शाह shukla:शुक्ला singh:सिंह singhal:सिंघल sinha:सिन्हा singhania:सिंघानिया soni:सोनी srivastava,shrivastava:श्रीवास्तव tiwari,tewari:तिवारी tripathi:त्रिपाठी varma,verma:वर्मा yadav:यादव
+ `.trim().split(/\s+/)){
+  const [forms,value]=item.split(':');
+  for(const form of forms.split(','))known.set(form,value);
+ }
+ const vowels={aa:['आ','ा'],ai:['ऐ','ै'],au:['औ','ौ'],ee:['ई','ी'],oo:['ऊ','ू'],ou:['औ','ौ'],a:['अ',''],i:['इ','ि'],u:['उ','ु'],e:['ए','े'],o:['ओ','ो']};
+ const consonants={chh:'छ',ksh:'क्ष',gya:'ज्ञ',sh:'श',ch:'च',kh:'ख',gh:'घ',jh:'झ',th:'थ',dh:'ध',ph:'फ',bh:'भ',ck:'क',b:'ब',c:'क',d:'द',f:'फ़',g:'ग',h:'ह',j:'ज',k:'क',l:'ल',m:'म',n:'न',p:'प',q:'क',r:'र',s:'स',t:'त',v:'व',w:'व',x:'क्स',y:'य',z:'ज़'};
+ const initials='ए बी सी डी ई एफ जी एच आई जे के एल एम एन ओ पी क्यू आर एस टी यू वी डब्ल्यू एक्स वाई ज़ेड'.split(' ');
+ const units=[...Object.keys(consonants),...Object.keys(vowels)].sort((a,b)=>b.length-a.length);
+ function word(token){
+  const s=token.toLowerCase();
+  if(known.has(s))return known.get(s);
+  if(s.length===1)return initials[s.charCodeAt(0)-97];
+  let out='',prev='';
+  for(let i=0;i<s.length;){
+   const key=units.find(k=>s.startsWith(k,i));
+   if(!key)return token;
+   i+=key.length;
+   const end=i===s.length;
+   if(vowels[key]){
+    const sound=end&&key==='a'?'aa':end&&key==='i'?'ee':key;
+    out+=vowels[sound][prev?1:0];prev='';
+   }else if((key==='n'||key==='m')&&out&&!prev&&/^[kgcjtdpb]/.test(s.slice(i))){
+    out+='ं';
+   }else{
+    if(prev&&(key===prev||/^[ryvwl]$/.test(key)||prev==='r'||(prev==='s'&&/^[tknp]$/.test(key))))out+='्';
+    out+=consonants[key];prev=key;
+   }
+  }
+  return out;
+ }
+ return text=>text.replace(/[A-Za-z]+/g,word).replace(/\s*&\s*/g,' एवं ').trim();
+})();
+
+function showHindiSuggestion(english,input,help){
+ const suggestion=hindiName(clean(english));
+ input.placeholder=suggestion||'हिंदी नाम';
+ help.textContent=clean(input.value)
+  ? (suggestion?'Clear this field to use '+suggestion+'.':'This name will appear in both languages.')
+  : (suggestion?'Type here to override the suggested Hindi name.':'Enter an English name for a suggestion or type a Hindi name here.');
+ return suggestion;
+}
+
 function waNumber(raw){
  const value=String(raw??'').replace(/[\s()-]/g,'');
  if(/^0?[1-9]\d{9}$/.test(value))return '91'+value.slice(-10);
@@ -47,7 +109,12 @@ function waNumber(raw){
 }
 const form=document.querySelector('form');
 const feedback=document.getElementById('status'),fallback=document.getElementById('copyFallback');
+function updateSuggestion(){
+ return showHindiSuggestion(form.elements.guest.value,form.elements.guest_hindi,document.getElementById('spelling'));
+}
+updateSuggestion();
 form.addEventListener('input',()=>{
+ updateSuggestion();
  form.elements.whatsapp.setCustomValidity('');
  feedback.textContent='';
  fallback.hidden=true;
@@ -61,8 +128,9 @@ form.addEventListener('submit',async e=>{
   return;
  }
  const q=new URLSearchParams();
- if(f.guest.value.trim())q.set('g',f.guest.value.trim());
- if(f.guest_hindi.value.trim())q.set('h',f.guest_hindi.value.trim());
+ const en=clean(f.guest.value),hi=clean(f.guest_hindi.value);
+ if(en)q.set('g',en);
+ if(hi&&hi!==hindiName(en))q.set('h',hi);
  if(f.lang.value==='hi'||!q.size)q.set('l',f.lang.value);
  if(digits)q.set('w',digits);
  const url=new URL(location.protocol==='file:'?'index.html':'./',location.href);

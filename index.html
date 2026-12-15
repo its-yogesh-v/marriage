@@ -600,7 +600,7 @@ main{width:100%;height:100%;box-shadow:none}
 #stage #names .signature span.handType{line-height:0}
 #stage #names .pairing p:lang(en){margin:1.85cqw 0 1.6cqw}
 #builder #spelling{margin:.5rem 0 1rem;font:500 15px/1.6 system-ui;color:#f0ddc5;overflow-wrap:anywhere}
-#builder #spelling bdi{color:#ffdf9a;font:500 18px/1.6 Kashi,serif}
+#builder #hindiName::placeholder{color:#ffe2a7;opacity:1}
 /* Position each hand at its own monogram, keeping the artwork proportional. */
 #stage #mehndi .palms{position:absolute;inset:0;pointer-events:none;z-index:1}
 #mehndi .palms i{
@@ -760,7 +760,7 @@ main{width:100%;height:100%;box-shadow:none}
 <p id="exportHint">Replace config.js beside index.html and refresh to apply your settings. Leave the number blank to let guests choose a WhatsApp chat. Adding a number makes it public. The export includes the theme, opening language and WhatsApp setting.</p>
 <div class="pair">
 <label>Guest name<input id="englishName" maxlength="90" placeholder="Pawan Thakur" autocomplete="off"></label>
-<label>Hindi spelling (override)<input id="hindiName" maxlength="90" placeholder="वैकल्पिक" autocomplete="off"></label>
+<label>Hindi name<input id="hindiName" lang="hi" aria-describedby="spelling" maxlength="90" autocomplete="off"></label>
 </div><p id="spelling" aria-live="polite"></p>
 <label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or +country code and number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
 <label>Personalised link<textarea readonly id="shareLink" rows="3"></textarea></label>
@@ -1117,6 +1117,15 @@ agarwal,agrawal,aggarwal:अग्रवाल arora:अरोड़ा banerjee
  return text=>text.replace(/[A-Za-z]+/g,word).replace(/\s*&\s*/g,' एवं ').trim();
 })();
 
+function showHindiSuggestion(english,input,help){
+ const suggestion=hindiName(clean(english));
+ input.placeholder=suggestion||'हिंदी नाम';
+ help.textContent=clean(input.value)
+  ? (suggestion?'Clear this field to use '+suggestion+'.':'This name will appear in both languages.')
+  : (suggestion?'Type here to override the suggested Hindi name.':'Enter an English name for a suggestion or type a Hindi name here.');
+ return suggestion;
+}
+
 const hasGuest=['guest','name','guest_hindi','guest_hi'].some(k=>params.has(k));
 const guest=clean(params.get('guest')) || clean(params.get('name')) || (hasGuest?'':clean(config.guest?.en));
 const overrideHi=clean(params.get('guest_hindi'))||clean(params.get('guest_hi')) || (hasGuest?'':clean(config.guest?.hi));
@@ -1242,11 +1251,7 @@ function makeLink(){
  const q=new URLSearchParams();
  const en=clean(byId('englishName').value),hi=clean(byId('hindiName').value);
  const rawPhone=byId('linkPhone').value.trim(),recipient=waNumber(rawPhone);
- const auto=hindiName(en),message=byId('spelling');
- message.textContent=hi?'Hindi greeting · ':auto?'Suggested Hindi · ':'Enter a guest name to see its suggested Hindi spelling.';
- if(hi||auto){
-  const name=document.createElement('bdi');name.lang='hi';name.textContent=hi||auto;message.append(name);
- }
+ const auto=showHindiSuggestion(en,byId('hindiName'),byId('spelling'));
  if(recipient)q.set('whatsapp',recipient);
  if(en)q.set('guest',en);
  if(hi&&hi!==auto)q.set('guest_hindi',hi);

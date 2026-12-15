@@ -10,7 +10,7 @@ Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest li
 https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur
 ```
 
-The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. Enter an override only if needed. The greeting, closing and WhatsApp reply use the same spelling.
+The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. The Hindi field shows the suggested spelling as you type. Type your own spelling to override it, or clear the field to restore the suggestion. The greeting, closing and WhatsApp reply use the same spelling.
 
 Choose **English** or **हिंदी** under **Opening language** before sharing. **Copy link** copies the personalised URL. **Open link** opens it in a new tab and keeps your entries in the builder. Guests can switch languages at any time. The selection also sets the default language for exported files.
 
