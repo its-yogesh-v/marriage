@@ -12,11 +12,11 @@ https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur
 
 The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. Enter an override only if needed. The greeting, closing and WhatsApp reply use the same spelling.
 
-Choose **English** or **हिंदी** under **Opening language** before you preview or copy a link. Guests can switch languages at any time. The selection also sets the default language for exported files.
+Choose **English** or **हिंदी** under **Opening language** before sharing. **Copy link** copies the personalised URL. **Open link** opens it in a new tab and keeps your entries in the builder. Guests can switch languages at any time. The selection also sets the default language for exported files.
 
 The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` stand for guest, Hindi spelling, language, theme and WhatsApp respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
 
-The builder and [preview](https://its-yogesh-v.github.io/marriage/Preview.html) start with Pawan Thakur. The base invitation stays generic.
+The builder and [compact builder](https://its-yogesh-v.github.io/marriage/Preview.html) start with Pawan Thakur. The base invitation stays generic.
 
 ### Full query format
 
@@ -44,7 +44,7 @@ All query parameters are optional. Start with `?`, join fields with `&` and use 
 
 With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card adds “and family” automatically. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
 
-The link builder, preview, `whatsapp` query, `w` shortcut and `config.js` add **+91** to a local 10-digit number. A number that already includes 91 and the 10 local digits keeps its prefix. For another country, include the leading `+` (encoded as `%2B` in a URL).
+Both link builders, `whatsapp` query, `w` shortcut and `config.js` add **+91** to a local 10-digit number. A number that already includes 91 and the 10 local digits keeps its prefix. For another country, include the leading `+` (encoded as `%2B` in a URL).
 
 The WhatsApp field overrides the configured number. The default is blank, so omitting it opens the chat picker. Blank or invalid values also open the picker. Guests tap Send in WhatsApp. Anyone with the link can see the name and any number in it.
 
@@ -66,6 +66,6 @@ scrollDuration controls wheel transitions in milliseconds, with a range of 1200�
 
 The music settings in `config.js` assign an excerpt to each scene. The opening mantra plays on personalised links. Tap the speaker before scrolling to hear the first track. Some browsers require a tap to begin playback.
 
-For local testing, run `python3 -m http.server 8000` in the repository and open [the preview](http://localhost:8000/Preview.html). The HTTP server lets the invitation load its music. Use the standalone HTML export for an offline copy.
+For local testing, run `python3 -m http.server 8000` in the repository and open [the compact builder](http://localhost:8000/Preview.html). The HTTP server lets the invitation load its music. Use the standalone HTML export for an offline copy.
 
 GitHub Pages serves the root of `gh-pages`. Make edits on `main`, then fast-forward `gh-pages` to the reviewed commit to publish them. No local build step is required.

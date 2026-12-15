@@ -765,7 +765,7 @@ main{width:100%;height:100%;box-shadow:none}
 <label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or +country code and number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
 <label>Personalised link<textarea readonly id="shareLink" rows="3"></textarea></label>
 <p id="hint" role="status"></p>
-<div class="tools"><button id="previewLink">Preview</button><button id="copyLink">Copy link</button></div>
+<div class="tools"><button type="button" id="copyLink">Copy link</button><button type="button" id="openLink">Open link</button></div>
 </dialog>
 <button id="localAdmin" hidden>Invitation settings</button>
 <!-- Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
@@ -1264,12 +1264,12 @@ function makeLink(){
  const suffix=short.size?'#'+short.toString():'';
  if(url){url.search='';url.hash=suffix}
  out.value=url?url.href:suffix;
- hint.textContent=url?'Anyone with the link can see the guest name.':'Preview locally, or enter the published address to create a full link. The guest name is visible in the URL.';
+ hint.textContent=url?'Anyone with the link can see the guest name.':'Open locally, or enter the published address to create a full link. The guest name is visible in the URL.';
  if(rawPhone&&!recipient){
   hint.textContent='Enter 10 digits for India or a full international number, or leave blank to choose a chat.';
   out.value='';
  }else if(recipient)hint.textContent='The guest and recipient number are visible to everyone who has this link.';
- byId('copyLink').disabled=byId('previewLink').disabled=!!rawPhone&&!recipient;
+ byId('copyLink').disabled=byId('openLink').disabled=!!rawPhone&&!recipient;
  return q;
 }
 function openBuilder(){
@@ -1308,13 +1308,14 @@ byId('download').onclick=async()=>{
  setTimeout(()=>URL.revokeObjectURL(objectURL),30000);
  byId('exportHint').textContent='Exported index.html with theme '+chosenTheme()+'. It includes the invitation details and music.';
 };
-byId('previewLink').onclick=()=>{
+byId('openLink').onclick=()=>{
  makeLink();if(!out.value)return;
- const u=new URL(location.href);u.search='';u.hash=new URL(out.value,location.href).hash;
- if(u.href===location.href||(!location.search&&u.hash===shortHash)){location.replace(u.href);location.reload()}else location.assign(u.href);
+ const u=new URL(out.value,location.href);
+ u.search='';
+ window.open(u.href,'_blank','noopener,noreferrer');
 };
 byId('copyLink').onclick=async()=>{
- makeLink();
+ makeLink();if(!out.value)return;
  try{await navigator.clipboard.writeText(out.value);hint.textContent=out.value.startsWith('#')?'Link suffix copied.':'Link copied.'}
  catch{out.focus();out.select();hint.textContent='Select Copy to copy the highlighted link.'}
 };

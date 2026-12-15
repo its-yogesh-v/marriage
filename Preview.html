@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yogesh and Naina · Preview</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yogesh and Naina · Link builder</title>
 <style>
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#8d2730,#39051a);min-height:100svh;margin:0;display:grid;place-items:center;color:#ffebbd;font:17px/1.5 Georgia,serif}form{width:min(92vw,430px);text-align:center;box-shadow:inset 0 0 0 5px #560f1d,inset 0 0 0 6px #d5aa63,0 14px 44px #16010a66;border:1px solid #edc785;padding:34px;background:#560f1d}h1{font-weight:400;font-size:2rem;margin:.45em auto}label{text-align:left;display:block;margin-top:16px}input,button,select{display:block;background:#fff2db;color:#50132b;padding:.7em;width:100%;border:none;border-radius:6px;font:inherit;margin-top:4px}button{background:#efc27a;margin:24px 0 12px;cursor:pointer;font-weight:bold}a{color:inherit;font-size:15px}small{display:block;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
 
@@ -11,9 +11,15 @@
 .openingLanguage input:checked+span{background:#f8d9a6;color:#39152a;box-shadow:0 1px 4px #0003}
 .openingLanguage input:focus-visible+span{outline:2px solid white;outline-offset:2px}
 @media(forced-colors:active){.openingLanguage input:checked+span{border:2px solid Highlight}}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button{padding:12px 4px;font-size:16px}
+#openLink{background:transparent;color:#ffebbd;border:1px solid #efc27a}
+#copyFallback{width:100%;font:14px/1.4 system-ui}
+#status{font-size:15px;margin:0 0 10px}
+#status:empty{display:none}
 </style>
 <form method="get" action="index.html">
-<small>Invitation preview</small><h1>Yogesh &amp; Naina</h1>
+<small>Invitation link builder</small><h1>Yogesh &amp; Naina</h1>
 <fieldset class="openingLanguage">
 <legend>Opening language</legend>
 <div>
@@ -24,7 +30,12 @@
 <label>Guest name in English<input name="guest" value="Pawan Thakur" maxlength="90"></label>
 <label>हिंदी नाम (वैकल्पिक)<input name="guest_hindi" placeholder="स्वतः · वैकल्पिक" maxlength="90"></label>
 <label>WhatsApp recipient (optional, +91 by default)<input type="tel" inputmode="tel" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label>
-<button>Preview invitation</button><a href="index.html">Continue without a guest name</a>
+<div class="actions">
+<button type="submit" id="copyLink">Copy link</button>
+<button type="submit" id="openLink">Open link</button>
+</div>
+<textarea id="copyFallback" aria-label="Personalised link" readonly hidden rows="3"></textarea>
+<p id="status" role="status"></p><a href="index.html">Continue without a guest name</a>
 <p style="font-size:14px">Anyone with this link can see the names and number.</p></form>
 <script>
 function waNumber(raw){
@@ -34,9 +45,42 @@ function waNumber(raw){
  // Keep the + on a ten-digit international number so a second pass won't add 91.
  return value.startsWith('+')&&value.length===11?value:value.replace(/^\+/,'');
 }
-document.querySelector('form').addEventListener('submit',function(e){const n=this.elements.whatsapp;const digits=waNumber(n.value);if(n.value.trim()&&!digits){e.preventDefault();n.setCustomValidity('Enter 10 digits for India or a full international number.');n.reportValidity();n.oninput=()=>n.setCustomValidity('');return}e.preventDefault();const q=new URLSearchParams(),f=this.elements;
-if(f.guest.value.trim())q.set('g',f.guest.value.trim());
-if(f.guest_hindi.value.trim())q.set('h',f.guest_hindi.value.trim());
-if(f.lang.value==='hi'||!q.size)q.set('l',f.lang.value);
-if(digits)q.set('w',digits);
-location.assign('index.html#'+q.toString());});</script></html>
+const form=document.querySelector('form');
+const feedback=document.getElementById('status'),fallback=document.getElementById('copyFallback');
+form.addEventListener('input',()=>{
+ form.elements.whatsapp.setCustomValidity('');
+ feedback.textContent='';
+ fallback.hidden=true;
+});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=form.elements,n=f.whatsapp,digits=waNumber(n.value);
+ if(n.value.trim()&&!digits){
+  n.setCustomValidity('Enter 10 digits for India or a full international number.');
+  n.reportValidity();
+  return;
+ }
+ const q=new URLSearchParams();
+ if(f.guest.value.trim())q.set('g',f.guest.value.trim());
+ if(f.guest_hindi.value.trim())q.set('h',f.guest_hindi.value.trim());
+ if(f.lang.value==='hi'||!q.size)q.set('l',f.lang.value);
+ if(digits)q.set('w',digits);
+ const url=new URL(location.protocol==='file:'?'index.html':'./',location.href);
+ url.hash=q.toString();
+ if(e.submitter?.id==='openLink'){
+  window.open(url.href,'_blank','noopener,noreferrer');
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(url.href);
+  fallback.hidden=true;
+  feedback.textContent='Link copied.';
+ }catch{
+  fallback.value=url.href;
+  fallback.hidden=false;
+  fallback.focus();
+  fallback.select();
+  feedback.textContent='Select Copy to copy the highlighted link.';
+ }
+});
+</script></html>
