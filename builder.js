@@ -62,7 +62,15 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
    out.value=item.url;
    status.textContent=s.recipient?'Anyone with this link can see the guest name and RSVP number.':'Anyone with this link can see the guest name.';
   }catch(e){out.value='';status.textContent=e.message}
-  for(const id of ['copyLink','openLink','shareWhatsApp','generate'])el(id).disabled=!item;
+  const openLink=el('openLink');
+  if(item){
+   openLink.href=item.url;
+   openLink.removeAttribute('aria-disabled');
+  }else{
+   openLink.removeAttribute('href');
+   openLink.setAttribute('aria-disabled','true');
+  }
+  for(const id of ['copyLink','shareWhatsApp','generate'])el(id).disabled=!item;
   return item;
  }
  function invalidate(){
@@ -77,7 +85,6 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
  });
  root.addEventListener('submit',e=>e.preventDefault());
  el('copyLink').onclick=()=>{const item=update();if(item)copy(item,status)};
- el('openLink').onclick=()=>{const item=update();if(item)window.open(item.url,'_blank','noopener,noreferrer')};
  el('shareWhatsApp').onclick=()=>{const item=update();if(item)share(item)};
  // Accept a plain list, a quoted CSV, or two columns pasted from a spreadsheet.
  function parse(text){

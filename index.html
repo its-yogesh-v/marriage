@@ -126,8 +126,8 @@ dialog::backdrop{background:#050b1cd9}
 dialog h2{font:36px/1.1 Cormorant,Georgia;margin:0 0 14px}
 dialog label{display:block;margin-top:12px;font:14px/1.4 system-ui}
 dialog input,dialog select,dialog textarea{display:block;margin-top:4px;width:100%;color:#fff;background:#112848;border:1px solid #be9a66;border-radius:8px;padding:9px;font:16px/1.35 system-ui}
-dialog button{font:600 15px system-ui;cursor:pointer;border-radius:24px;padding:11px 17px;border:1px solid #edc98e;background:#f8d9a6;color:#122342}
-dialog button+button{background:transparent;color:#ffdfad}
+dialog button,dialog #openLink{font:600 15px system-ui;cursor:pointer;border-radius:24px;padding:11px 17px;border:1px solid #edc98e;background:#f8d9a6;color:#122342}
+dialog button+button,dialog #openLink{background:transparent;color:#ffdfad}
 dialog p{font:14px/1.4 system-ui;color:#f0ddc5;margin:12px 0}
 
 html[data-theme="1"] #blessing{background-position:.23% center;color:#690c21}
@@ -168,12 +168,12 @@ html[data-theme="1"] #blessing.long .guest{font-size:3.8cqw}
 @media(forced-colors:active){.openingLanguage input:checked+span{border:2px solid Highlight}}
 #builder .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #builder .pair label{min-width:0}
-#builder button{font-size:14px}
+#builder button,#builder #openLink{font-size:14px}
 #builder #dismiss{font-size:26px}
 #builder #download{display:block;width:100%;background:transparent;border-color:#b99a64;color:#ffe1a0;margin-top:12px}
 #builder p{font-size:14px;line-height:1.3;margin:9px 0}
 #builder .tools{display:flex;gap:10px}
-.tools button{flex:1}
+.tools button,.tools #openLink{flex:1}
 #localAdmin{margin:20px auto;display:block;color:#ffdfa8;background:#221328;border:1px solid #af915f;border-radius:25px;font:16px system-ui;padding:12px 18px;cursor:pointer}
 html{--w:min(100vw,56svh,510px)}
 @media(max-width:540px) and (orientation:portrait){html{--w:100vw}section{min-height:167cqw;max-height:238cqw}}
@@ -730,7 +730,9 @@ summary{cursor:pointer;padding:11px 0;font:600 16px/1.4 Georgia,serif;color:#f4d
 #rows span{min-width:0;flex:1;overflow-wrap:anywhere;font:15px/1.4 system-ui}
 #rows button{margin:0;width:auto;font:13px system-ui;padding:8px 9px}
 #rows button:last-child{background:transparent;color:#ffedbe;border:1px solid #f3c479}
-button:disabled{opacity:.5;cursor:default}
+#openLink{display:flex;align-items:center;justify-content:center;text-decoration:none}
+#openLink::after{content:"";width:.76em;height:.76em;margin-left:.44em;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,86% 85%,86% 24%,10% 100%,0 90%,76% 14%,15% 14%)}
+button:disabled,#openLink[aria-disabled=true]{opacity:.5;cursor:default}
 #bulk textarea,#shareLink{font:15px/1.4 system-ui;width:100%;resize:vertical;padding:10px;box-sizing:border-box}
 html[data-side=bride] #stage #blessing .scriptCover svg:first-child{width:17.95cqh}
 html[data-side=bride] #stage #blessing .scriptCover svg:last-child{width:19cqh}
@@ -856,7 +858,7 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 </div><p id="spelling" aria-live="polite"></p>
 <label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or +country code and number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
 <label>Personalised link<textarea readonly id="shareLink" rows="3"></textarea></label>
-<div class="tools"><button type="button" id="copyLink">Copy link</button><button type="button" id="openLink">Open link</button></div><button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
+<div class="tools"><button type="button" id="copyLink">Copy link</button><a id="openLink" target="_blank" rel="noopener noreferrer" title="Open invitation in a new tab">Open link</a></div><button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
 <p id="hint" role="status"></p>
 <details id="bulk">
 <summary>Bulk invitations</summary>
@@ -974,7 +976,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="builder.js?v=0c223bdb"></script>
+<script src="builder.js?v=f3e689d6"></script>
 <script>
 
 const siteTemplate='<!doctype html>\n'+'<html lang="en"><head>'+document.head.innerHTML+'</head><body>'+document.body.innerHTML+'</body></html>';
