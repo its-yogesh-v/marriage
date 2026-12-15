@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- Set theme to 1 for Banaras or 2 for Shiv-Parvati. -->
 <script id="config" type="application/json">{}</script>
-<script src="config.js?v=9b57f40a"></script>
+<script src="config.js?v=9bfe9cfd"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <script id="audioPack" type="application/json">{}</script>
@@ -433,8 +433,8 @@ main{width:100%;height:100%;box-shadow:none}
 #nudge.start:lang(hi){font-size:10px}
 #nudge.start:before{inset:0 -10%}
 #stage .boat{position:absolute;inset:0;background:inherit;transform-origin:46% 73%;clip-path:polygon(0 73%,23% 71%,29% 69%,39% 59%,45% 58%,49% 59%,51% 63%,59% 61%,56% 57%,58% 55%,65% 55%,68% 57%,66% 61%,72% 63%,74% 70%,89% 68%,93% 66.5%,94% 69%,85% 77%,70% 80%,0 82%)}
-#tilt{position:absolute;top:10%;left:3%;color:#740929;background:#fff0c98a;border:1px solid currentColor;border-radius:50%;width:34px;height:34px;cursor:pointer;padding:6px}
-#tilt svg{width:100%;height:100%}
+#tilt,#nameTilt{position:absolute;top:10%;left:3%;color:#740929;background:#fff0c98a;border:1px solid currentColor;border-radius:50%;width:34px;height:34px;cursor:pointer;padding:6px}
+#tilt svg,#nameTilt svg{width:100%;height:100%}
 #stage .embers .lamp{width:12cqw;scale:1;animation:none}
 #stage .lamp:after{transform-origin:bottom;transform:rotate(5deg);border-radius:60% 40% 50% 50%;height:28%}
 #stage .embers .crown{width:12cqw}
@@ -445,7 +445,7 @@ main{width:100%;height:100%;box-shadow:none}
 @keyframes flame{0%{transform:skewX(4deg) scaleY(.86)}40%{transform:skewX(-10deg) scaleY(1.12)}70%{transform:skewX(-4deg) scaleY(.91)}100%{transform:skewX(6deg)}}
 }
 #stage.still *{animation:none!important}
-#nudge.start:lang(hi){left:86%;letter-spacing:0}#stage #tilt{z-index:3}
+#nudge.start:lang(hi){left:86%;letter-spacing:0}#stage #tilt,#stage #nameTilt{z-index:3}
 #stage #names .copy{top:21.5%;height:54%}
 #names .signature{position:relative;display:grid;place-items:center;margin:auto;width:100%;font-size:12cqw;max-height:19cqw;line-height:1.38}
 .signature svg{width:50cqw;max-height:20cqw;overflow:visible;display:block}
@@ -710,7 +710,7 @@ main{width:100%;height:100%;box-shadow:none}
 }
 @media(orientation:landscape) and (max-height:520px){#stage #replay{scale:.7;transform-origin:top center}}
 #stage #replay:hover{background:#69142a}
-#stage #venue .kicker{letter-spacing:.12em}
+#stage #venue .kicker{letter-spacing:.12em;white-space:pre-line;line-height:1.38}
 #stage #venue .kicker:lang(hi){letter-spacing:normal}
 #stage .live .palmMark.lit:after{
  content:"";position:absolute;width:38%;aspect-ratio:1;border-radius:50%;opacity:0;
@@ -719,8 +719,58 @@ main{width:100%;height:100%;box-shadow:none}
 }
 @keyframes hennaPulse{0%{scale:.4;opacity:0}28%{opacity:1}100%{scale:2.8;opacity:0}}
 
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dates label{min-width:0;margin-top:0}
+.dates input{font:15px system-ui;min-width:0;max-width:100%;padding:9px 6px;min-height:44px;box-sizing:border-box}
+#builder #sideNames,#sideNames{margin:8px 0 12px;font:italic 17px Georgia,serif;color:#ffe6ad;text-align:center}
+#shareWhatsApp{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;background:#165846;color:#fff9db;border:1px solid #8eae87;padding:12px 5px}
+#bulk,details.exports{text-align:left;border-top:1px solid #edc47d66;margin-top:16px;padding-top:5px;min-width:0}
+summary{cursor:pointer;padding:11px 0;font:600 16px/1.4 Georgia,serif;color:#f4d299}
+#bulk p,#hint,#spelling{font:14px/1.45 system-ui;overflow-wrap:anywhere}
+#bulk input[type=file]{font:13px system-ui;max-width:100%;padding:9px}
+#bulk button{margin:8px 0 0;font-size:15px;width:100%;cursor:pointer}
+#rows{max-height:38vh;overflow:auto;overscroll-behavior:contain;margin-top:10px}
+#rows>div{display:flex;gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid #edc47d55}
+#rows span{min-width:0;flex:1;overflow-wrap:anywhere;font:15px/1.4 system-ui}
+#rows button{margin:0;width:auto;font:13px system-ui;padding:8px 9px}
+#rows button:last-child{background:transparent;color:#ffedbe;border:1px solid #f3c479}
+button:disabled{opacity:.5;cursor:default}
+#bulk textarea,#shareLink{font:15px/1.4 system-ui;width:100%;resize:vertical;padding:10px;box-sizing:border-box}
+#builder .dates input{color-scheme:dark}
+@media(max-width:360px){.dates{gap:6px}.dates input{font-size:13px}}
+html[data-side=bride] #stage #blessing .scriptCover svg:first-child{width:17.95cqh}
+html[data-side=bride] #stage #blessing .scriptCover svg:last-child{width:19cqh}
+html[data-side=bride] #stage #names .signature:first-of-type:lang(en){height:16cqw}
+html[data-side=bride] #stage #names .signature:last-of-type:lang(en){height:22cqw}
+html[data-side=bride] #stage #names .signature:first-of-type span.handType{width:49.13cqw}
+html[data-side=bride] #stage #names .signature:last-of-type span.handType{width:52cqw}
+html[data-side=bride] #stage #names .signature:first-of-type span{color:#771834}
+html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
+#stage.paused *,#stage.paused *:before,#stage.paused *:after{animation-play-state:paused!important}
+#stage #film{display:flex;align-items:center;justify-content:center;gap:6px;position:absolute;top:max(1.8%,env(safe-area-inset-top));z-index:6;left:50%;translate:-50% 0;cursor:pointer;min-height:44px;border-radius:25px;padding:6px 13px;border:1px solid #ffe4ae;background:#590e22f2;color:#ffe7ad;font:500 14px/1.2 system-ui;white-space:nowrap;box-shadow:0 1px 6px #68141933}
+#film svg{width:14px;height:14px;fill:currentColor}
+#film[data-state=playing] .playIcon,#film:not([data-state=playing]) .pauseIcon{display:none}
+@container (max-width:355px){
+ #stage #film{width:44px;padding:0}
+ #film span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(orientation:landscape) and (max-height:520px){#stage #film{scale:.7;transform-origin:top center}}
+#stage #film.nearSound{left:calc(2.5% + 50px);translate:0;width:44px;padding:0}
+#stage #film.nearSound span{display:none}
+#stage #film.clearMoon{top:auto;left:2.5%;translate:0;bottom:5.8%}
+@media(orientation:landscape) and (max-height:520px){#stage #film.nearSound{left:calc(2.5% + 35px);transform-origin:top left}}
+/* Reflect light only on the letterforms. The reveal mask stays on their parent. */
+#stage #names .signature span{transform:var(--emboss,none);filter:var(--lift,none)}
+#stage #names .signature .foil{
+ position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+ font:inherit;letter-spacing:inherit;color:#fff2a0;opacity:var(--gloss,0);
+ background:none;mask-image:linear-gradient(112deg,transparent 39%,#0006 46%,black 49%,#fff 51%,#0005 54%,transparent 61%);
+ mask-size:220% 100%;mask-position:var(--reflection,50%) center;mask-repeat:no-repeat;
+}
+#stage #names .signature .foil svg.runethia{width:100%}
 </style>
 <div id="stage"><button id="prev" hidden><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div id="lang" role="group" aria-label="Language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="hi" aria-pressed="false">हिंदी</button></div>
+<button id="film" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="playIcon" d="M3 1L15 8 3 15Z"/><path class="pauseIcon" d="M3 1H7V15H3Z M10 1H14V15H10Z"/></svg><span>Play film</span></button>
 <div id="musicbar"><button type="button" id="sound" aria-label="Play music" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button></div>
 <div id="petals" class="fire" aria-hidden="true"></div>
 <main>
@@ -807,17 +857,44 @@ main{width:100%;height:100%;box-shadow:none}
 <label><input type="radio" name="lang" value="hi"><span lang="hi">हिंदी</span></label>
 </div>
 </fieldset>
+<fieldset class="openingLanguage">
+<legend>Invitation from</legend>
+<div>
+<label><input type="radio" name="side" value="groom" checked><span>Groom</span></label>
+<label><input type="radio" name="side" value="bride"><span>Bride</span></label>
+</div>
+</fieldset>
+<p id="sideNames" aria-live="polite"></p>
+<div class="dates">
+<label>Haldi<input type="date" id="haldiDate" required></label>
+<label>Mehndi<input type="date" id="mehndiDate" required></label>
+</div>
+<details class="exports"><summary>Export settings</summary>
 <label>WhatsApp for exports (optional, +91 by default)<input id="phone" placeholder="10 digits or +country code and number" inputmode="tel" type="tel" maxlength="24" autocomplete="off"></label>
 <button id="saveConfig">Download config.js</button><button id="download">Export standalone HTML</button>
-<p id="exportHint">Replace config.js beside index.html and refresh to apply your settings. Leave the number blank to let guests choose a WhatsApp chat. Adding a number makes it public. The export includes the theme, opening language and WhatsApp setting.</p>
+<p id="exportHint">Replace config.js beside index.html and refresh to apply your settings. Leave the number blank to let guests choose a WhatsApp chat. Adding a number makes it public. The export includes both schedules, theme, opening language and WhatsApp setting.</p></details>
 <div class="pair">
 <label>Guest name<input id="englishName" maxlength="90" placeholder="Pawan Thakur" autocomplete="off"></label>
 <label>Hindi name<input id="hindiName" lang="hi" aria-describedby="spelling" maxlength="90" autocomplete="off"></label>
 </div><p id="spelling" aria-live="polite"></p>
 <label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or +country code and number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
 <label>Personalised link<textarea readonly id="shareLink" rows="3"></textarea></label>
+<div class="tools"><button type="button" id="copyLink">Copy link</button><button type="button" id="openLink">Open link</button></div><button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
 <p id="hint" role="status"></p>
-<div class="tools"><button type="button" id="copyLink">Copy link</button><button type="button" id="openLink">Open link</button></div>
+<details id="bulk">
+<summary>Bulk invitations</summary>
+<p>Paste one guest per line, or choose a CSV or Excel (.xlsx) file. Use column A for names and column B for optional Hindi spellings.</p>
+<label>Guest list<textarea rows="4" id="guestList" placeholder="Pawan Thakur&#10;Krishna Thakur" autocomplete="off"></textarea></label>
+<label class="fileLabel">Import guest list<input type="file" accept=".csv,.xlsx,.txt,.tsv" id="sheet"></label>
+<p>All links use the side, dates, language and RSVP number above. Your list stays on this device.</p>
+<button type="button" id="generate">Generate links</button>
+<p role="status" id="bulkStatus"></p>
+<div id="bulkActions" hidden>
+<button type="button" id="csv">Download CSV</button>
+<textarea id="bulkFallback" readonly hidden aria-label="Guest link"></textarea>
+<div id="rows"></div>
+</div>
+</details>
 </dialog>
 <button id="localAdmin" hidden>Invitation settings</button>
 <!-- Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
@@ -920,6 +997,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
+<script src="builder.js?v=e1561202"></script>
 <script>
 
 const siteTemplate='<!doctype html>\n'+'<html lang="en"><head>'+document.head.innerHTML+'</head><body>'+document.body.innerHTML+'</body></html>';
@@ -947,6 +1025,8 @@ function setMap(a,link){
  }catch{}
  a.hidden=true;
 }
+let pausedAt=0,timeOffset=0;
+const nowTime=()=>(pausedAt||performance.now())-timeOffset;
 const stage=document.getElementById('stage'), get=id=>document.getElementById(id);
 // Preserve a literal international prefix without changing spaces in guest names.
 function linkParams(input){
@@ -954,8 +1034,8 @@ function linkParams(input){
 }
 const first=config.theme===2?'2':'1', opts=linkParams(location.search);
 // Compact links keep guest fields after # so preview requests get only the shared page.
-const compactFields={g:'guest',h:'guest_hindi',l:'lang',t:'theme',w:'whatsapp'};
-const shortHash=/^#[ghltw]=/.test(location.hash)?location.hash:'';
+const compactFields={g:'guest',h:'guest_hindi',l:'lang',t:'theme',w:'whatsapp',s:'side',a:'haldi',m:'mehndi'};
+const shortHash=/^#[ghltwsam]=/.test(location.hash)?location.hash:'';
 if(shortHash){
  const fields=linkParams(shortHash.slice(1));
  for(const [key,name] of Object.entries(compactFields)){
@@ -965,7 +1045,16 @@ if(shortHash){
 }
 const theme=['1','2'].includes(opts.get('theme'))?opts.get('theme'):first;
 const roles=theme==='1'?['banaras','shiv']:['shiv','banaras'];
-const events=['haldi','mehndi'].sort((a,b)=>(config[a].date||'9999').localeCompare(config[b].date||'9999'));
+const brideFirst=['bride','b'].includes(opts.get('side'));
+const [lead,partner]=brideFirst?['bride','groom']:['groom','bride'];
+document.documentElement.dataset.side=lead;
+// The ceremony order stays the same when both dates are identical.
+const events=['haldi','mehndi'];
+function eventDate(key){
+ const date=opts.get(key);
+ if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=details.date&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date)return date;
+ return brideFirst?config[key].brideDate??config[key].date:config[key].date;
+}
 const ids=['blessing','kashi','names','story',...events,'venue','closing'];
 const scenes=[...roles,...ids.slice(2)],panels=ids.map(get);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||config.motion===false;
@@ -976,7 +1065,7 @@ for(const [i,p] of panels.entries()){
  p.insertAdjacentHTML('afterbegin','<div class="art"></div><div class="embers"></div>');
  p.parentElement.append(p);
  const step=document.createElement('button');step.innerHTML='<i></i>';step.onclick=()=>jump(i);
- step.hidden=!reduced&&i===2;get('meter').append(step);
+ step.hidden=false;get('meter').append(step);
 }
 // Pearl strands with small marigolds and ruby drops frame the river without covering the names.
 if(roles[0]==='banaras'){
@@ -1005,7 +1094,7 @@ function renderCard(lang){
  const coverCopy=block('#blessing .copy'), blessing=block('#kashi .copy'),venue=block('#venue .copy');
  const and=document.createElement('em');and.textContent=hi?'संग':'weds';
  coverCopy.querySelector('.kicker').textContent=t(words.heading);
- coverCopy.querySelector('h1').replaceChildren(t(config.groom),and,t(config.bride));
+ coverCopy.querySelector('h1').replaceChildren(t(config[lead]),and,t(config[partner]));
  coverCopy.querySelector('.date').replaceChildren(prettyDate(details.date,lang),document.createElement('br'),t(details.city));
  blessing.querySelector('.kicker').textContent=t(words.blessing);
  blessing.querySelector('h2').textContent=t(words.title);
@@ -1014,7 +1103,7 @@ function renderCard(lang){
   const box=document.createElement('div');box.className='copy';box.lang=lang;get(id).append(box);
   const add=(tag,c,v)=>{const a=document.createElement(tag);a.className=c;a.textContent=v;box.append(a);return a};
   if(events.includes(id)){
-   const ev=config[id];
+   const ev={...config[id],date:eventDate(id)};
    add('p','kicker',t(words.festivities));add('h2','',t(ev.name));
    box.insertAdjacentHTML('beforeend',ornament);
    const tm=add('time','date',prettyDate(ev.date,lang,true));if(ev.date)tm.dateTime=ev.date;
@@ -1032,7 +1121,7 @@ function renderCard(lang){
   }else if(id==='names'){
    add('p','kicker',reduced?l('With the blessings of Shiva & Parvati','शिव-पार्वती के आशीर्वाद से'):l('With our families','परिवार सहित'));
    const pair=add('div','pairing','');
-   for(const [tag,v] of [['h2',t(config.groom)],['p',t(config.groomFamily)],['em',l('weds','संग')],['h2',t(config.bride)],['p',t(config.brideFamily)]]){
+   for(const [tag,v] of [['h2',t(config[lead])],['p',t(config[lead+'Family'])],['em',l('weds','संग')],['h2',t(config[partner])],['p',t(config[partner+'Family'])]]){
     let el=document.createElement(tag);el.textContent=v;pair.append(el)
    }
    box.insertAdjacentHTML('beforeend',ornament);
@@ -1046,7 +1135,7 @@ function renderCard(lang){
    add('p','message meeting',fill(config.story.meeting));
   }else{
    add('p','kicker',l('With love','सप्रेम'));
-   add('h2','',t(config.groom)+l(' & ',' और ')+t(config.bride));
+   add('h2','',t(config[lead])+l(' & ',' और ')+t(config[partner]));
    box.insertAdjacentHTML('beforeend',ornament);
    add('p','message',t(config.closing));
   }
@@ -1070,13 +1159,25 @@ function wordmark(word){
 }
 if(config.groom.en==='Yogesh'&&config.bride.en==='Naina'){
  const title=get('blessing').querySelector('.copy[lang=en] h1'),last=get('closing').querySelector('.copy[lang=en] h2');
- title.classList.add('scriptCover');title.setAttribute('aria-label','Yogesh weds Naina');
- title.replaceChildren(...['Yogesh','weds','Naina'].map(wordmark));
- last.classList.add('scriptEnd');last.setAttribute('aria-label','Yogesh & Naina');last.replaceChildren(wordmark('Yogesh & Naina'));
+ const a=config[lead].en,b=config[partner].en;
+ title.classList.add('scriptCover');title.setAttribute('aria-label',a+' weds '+b);
+ title.replaceChildren(...[a,'weds',b].map(wordmark));
+ last.classList.add('scriptEnd');last.setAttribute('aria-label',a+' & '+b);
+ const both=wordmark('Yogesh & Naina');
+ if(brideFirst){
+  // The original wordmark has eight outlines per name and four for the ampersand.
+  const path=both.querySelector('path'),parts=path.getAttribute('d').match(/M[^M]+/g);
+  both.replaceChildren(...[[12,20,-8697],[8,12,-344],[0,8,8353]].map(([from,to,x])=>{
+   const piece=path.cloneNode(false);piece.setAttribute('d',parts.slice(from,to).join(''));
+   piece.setAttribute('transform','translate('+x+' 0)');return piece
+  }));
+ }
+ last.replaceChildren(both);
 }
 function fitCopy(){
  const hi=document.documentElement.lang==='hi';
  const lang=hi?'hi':'en';
+ filmLabel();
  get('replay').querySelector('span').textContent=hi?'फिर से देखें':'Replay';
  get('prev').setAttribute('aria-label',hi?'पीछे':'Previous scene');
  [...get('meter').children].forEach((b,i)=>{b.setAttribute('aria-label',(hi?namesHi:namesEn)[i])});
@@ -1109,7 +1210,7 @@ function changeLanguage(lang){
   document.documentElement.lang=lang;
   document.querySelectorAll('main [lang]').forEach(el=>el.hidden=el.lang!==lang);
   const hindi=lang==='hi';
-  document.title=local(config.groom,lang)+(hindi?' और ':' & ')+local(config.bride,lang)+' · '+prettyDate(details.date,lang);
+  document.title=local(config[lead],lang)+(hindi?' और ':' & ')+local(config[partner],lang)+' · '+prettyDate(details.date,lang);
   requestAnimationFrame(fitCopy);
   control.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el.lang===lang)));
   control.setAttribute('aria-label',hindi?'भाषा':'Language');
@@ -1264,7 +1365,7 @@ function panorama(p){
   el.style.opacity=opacity;
  });
  wide.style.setProperty('--gold',a===3?String((ramp(f,.2,.48)-ramp(f,.52,.83))*.66):'0');
- get('meter').style.setProperty('--progress',((p-Math.min(1,Math.max(0,p-1))-firstPage+1)/(7-firstPage)*100)+'%');
+ get('meter').style.setProperty('--progress',((p-firstPage+1)/(8-firstPage)*100)+'%');
 }
 const doors=[-1,1].map(s=>{
  const el=document.createElement('div');el.className='door '+(s<0?'west':'east');stage.append(el);return el
@@ -1286,7 +1387,7 @@ function bell(){
   o.connect(g);g.connect(activeVoice.node);o.start(t);o.stop(t+3)
  })
 }
-function unlock(){if(!decided){decided=true;startSound()}else if(playing&&audio?.state==='suspended')audio.resume().catch(silence)}
+function unlock(){if(!decided){decided=true;startSound()}else if(!pausedAt&&playing&&audio?.state==='suspended')audio.resume().catch(silence)}
 document.addEventListener('pointerdown',e=>{if(!builder.open&&!e.target.closest('a,button,dialog'))unlock()});
 let choice=config.language==='hi'?'hi':'en';
 try{const saved=localStorage.getItem('yn-invite-lang');if(['hi','en'].includes(saved))choice=saved}catch{}
@@ -1299,43 +1400,18 @@ control.querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>{
  }
 }));
 const byId=id=>document.getElementById(id);
-const builder=byId('builder'),base=byId('baseUrl'),out=byId('shareLink'),hint=byId('hint');
-function makeLink(){
- const q=new URLSearchParams();
- const en=clean(byId('englishName').value),hi=clean(byId('hindiName').value);
- const rawPhone=byId('linkPhone').value.trim(),recipient=waNumber(rawPhone);
- const auto=showHindiSuggestion(en,byId('hindiName'),byId('spelling'));
- if(recipient)q.set('whatsapp',recipient);
- if(en)q.set('guest',en);
- if(hi&&hi!==auto)q.set('guest_hindi',hi);
- q.set('lang',chosenLanguage());
- q.set('theme',chosenTheme());
- let url=null;
- try{url=new URL(base.value);if(url.protocol!=='https:'||url.username||url.password)url=null}catch{}
- const short=new URLSearchParams();
- for(const [key,name] of Object.entries(compactFields)){
-  if(!q.has(name))continue;
-  if(key==='t'&&q.get(name)===first)continue;
-  if(key==='l'&&q.get(name)===config.language&&(en||hi))continue;
-  short.set(key,q.get(name));
- }
- const suffix=short.size?'#'+short.toString():'';
- if(url){url.search='';url.hash=suffix}
- out.value=url?url.href:suffix;
- hint.textContent=url?'Anyone with the link can see the guest name.':'Open locally, or enter the published address to create a full link. The guest name is visible in the URL.';
- if(rawPhone&&!recipient){
-  hint.textContent='Enter 10 digits for India or a full international number, or leave blank to choose a chat.';
-  out.value='';
- }else if(recipient)hint.textContent='The guest and recipient number are visible to everyone who has this link.';
- byId('copyLink').disabled=byId('openLink').disabled=!!rawPhone&&!recipient;
- return q;
-}
+const builder=byId('builder'),base=byId('baseUrl');
+let invitations;
 function openBuilder(){
  if(!['#admin','#personalize'].includes(location.hash)||builder.open)return;
- byId('linkPhone').value=waNumber(params.get('whatsapp'));byId('phone').value=config.whatsapp;byId('englishName').value=guest||(!overrideHi?'Pawan Thakur':'');byId('hindiName').value=overrideHi;
- builder.querySelector('input[name="lang"][value="'+document.documentElement.lang+'"]').checked=true;
- if(location.protocol==='https:')base.value=location.origin+location.pathname;
- makeLink();builder.showModal();
+ if(!invitations){
+  byId('linkPhone').value=waNumber(params.get('whatsapp'));byId('phone').value=config.whatsapp;
+  byId('englishName').value=guest||(!overrideHi?'Pawan Thakur':'');byId('hindiName').value=overrideHi;
+  builder.querySelector('input[name="lang"][value="'+document.documentElement.lang+'"]').checked=true;
+  if(location.protocol!=='file:')base.value=location.origin+location.pathname;
+  invitations=mountInvites({root:builder,config,clean,hindiName,showHindiSuggestion,waNumber,params,defaultURL:location.href});
+ }
+ builder.showModal();
 }
 byId('dismiss').onclick=()=>builder.close();
 builder.addEventListener('close',()=>{
@@ -1345,8 +1421,9 @@ builder.addEventListener('close',()=>{
 });
 
 byId('localAdmin').onclick=()=>{location.hash='admin';openBuilder()};
-builder.addEventListener('input',makeLink);
+
 byId('download').onclick=async()=>{
+ if(!validSchedules())return;
  const phone=waNumber(byId('phone').value);
  if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter 10 digits for India or a full international number.';byId('phone').focus();return}
  const newConfig=JSON.stringify(settings(phone)).replace(/</g,'\\u003c');
@@ -1360,26 +1437,15 @@ byId('download').onclick=async()=>{
   byId('exportHint').textContent='Audio unavailable. Open the published page or the offline preview and try again.';
   return;
  }finally{byId('download').disabled=false}
- const page=siteTemplate.replace(/<!--offline-->[\s\S]*?<!--end-offline-->/,'').replace(/(<script id="audioPack" type="application\/json">)[^<]+/,(_,tag)=>tag+JSON.stringify(pack)).replace(/<script src="config\.js(?:\?v=[\w.-]+)?"><\/script>/,'').replace(/(<script id="config" type="application\/json">)[^<]+/,(_,tag)=>tag+newConfig);
+ const page=siteTemplate.replace(/<script src="builder\.js(?:\?v=[\w.-]+)?"><\/script>/,()=>'<script>'+mountInvites.toString()+'<\/script>').replace(/<!--offline-->[\s\S]*?<!--end-offline-->/,'').replace(/(<script id="audioPack" type="application\/json">)[^<]+/,(_,tag)=>tag+JSON.stringify(pack)).replace(/<script src="config\.js(?:\?v=[\w.-]+)?"><\/script>/,'').replace(/(<script id="config" type="application\/json">)[^<]+/,(_,tag)=>tag+newConfig);
  const objectURL=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}));
  const a=document.createElement('a');a.href=objectURL;a.download='index.html';document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(objectURL),30000);
  byId('exportHint').textContent='Exported index.html with theme '+chosenTheme()+'. It includes the invitation details and music.';
 };
-byId('openLink').onclick=()=>{
- makeLink();if(!out.value)return;
- const u=new URL(out.value,location.href);
- u.search='';
- window.open(u.href,'_blank','noopener,noreferrer');
-};
-byId('copyLink').onclick=async()=>{
- makeLink();if(!out.value)return;
- try{await navigator.clipboard.writeText(out.value);hint.textContent=out.value.startsWith('#')?'Link suffix copied.':'Link copied.'}
- catch{out.focus();out.select();hint.textContent='Select Copy to copy the highlighted link.'}
-};
 window.addEventListener('hashchange',()=>{
  if(['#admin','#personalize'].includes(location.hash)){openBuilder();return}
- if((shortHash||/^#[ghltw]=/.test(location.hash))&&location.hash!==shortHash)location.reload();
+ if((shortHash||/^#[ghltwsam]=/.test(location.hash))&&location.hash!==shortHash)location.reload();
 });
 openBuilder();
 const textFor=(en,hi)=>document.documentElement.lang==='hi'?hi:en;
@@ -1395,7 +1461,7 @@ function refreshContact(){
  const hi=document.documentElement.lang==='hi';
  const name=hi?guestHi||guest:guest||guestHi;
  const lang=hi?'hi':'en', t=v=>local(v,lang);
- const fields={groom:t(config.groom),bride:t(config.bride),date:prettyDate(details.date,lang),city:t(details.city),venue:t(details.venue).replace(/\n/g,' '),time:t(details.time),guest:name?(hi?'यह संदेश '+name+' की ओर से है। ':'RSVP from '+name+'. '):''};
+ const fields={groom:t(config[lead]),bride:t(config[partner]),date:prettyDate(details.date,lang),city:t(details.city),venue:t(details.venue).replace(/\n/g,' '),time:t(details.time),guest:name?(hi?'यह संदेश '+name+' की ओर से है। ':'RSVP from '+name+'. '):''};
  const msg=t(words.rsvp).replace(/\{(\w+)\}/g,(_,k)=>fields[k]??'');
  const phone=waNumber(params.has('whatsapp')?params.get('whatsapp'):config.whatsapp);
  byId('rsvpHelp').hidden=!!phone;
@@ -1470,16 +1536,25 @@ function sketch(voice,key){
  }
  loop();
 }
+// Use complementary sine and cosine ramps so the music holds its level through a dissolve.
+function volumeCurve(gain,start,seconds,level,incoming){
+ for(let i=1;i<=12;i++){
+  const u=i/12;
+  const value=incoming?Math.sin(Math.PI*.5*u):i===12?0:Math.cos(Math.PI*.5*u);
+  gain.linearRampToValueAtTime(level*value,start+seconds*u);
+ }
+}
 function stopVoice(v,seconds){
  if(!v)return;
  clearTimeout(v.timer);clearTimeout(v.finish);
  const now=audio.currentTime,g=v.node.gain;
  if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);
  else{const current=g.value;g.cancelScheduledValues(now);g.setValueAtTime(current,now)}
- g.linearRampToValueAtTime(0,now+seconds);
+ volumeCurve(g,now,seconds,g.value,false);
  if(v.src)v.src.stop(now+seconds+.04);
  if(v.water)v.water.stop(now+seconds+.04);
- setTimeout(()=>v.node.disconnect(),(seconds+.1)*1000);
+ if(v.src&&audio.currentTime-v.started<v.src.buffer.duration)v.src.onended=()=>v.node.disconnect();
+ else setTimeout(()=>v.node.disconnect(),(seconds+.1)*1000);
 }
 async function loadFile(path){
  if(!path||!audio)return null;
@@ -1538,8 +1613,7 @@ async function switchScene(){
  voice.node.connect(audio.destination);
  const gain=voice.node.gain,level=buffer ? .71 : .54;
  gain.setValueAtTime(0,now);
- gain.linearRampToValueAtTime(level*.59,now+seconds*.5);
- gain.linearRampToValueAtTime(level,now+seconds);
+ volumeCurve(gain,now,seconds,level,true);
  if(buffer){
   const src=audio.createBufferSource();src.buffer=buffer;src.loop=key!=='closing';src.connect(voice.node);src.start();voice.src=src;
  }else sketch(voice,key);
@@ -1591,7 +1665,7 @@ panels.forEach((p,i)=>{
 });
 stage.classList.toggle('still',reduced);
 const nudge=get('nudge'),family=get('family'),palms=[...document.querySelectorAll('.palms i')];
-let wish=-9000,stillSince=performance.now(),lastPose=-1;
+let wish=-9000,stillSince=nowTime(),lastPose=-1;
 nudge.onclick=()=>advance(1);
 // Sample the actual illustration in narrow horizontal bands, leaving lamps and figures undisturbed.
 function sheetFor(node){
@@ -1606,6 +1680,16 @@ const bows=['bride','groom'].map(person=>{
 });
 const boat=document.createElement('div');boat.className='boat';
 let tiltBase=null,lean=0,goal=0,lastReading=0;
+let pitchBase=null,pitch=0,pitchGoal=0,lastSensor=-10;
+const namePage=get('names'),tiltNames=config.nameTilt!==false;
+function reflectNames(x,y){
+ const strength=Math.min(1,Math.hypot(x,y)*3);
+ const css=namePage.style;
+ css.setProperty('--emboss',strength?'perspective(135cqw) translate('+x*1.1+'cqw,'+y*.68+'cqw) rotateX('+(-y*5)+'deg) rotateY('+x*7+'deg)':'none');
+ css.setProperty('--lift',strength?'drop-shadow('+(-x*.39)+'cqw '+(.25-y*.19)+'cqw .24cqw rgba(98,40,8,'+strength*.29+'))':'none');
+ css.setProperty('--gloss',strength*.77);
+ css.setProperty('--reflection',(50-39*x-7*y)+'%');
+}
 const currents=[river,sky].map((art,i)=>{
  const sceneSheet=sheetFor(art);const surface=document.createElement('canvas');surface.className='flow';art.append(surface);
  const g=surface.getContext('2d');
@@ -1694,26 +1778,41 @@ function tide(t){
  if(!river.parentElement.classList.contains('live'))return;
  const automatic=t-lastReading>1.3||!lastReading;
 
- const wave=automatic&&config.boatDrift!==false?1:0;
- const tilt=lean*tiltStrength;
+ const wave=(automatic||config.boatTilt===false)&&config.boatDrift!==false?1:0;
+ const tilt=config.boatTilt===false?0:lean*tiltStrength;
  const x=tilt*.84+wave*.65*Math.sin(t*1.13),y=wave*(.84*Math.sin(t*1.94)+.065*Math.sin(t*3.2));
  boat.style.transform='translate('+x+'%,'+y+'%) rotate('+(tilt*.67+wave*.55*Math.sin(t*1.75))+ 'deg) scale(1)'
 }
-if(navigator.maxTouchPoints>0&&!reduced&&config.boatTilt!==false&&window.DeviceOrientationEvent){
+if(navigator.maxTouchPoints>0&&!reduced&&(config.boatTilt!==false||tiltNames)&&window.DeviceOrientationEvent){
  function sense(e){
   if(!Number.isFinite(e.gamma))return;
-  if(tiltButton&&!tiltButton.hidden)tiltButton.hidden=true;
+  hideTiltButtons();
+  lastSensor=nowTime()/1000;
+  if(Number.isFinite(e.beta)){
+   pitchBase??=e.beta;
+   pitchGoal=2*clamp(.5+(e.beta-pitchBase)/48)-1;
+  }
 
   if(tiltBase===null)tiltBase=e.gamma;
-  if(Math.abs(e.gamma-tiltBase)>.65||lastReading)lastReading=performance.now()/1000;
+  if(Math.abs(e.gamma-tiltBase)>.65||lastReading)lastReading=nowTime()/1000;
   goal=2*clamp(.5+(e.gamma-tiltBase)/46)-1
  }
  // Start immediately when supported, including on a return visit with permission.
- let tiltButton;
+ let tiltButton,secondTilt;
+ function hideTiltButtons(){
+  if(tiltButton&&!tiltButton.hidden)tiltButton.hidden=true;
+  if(secondTilt&&!secondTilt.hidden)secondTilt.hidden=true;
+ }
  addEventListener('deviceorientation',sense);
  if(typeof DeviceOrientationEvent.requestPermission==='function'){
   river.parentElement.insertAdjacentHTML('beforeend','<button id="tilt" aria-label="Enable boat tilt / फ़ोन झुकाकर नाव हिलाएँ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(18 12 12)"/><path d="M5 5Q1 9 2 14M19 19Q23 15 22 10"/></svg></button>');
   tiltButton=get('tilt');
+  tiltButton.hidden=config.boatTilt===false;
+  if(tiltNames){
+   secondTilt=tiltButton.cloneNode(true);secondTilt.id='nameTilt';secondTilt.hidden=false;
+   secondTilt.setAttribute('aria-label','Enable name shimmer with tilt / फ़ोन झुकाकर नाम चमकाएँ');
+   namePage.append(secondTilt);
+  }
   tiltButton.onclick=async()=>{
    try{
     const permission=await DeviceOrientationEvent.requestPermission();
@@ -1721,9 +1820,10 @@ if(navigator.maxTouchPoints>0&&!reduced&&config.boatTilt!==false&&window.DeviceO
      removeEventListener('deviceorientation',sense);
      addEventListener('deviceorientation',sense);
     }
-    tiltButton.hidden=true;
+    hideTiltButtons();
    }catch{} // Keep the control available if the browser needs a fresh tap.
   }
+  if(secondTilt)secondTilt.onclick=tiltButton.onclick;
  }
 }
 function flags(t){
@@ -1760,6 +1860,11 @@ const signatures=Array.from(get('names').querySelectorAll('h2'),el=>{
  if((word==='Yogesh'||word==='Naina')&&el.closest('.copy').lang==='en'){
   el.setAttribute('aria-label',word);span.className='handType';span.append(wordmark(word))
  }else span.textContent=word;
+ if(!reduced&&config.nameTilt!==false){
+  const light=document.createElement('i');
+  light.className='foil';light.setAttribute('aria-hidden','true');
+  light.append(span.firstChild.cloneNode(true));span.append(light);
+ }
  el.replaceChildren(span);el.classList.add('signature');
  return {span,parents:el.nextElementSibling,weds:el.parentElement.querySelector('em')}
 });
@@ -1779,7 +1884,7 @@ function jewelLights(u){
  const travel=ramp(u,.105,.435);
  signatures.filter(o=>o.span.closest('.copy').lang===document.documentElement.lang).forEach(({span},j)=>{
   const b=span.getBoundingClientRect(),left=b.left-origin.left,cy=b.top-origin.top+b.height*.54;
-  const [sx,sy]=anchors[j],ink=j?'#9f1c46':'#fcb62e';
+  const [sx,sy]=anchors[brideFirst?1-j:j],ink=(brideFirst?!j:j)?'#9f1c46':'#fcb62e';
   function at(q){
    const v=ramp(q,.105,.435),r=ramp(q,.435,.914);
    return [w*sx+(left-w*sx)*v+w*(j?.136:-.09)*Math.sin(pi*v)+b.width*r,h*sy+(cy-h*sy)*v-h*(j?.04:.032)*Math.sin(2*pi*v)]
@@ -1928,10 +2033,10 @@ marks.forEach((mark,i)=>{
  mark.firstChild.textContent=Array.from(local(i?config.bride:config.groom,'en').trim())[0]?.toUpperCase()||'';
  mark.onclick=()=>{
   if(scrolled||ids[selected]!=='mehndi'||Math.abs(position-selected)>.04||!wishLayer.hidden)return;
-  unlock();if(!reduced&&navigator.vibrate)navigator.vibrate(24);wish=performance.now();henna(0)
+  unlock();if(!reduced&&navigator.vibrate)navigator.vibrate(24);wish=nowTime();henna(0)
  }
 });
-let glideStart=-10000,w,h,position=0,target=0,animation,dragging=false,bursts=[],lastWheel=0,entry=performance.now(),travel=0;
+let glideStart=-10000,w,h,position=0,target=0,animation,dragging=false,bursts=[],lastWheel=0,entry=nowTime(),travel=0;
 function resize(){
  w=stage.clientWidth;h=stage.clientHeight;
  const d=Math.min(devicePixelRatio,economical?1.3:2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
@@ -1942,15 +2047,17 @@ const L=ids.length-1;
 function activate(n){
  if(n===selected)return;
  if(ids[selected]==='mehndi'){wish=-9000;henna(-1)}
- selected=n;entry=performance.now();switchScene();
+ selected=n;entry=nowTime();switchScene();
 }
 function set(p){
  position=Math.min(L,Math.max(firstPage,p));
- replay.hidden=position!==L;
- stillSince=performance.now();nudge.hidden=position===L||!reduced&&position>=1&&position<2;nudge.classList.remove('show');nudge.classList.toggle('start',position===0);
+ replay.hidden=position!==L;film.hidden=position===L;
+ stillSince=nowTime();nudge.hidden=position===L||joining;nudge.classList.remove('show');nudge.classList.toggle('start',position===0);
  const a=Math.floor(position),f=position-a,b=Math.min(L,a+1);
  panorama(position);openGate(position);
  activate(Math.round(position));
+ film.classList.toggle('nearSound',!personalized&&selected===0);
+ film.classList.toggle('clearMoon',scenes[selected]==='shiv'&&(personalized||selected!==0));
  if(position>=1&&position<=2)writeNames(position-1);
  if(position>2&&position<3)writeNames(1);
  // The same travel curve controls the artwork and the boat. Ambient rocking stays independent.
@@ -1973,7 +2080,7 @@ function set(p){
   const page=panels[i],show=(i===a||i===b&&f>0);
   if(!show&&!page.classList.contains('live')&&page.inert)continue;
   page.classList.toggle('live',show);page.inert=i!==selected;page.setAttribute('aria-hidden',String(i!==selected));
-  const dot=get('meter').children[i];if(dot){dot.firstChild.classList.toggle('on',selected===i);dot.setAttribute('aria-current',(selected===2?1:selected)===i?'step':'false')}
+  const dot=get('meter').children[i];if(dot){dot.firstChild.classList.toggle('on',selected===i);dot.setAttribute('aria-current',selected===i?'step':'false')}
   if(!show)continue;
   const d=i-position,abs=Math.abs(d);
   let opacity=1-ramp(abs,.25,.73);
@@ -2019,7 +2126,7 @@ function set(p){
  get('prev').hidden=selected===firstPage;
  get('invocation').hidden=personalized;
 }
-// Seven chapter stops. The blessing holds for reading and proceeds straight into the names.
+// Eight scene stops. The blessing holds for reading and proceeds straight into the names.
 // Prepare only the current and adjacent pages. On slow connections hold the old page while decoding.
 const prepared=new Map(),ready=new Set();
 function prepareScene(index){
@@ -2047,19 +2154,26 @@ function updateCountdown(){
  for(const k of get('venue').querySelectorAll('.kicker')){
   const lang=k.closest('.copy').lang,hi=lang==='hi';
   let text=local(words.venue,lang);
-  if(days===0)text+=hi?' · आज':' · Today';
-  else if(days>0)text+=hi?' · '+days.toLocaleString('hi-IN-u-nu-deva')+' दिन शेष':' · '+days+(days===1?' day':' days')+' to go';
+  if(days===0)text+=hi?'\nआज':'\nToday';
+  else if(days>0)text+=hi?'\n'+days.toLocaleString('hi-IN-u-nu-deva')+' दिन शेष':'\n'+days+(days===1?' day':' days')+' to go';
   k.textContent=text;
  }
 }
 updateCountdown();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCountdown()});
-let lastTilt=0;
+let lastTilt=0,lastX=0,lastY=0;
 function depth(t){
  if(reduced)return;
- const active=lastReading&&t-lastReading<1.35;
+ const active=t-lastSensor<1.35;
  lean+=((active?goal:0)-lean)*.083;
  if(Math.abs(lean)<.001)lean=0;
+ if(tiltNames){
+  pitch+=((t-lastSensor<1.35?pitchGoal:0)-pitch)*.083;
+  // Wait for the earring sweep to finish before lifting the two wordmarks.
+  const amount=ramp(position,1.915,2)*(1-ramp(position,2,2.25));
+  const x=Math.round(lean*amount*100),y=Math.round(pitch*amount*100);
+  if(x!==lastX||y!==lastY){reflectNames(x/100,y/100);lastX=x;lastY=y}
+ }
  const d=Math.round(lean*100);
  if(lastTilt===d)return;
  lastTilt=d;
@@ -2075,75 +2189,110 @@ function readyToPlay(){
  lotus.classList.remove('loading');
  setTimeout(()=>lotus.remove(),350);
 }
-const replay=get('replay');
+const replay=get('replay'),film=get('film');
+const idleDelay=Number(config.autoScrollDelay??10000);
+let autoScroll=!reduced&&!builder.open&&idleDelay>0;
+let autoTimer,deadline=0,remaining=0,cinema=false,resumeWhenVisible=false;
+let joinTime=0,joinDuration=0,joining=false,transitionToken=0,moving=false;
+function filmLabel(){
+ const hi=document.documentElement.lang==='hi';
+ film.hidden=position===L;
+ film.dataset.state=pausedAt?'paused':cinema?'playing':'idle';
+ film.querySelector('span').textContent=pausedAt?(hi?'जारी रखें':'Resume'):cinema?(hi?'रोकें':'Pause'):(hi?'फ़िल्म चलाएँ':'Play film');
+ film.setAttribute('aria-label',pausedAt?textFor('Resume film','फ़िल्म जारी रखें'):cinema?textFor('Pause film','फ़िल्म रोकें'):textFor('Play film with music','संगीत के साथ फ़िल्म चलाएँ'));
+ film.title=film.getAttribute('aria-label');
+}
+function stopAutoScroll(){
+ autoScroll=false;clearTimeout(autoTimer);deadline=0;
+}
+function scheduleAutoScroll(delay){
+ clearTimeout(autoTimer);deadline=0;
+ if(!autoScroll||pausedAt||document.hidden||builder.open||joining||moving||position!==selected||selected>=L)return;
+ const ms=delay??(Number(config.sceneHolds?.[scenes[selected]])||idleDelay||8000);
+ deadline=nowTime()+ms;
+ autoTimer=setTimeout(()=>{
+  deadline=0;
+  if(autoScroll&&!pausedAt&&!document.hidden&&!builder.open&&!joining&&!dragging&&position===selected&&selected<L)tween(selected+1,scrollDuration());
+ },ms);
+}
+function pauseFilm(){
+ if(pausedAt)return;
+ pausedAt=performance.now();
+ remaining=deadline?Math.max(1,deadline-pausedAt+timeOffset):0;
+ clearTimeout(autoTimer);
+ stage.classList.add('paused');
+ if(audio&&playing)audio.suspend().catch(()=>{});
+ filmLabel()
+}
+function unfreeze(){
+ if(!pausedAt)return;
+ timeOffset+=performance.now()-pausedAt;pausedAt=0;
+ stage.classList.remove('paused');
+ if(audio&&playing)audio.resume().catch(silence)
+}
+function playFilm(){
+ resumeWhenVisible=false;
+ const continuing=!!pausedAt;
+ unfreeze();cinema=true;autoScroll=true;
+ if(!continuing&&!playing){decided=true;startSound()}
+ scheduleAutoScroll(continuing&&remaining?remaining:undefined);
+ filmLabel()
+}
+function manual(){
+ resumeWhenVisible=false;
+ if(pausedAt){if(playing)silence();unfreeze()}
+ if(cinema){cinema=false;filmLabel()}
+ stopAutoScroll()
+}
+film.onclick=()=>{if(cinema&&!pausedAt)pauseFilm();else playFilm()};
 replay.onclick=()=>{
  if(scrolled)return;
- autoScroll=!reduced&&idleDelay>0;
- unlock();jump(firstPage);
+ manual();cinema=true;autoScroll=true;
+ jump(firstPage);if(!playing){decided=true;startSound()}filmLabel()
 };
-
-let blockedUntil=0,joinTime=0,joinDuration=0,joining=false;
-// Auto-advance only after a full reading interval on a settled scene.
-// The blessing and the name reveal remain a single continuous chapter.
-const idleDelay=Number(config.autoScrollDelay??10000);
-let autoScroll=!reduced&&!builder.open&&Number.isFinite(idleDelay)&&idleDelay>0;
-let autoTimer;
-function stopAutoScroll(){
- autoScroll=false;
- clearTimeout(autoTimer);
+for(const type of ['pointerdown','touchstart','keydown','click']){
+ window.addEventListener(type,e=>{
+  if(e.target.closest?.('#film,#replay,#sound,#lang'))return;
+  if(type==='keydown'&&!['ArrowRight','ArrowDown','PageDown','ArrowLeft','ArrowUp','PageUp','Home','End'].includes(e.key))return;
+  manual()
+ },{capture:true,passive:true});
 }
-function scheduleAutoScroll(){
- clearTimeout(autoTimer);
- if(!autoScroll||document.hidden||builder.open||joining||position!==selected||selected>=L)return;
- autoTimer=setTimeout(()=>{
-  if(!autoScroll||document.hidden||builder.open||joining||dragging||position!==selected||selected>=L)return;
-  // No gesture here, so leave audio permission and playback to the guest.
-  tween(selected+1,scrollDuration());
- },Number(config.sceneHolds?.[scenes[selected]])||idleDelay);
-}
-for(const type of ['pointerdown','touchstart','wheel','keydown','click']){
- window.addEventListener(type,stopAutoScroll,{capture:true,passive:true});
-}
-document.addEventListener('visibilitychange',scheduleAutoScroll);
-let transitionToken=0;
 function cancelMotion(){
- transitionToken++;
- cancelAnimationFrame(animation);joining=false;
+ transitionToken++;cancelAnimationFrame(animation);joining=false;moving=false;
 }
 function unfoldBlessing(hold){
- cancelMotion();
- if(reduced){set(1);return}
- set(1);joining=true;
- const duration=Math.max(1600,+config.nameReveal||3650);
- const start=performance.now()+hold;
- blockedUntil=start+duration+180;
- joinTime=start;joinDuration=duration;
+ cancelMotion();set(1);
+ if(reduced){scheduleAutoScroll();return}
+ joining=true;joinDuration=Math.max(1600,+config.nameReveal||3650);
+ joinTime=nowTime()+hold;
 }
-function settleOn(dest){
- nextArt(dest);
- if(dest===1){unfoldBlessing(Math.max(0,Number(config.blessingHold??config.sceneHolds?.[scenes[1]])||0));return}
- if(dest===2)glideStart=performance.now();
+function settleOn(dest,back=false){
+ moving=false;nextArt(dest);
+ if(dest===1&&!back){
+  unfoldBlessing(Math.max(0,Number(config.blessingHold??config.sceneHolds?.[scenes[1]])||0));return
+ }
+ if(dest===2)glideStart=nowTime();
  set(dest);
- scheduleAutoScroll();
+ if(dest===L){cinema=false;stopAutoScroll()}
+ filmLabel();scheduleAutoScroll();
 }
-function tween(dest,duration){
+function tween(dest,duration,reverse=false){
  if(builder.open)return;
- cancelMotion();
+ cancelMotion();clearTimeout(autoTimer);deadline=0;
  target=Math.min(L,Math.max(firstPage,dest));
  if(!ready.has(target)){
   const token=transitionToken;
-  prepareScene(target).then(()=>{if(transitionToken===token)tween(dest,duration)});
+  prepareScene(target).then(()=>{if(transitionToken===token)tween(dest,duration,reverse)});
   return
  }
- const from=position,delta=target-from;
- const start=performance.now();
- blockedUntil=start+(reduced?180:duration+120);
- if(from<0&&target===0){bell();duration*=1.18;blockedUntil=start+duration+120}
- if((Math.abs(delta)>1.01&&!(from<=2&&from>1&&dest===0))||reduced||!delta){blockedUntil=start+200;settleOn(target);return}
- function move(t){
-  const u=clamp((t-start)/duration);
-  if(u>=1){settleOn(target);return}
-  // Quintic easing holds each end, including backward navigation.
+ const from=position,delta=target-from,start=nowTime(),back=target===1&&(reverse||from>1);
+ if(from<0&&target===0){bell();duration*=1.18}
+ if(Math.abs(delta)>1.01||reduced||!delta){settleOn(target,back);return}
+ moving=true;
+ function move(){
+  if(pausedAt){animation=requestAnimationFrame(move);return}
+  const u=clamp((nowTime()-start)/duration);
+  if(u>=1){settleOn(target,back);return}
   const q=u*u*u*(10+u*(-15+6*u));
   set(from+delta*q);animation=requestAnimationFrame(move)
  }
@@ -2153,41 +2302,42 @@ function scrollDuration(){
  return Math.min(4200,Math.max(1200,Number(config.scrollDuration)||2200))
 }
 function jump(i){
- unlock();
- tween(i,scrollDuration())
+ unlock();tween(i,scrollDuration())
 }
 function advance(dir){
- if(!reduced&&position>=1&&position<=2){
-  if(dir<0){cancelMotion();jump(0)}
-  else if(!joining){jump(3)}
-  return
- }
- jump(selected+dir)
+ manual();
+ // Reverse a transition immediately, even during the long blessing hold.
+ const dest=dir<0?Math.ceil(position)-1:Math.floor(position)+1;
+ if(dest<firstPage||dest>L)return;
+ jump(dest)
 }
 get('prev').onclick=()=>advance(-1);
-sound.onclick=()=>{decided=true;if(playing)silence();else startSound()};
+sound.onclick=()=>{
+ decided=true;
+ if(pausedAt){playFilm();if(!playing)startSound();return}
+ if(playing)silence();else startSound()
+};
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){returnSound=playing;if(playing)silence()}
- else if(returnSound){returnSound=false;startSound()}
+ if(document.hidden){
+  if(cinema){resumeWhenVisible=!pausedAt;if(resumeWhenVisible)pauseFilm()}
+  else{returnSound=playing;if(playing)silence()}
+  clearTimeout(autoTimer)
+ }else if(resumeWhenVisible)playFilm();
+ else if(!pausedAt){
+  if(returnSound){returnSound=false;startSound()}
+  scheduleAutoScroll()
+ }
 });
-let initialY,initialX,initialPos,scrolled=false,settle,basePos;
-function snap(){
- const delta=reduced?travel:position-basePos;
- const to=Math.abs(delta)>.19?basePos+Math.sign(delta):basePos;
- if(!reduced&&basePos===2&&to===1){tween(0,1400);return}
- tween(to,Math.max(290,Math.abs(to-position)*1350));
-}
+let initialY,initialX,initialPos,scrolled=false,basePos;
 function begin(){
- clearTimeout(settle);cancelMotion();basePos=Math.round(position);initialPos=position;travel=0
+ manual();cancelMotion();basePos=Math.round(position);initialPos=position;travel=0
 }
 function drag(d){
- if(!reduced&&initialPos===2&&d<0){
-  basePos=2;travel=d;set(Math.max(1,2+d));return
- }
- travel=d;set(Math.max(basePos-1,Math.min(basePos+1,initialPos+travel)));
+ travel=d;
+ if(!reduced)set(Math.max(basePos-1,Math.min(basePos+1,initialPos+d)));
 }
 stage.addEventListener('touchstart',e=>{
- if(e.touches.length!==1||builder.open||joining)return;
+ if(e.touches.length!==1||builder.open||e.target.closest('button:not(#nudge),a'))return;
  initialY=e.touches[0].clientY;initialX=e.touches[0].clientX;dragging=true;scrolled=false;
 },{passive:true});
 stage.addEventListener('touchmove',e=>{
@@ -2198,28 +2348,33 @@ stage.addEventListener('touchmove',e=>{
  }
  if(scrolled){
   if(e.cancelable)e.preventDefault();
-  const d=dy/(stage.clientHeight*.6);
-  if(reduced)travel=d;else drag(d);
+  drag(dy/(stage.clientHeight*.6))
  }
 },{passive:false});
-function endTouch(){if(dragging&&scrolled){unlock();snap()}dragging=false;setTimeout(()=>scrolled=false,100)}
+function endTouch(e){
+ if(dragging&&scrolled){
+  const dir=e.type==='touchcancel'||Math.abs(travel)<.11?0:Math.sign(travel);
+  const to=dir>0?Math.floor(initialPos)+1:dir<0?Math.ceil(initialPos)-1:basePos;
+  unlock();tween(to,Math.max(290,Math.abs(to-position)*1350),dir<0)
+ }
+ dragging=false;setTimeout(()=>scrolled=false,100)
+}
 stage.addEventListener('touchend',endTouch);stage.addEventListener('touchcancel',endTouch);
-let wheelDistance=0,consumed=false;
+let wheelDistance=0,consumed=false,wheelSign=0;
 window.addEventListener('wheel',e=>{
  if(builder.open||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
  if(e.cancelable)e.preventDefault();
  const now=performance.now(),unit=e.deltaMode===1?18:e.deltaMode===2?h:1,dy=e.deltaY*unit;
  if(!dy)return;
- if(!lastWheel||now-lastWheel>260){wheelDistance=0;consumed=false}
- lastWheel=now;
- if(consumed||dragging||now<blockedUntil){consumed=true;return}
- if(dy*wheelDistance<0)wheelDistance=0;
+ const sign=Math.sign(dy);
+ if(now-lastWheel>230||sign!==wheelSign){wheelDistance=0;consumed=false}
+ lastWheel=now;wheelSign=sign;
+ if(consumed||dragging)return;
  wheelDistance+=dy;
- if(Math.abs(wheelDistance)<38)return;
+ if(Math.abs(wheelDistance)<28)return;
  consumed=true;
- const dir=Math.sign(wheelDistance);
- if(selected+dir<firstPage||selected+dir>L)return;
- advance(dir)
+ if(moving&&sign===Math.sign(target-position))return;
+ advance(sign)
 },{passive:false});
 window.addEventListener('keydown',e=>{
  if(builder.open||e.repeat)return;
@@ -2229,16 +2384,16 @@ window.addEventListener('keydown',e=>{
 });
 function burst(x,y,yellow=false,count=32){
  if(reduced)return;
- for(let i=0;i<count;i++)bursts.push({x,y,vx:(rand()-.5)*340,vy:-rand()*320,t:performance.now(),r:2+rand()*6,c:(yellow?['#ffdc18','#ffa407','#fff288','#f46c05']:['#db445a','#ffb297','#ffdc72','#f97168'])[i%4]});
+ for(let i=0;i<count;i++)bursts.push({x,y,vx:(rand()-.5)*340,vy:-rand()*320,t:nowTime(),r:2+rand()*6,c:(yellow?['#ffdc18','#ffa407','#fff288','#f46c05']:['#db445a','#ffb297','#ffdc72','#f97168'])[i%4]});
  bursts=bursts.slice(-210)
 }
 stage.addEventListener('click',e=>{
  if(scrolled||e.target.closest('a,button'))return;
  unlock()
  const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- if(selected===L){entry=performance.now();return}
+ if(selected===L){entry=nowTime();return}
  if(ids[selected]==='mehndi')return;
- if(position>=1&&position<=2){if(!reduced&&!joining)unfoldBlessing(2950);return}
+ if(position>=1&&position<=2)return;
  burst(x,y,ids[selected]==='haldi',ids[selected]==='haldi'?24:12)
 });
 
@@ -2473,12 +2628,14 @@ function journey(age){
 let lastFrame=-100,paintHandle;
 function paint(time){
  if(document.hidden)return;
+ if(pausedAt){paintHandle=requestAnimationFrame(paint);return}
+ time-=timeOffset;
  if((!joining||time<joinTime)&&!dragging&&position===selected&&!bursts.length&&wishLayer.hidden&&time-lastFrame<(reduced?120:economical?32:22)){paintHandle=requestAnimationFrame(paint);return}
  lastFrame=time;
  if(joining&&time>=joinTime){
   const u=clamp((time-joinTime)/joinDuration);
   set(1+u);
-  if(u>=1){joining=false;glideStart=time;scheduleAutoScroll()}
+  if(u>=1){joining=false;nudge.hidden=false;glideStart=time;scheduleAutoScroll()}
  }
  if(!w)resize();ctx.clearRect(0,0,w,h);const t=time/1000,i=Math.floor(position),f=position-i,age=(time-entry)/1000;
  if(selected===3)journey(age);
@@ -2555,10 +2712,21 @@ paintHandle=requestAnimationFrame(paint);
 
 new MutationObserver(refreshContact).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 refreshContact();
+function validSchedules(){
+ for(const [side,d] of Object.entries(invitations.dates)){
+  if(!d.haldi||!d.mehndi||d.haldi>d.mehndi||d.mehndi>details.date){
+   byId('exportHint').textContent='Check the '+side+' dates before exporting. Haldi can be on the same day as Mehndi or earlier.';
+   return false;
+  }
+ }
+ return true;
+}
 function settings(phone){
- return {...config,theme:Number(chosenTheme()),whatsapp:phone,language:chosenLanguage()};
+ const {groom,bride}=invitations.dates;
+ return {...config,haldi:{...config.haldi,date:groom.haldi,brideDate:bride.haldi},mehndi:{...config.mehndi,date:groom.mehndi,brideDate:bride.mehndi},theme:Number(chosenTheme()),whatsapp:phone,language:chosenLanguage()};
 }
 byId('saveConfig').onclick=()=>{
+ if(!validSchedules())return;
  const phone=waNumber(byId('phone').value);
  if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter 10 digits for India or a full international number.';byId('phone').focus();return}
  const source='// 1 = Banaras, 2 = Shiv–Parvati. 10-digit WhatsApp numbers default to +91.\nwindow.WEDDING_CONFIG = '+JSON.stringify(settings(phone),null,2)+';\n';

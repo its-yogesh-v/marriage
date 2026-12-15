@@ -8,6 +8,7 @@ window.WEDDING_CONFIG = {
   groom: { en: "Yogesh", hi: "योगेश" },
   bride: { en: "Naina", hi: "नैना" },
   boatTilt: true,
+  nameTilt: true, // tilt both names and move the foil highlight
   boatTiltStrength: 2, // multiplier for sensor-driven travel and rotation
   boatDrift: true, // False for tilt-only movement
   groomFamily: { en: "S/o Durga Prasad (Babloo), Varanasi", hi: "सुपुत्र श्री दुर्गा प्रसाद (बबलू), वाराणसी" },
@@ -24,7 +25,8 @@ window.WEDDING_CONFIG = {
   },
   mehndi: {
     name: { en: "Mehndi", hi: "मेहंदी" },
-    date: "2027-04-24",
+    date: "2027-04-24", // groom
+    brideDate: "2027-04-24",
     tentative: false,
     time: { en: "", hi: "" },
     venue: { en: "At our family home", hi: "हमारे घर पर" },
@@ -32,7 +34,8 @@ window.WEDDING_CONFIG = {
   },
   haldi: {
     name: { en: "Haldi", hi: "हल्दी" },
-    date: "2027-04-23",
+    date: "2027-04-23", // groom
+    brideDate: "2027-04-24",
     tentative: false,
     time: { en: "", hi: "" },
     venue: { en: "At our family home", hi: "हमारे घर पर" },

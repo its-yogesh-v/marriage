@@ -19,27 +19,81 @@ input[name="guest_hindi"]::placeholder{color:#78405a;opacity:1}
 #copyFallback{width:100%;font:14px/1.4 system-ui}
 #status{font-size:15px;margin:0 0 10px}
 #status:empty{display:none}
-</style>
-<form method="get" action="index.html">
-<small>Invitation link builder</small><h1>Yogesh &amp; Naina</h1>
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dates label{min-width:0;margin-top:0}
+.dates input{font:15px system-ui;min-width:0;max-width:100%;padding:9px 6px;min-height:44px;box-sizing:border-box}
+#builder #sideNames,#sideNames{margin:8px 0 12px;font:italic 17px Georgia,serif;color:#ffe6ad;text-align:center}
+#shareWhatsApp{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;background:#165846;color:#fff9db;border:1px solid #8eae87;padding:12px 5px}
+#bulk,details.exports{text-align:left;border-top:1px solid #edc47d66;margin-top:16px;padding-top:5px;min-width:0}
+summary{cursor:pointer;padding:11px 0;font:600 16px/1.4 Georgia,serif;color:#f4d299}
+#bulk p,#hint,#spelling{font:14px/1.45 system-ui;overflow-wrap:anywhere}
+#bulk input[type=file]{font:13px system-ui;max-width:100%;padding:9px}
+#bulk button{margin:8px 0 0;font-size:15px;width:100%;cursor:pointer}
+#rows{max-height:38vh;overflow:auto;overscroll-behavior:contain;margin-top:10px}
+#rows>div{display:flex;gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid #edc47d55}
+#rows span{min-width:0;flex:1;overflow-wrap:anywhere;font:15px/1.4 system-ui}
+#rows button{margin:0;width:auto;font:13px system-ui;padding:8px 9px}
+#rows button:last-child{background:transparent;color:#ffedbe;border:1px solid #f3c479}
+button:disabled{opacity:.5;cursor:default}
+#bulk textarea,#shareLink{font:15px/1.4 system-ui;width:100%;resize:vertical;padding:10px;box-sizing:border-box}
+#builder .dates input{color-scheme:dark}
+@media(max-width:360px){.dates{gap:6px}.dates input{font-size:13px}}
+
+body{padding:20px 0;background:radial-gradient(ellipse at top,#822337,#310418);font-size:16px}
+form{width:min(94vw,470px);min-width:0;padding:26px clamp(14px,6vw,31px);border-radius:14px}
+h1{margin:3px 0 9px;font-size:clamp(28px,7vw,34px)}
+label,.openingLanguage legend{font:500 14px/1.4 system-ui}
+label{margin-top:11px}
+input,textarea{font:16px/1.35 Georgia,serif;padding:10px;background:#fff4de;color:#571125;border:0;border-radius:6px}
+#spelling,#hint{font-size:13px;margin:6px 0 0}
+.actions button{margin:18px 0 0;cursor:pointer}
+#shareLink{margin-top:9px}
+#shareLink[hidden]{display:none}
+small{font-size:10px;letter-spacing:.22em}
+#bulk{margin-bottom:12px}
+.openingLanguage{margin-top:13px}
+.openingLanguage legend{font-size:14px}
+</style><script src="config.js?v=9bfe9cfd"></script><script src="builder.js?v=e1561202"></script>
+<form autocomplete="off"><small>Invitation link builder</small><h1>Wedding invitations</h1>
 <fieldset class="openingLanguage">
 <legend>Opening language</legend>
 <div>
 <label><input type="radio" name="lang" value="en" checked><span lang="en">English</span></label>
 <label><input type="radio" name="lang" value="hi"><span lang="hi">हिंदी</span></label>
 </div>
-</fieldset>
-<label>Guest name in English<input name="guest" value="Pawan Thakur" maxlength="90"></label>
-<label>Guest name in Hindi<input name="guest_hindi" lang="hi" aria-describedby="spelling" autocomplete="off" maxlength="90"></label>
-<p id="spelling" aria-live="polite"></p>
-<label>WhatsApp recipient (optional, +91 by default)<input type="tel" inputmode="tel" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label>
-<div class="actions">
-<button type="submit" id="copyLink">Copy link</button>
-<button type="submit" id="openLink">Open link</button>
+</fieldset><fieldset class="openingLanguage">
+<legend>Invitation from</legend>
+<div>
+<label><input type="radio" name="side" value="groom" checked><span>Groom</span></label>
+<label><input type="radio" name="side" value="bride"><span>Bride</span></label>
 </div>
-<textarea id="copyFallback" aria-label="Personalised link" readonly hidden rows="3"></textarea>
-<p id="status" role="status"></p><a href="index.html">Continue without a guest name</a>
-<p style="font-size:14px">Anyone with this link can see the names and number.</p></form>
+</fieldset>
+<p id="sideNames" aria-live="polite"></p>
+<div class="dates">
+<label>Haldi<input type="date" id="haldiDate" required></label>
+<label>Mehndi<input type="date" id="mehndiDate" required></label>
+</div>
+<label>Guest name in English<input id="englishName" name="guest" value="Pawan Thakur" autocomplete="off" maxlength="90"></label>
+<label>Guest name in Hindi<input id="hindiName" name="guest_hindi" lang="hi" aria-describedby="spelling" autocomplete="off" maxlength="90"></label>
+<p id="spelling" aria-live="polite"></p>
+<label>WhatsApp for RSVPs (optional, +91 by default)<input type="tel" inputmode="tel" id="linkPhone" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label><div class="actions"><button type="button" id="copyLink">Copy link</button><button type="button" id="openLink">Open link</button></div><textarea id="shareLink" hidden readonly rows="2" aria-label="Personalised link"></textarea>
+<button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
+<p id="hint" role="status"></p>
+<details id="bulk">
+<summary>Bulk invitations</summary>
+<p>Paste one guest per line, or choose a CSV or Excel (.xlsx) file. Use column A for names and column B for optional Hindi spellings.</p>
+<label>Guest list<textarea rows="4" id="guestList" placeholder="Pawan Thakur&#10;Krishna Thakur" autocomplete="off"></textarea></label>
+<label class="fileLabel">Import guest list<input type="file" accept=".csv,.xlsx,.txt,.tsv" id="sheet"></label>
+<p>All links use the side, dates, language and RSVP number above. Your list stays on this device.</p>
+<button type="button" id="generate">Generate links</button>
+<p role="status" id="bulkStatus"></p>
+<div id="bulkActions" hidden>
+<button type="button" id="csv">Download CSV</button>
+<textarea id="bulkFallback" readonly hidden aria-label="Guest link"></textarea>
+<div id="rows"></div>
+</div>
+</details>
+<a href="index.html">Continue without a guest name</a></form>
 <script>
 // Keep this standalone copy of the name helpers in sync with index.html.
 function clean(value){
@@ -108,47 +162,6 @@ function waNumber(raw){
  return value.startsWith('+')&&value.length===11?value:value.replace(/^\+/,'');
 }
 const form=document.querySelector('form');
-const feedback=document.getElementById('status'),fallback=document.getElementById('copyFallback');
-function updateSuggestion(){
- return showHindiSuggestion(form.elements.guest.value,form.elements.guest_hindi,document.getElementById('spelling'));
-}
-updateSuggestion();
-form.addEventListener('input',()=>{
- updateSuggestion();
- form.elements.whatsapp.setCustomValidity('');
- feedback.textContent='';
- fallback.hidden=true;
-});
-form.addEventListener('submit',async e=>{
- e.preventDefault();
- const f=form.elements,n=f.whatsapp,digits=waNumber(n.value);
- if(n.value.trim()&&!digits){
-  n.setCustomValidity('Enter 10 digits for India or a full international number.');
-  n.reportValidity();
-  return;
- }
- const q=new URLSearchParams();
- const en=clean(f.guest.value),hi=clean(f.guest_hindi.value);
- if(en)q.set('g',en);
- if(hi&&hi!==hindiName(en))q.set('h',hi);
- if(f.lang.value==='hi'||!q.size)q.set('l',f.lang.value);
- if(digits)q.set('w',digits);
- const url=new URL(location.protocol==='file:'?'index.html':'./',location.href);
- url.hash=q.toString();
- if(e.submitter?.id==='openLink'){
-  window.open(url.href,'_blank','noopener,noreferrer');
-  return;
- }
- try{
-  await navigator.clipboard.writeText(url.href);
-  fallback.hidden=true;
-  feedback.textContent='Link copied.';
- }catch{
-  fallback.value=url.href;
-  fallback.hidden=false;
-  fallback.focus();
-  fallback.select();
-  feedback.textContent='Select Copy to copy the highlighted link.';
- }
-});
+mountInvites({root:form,config:window.WEDDING_CONFIG,clean,hindiName,showHindiSuggestion,waNumber,
+ params:new URLSearchParams(location.search),defaultURL:new URL(location.protocol==='file:'?'index.html':'./',location.href).href});
 </script></html>
