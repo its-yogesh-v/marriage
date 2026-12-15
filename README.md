@@ -12,6 +12,8 @@ https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur
 
 The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. Enter an override only if needed. The greeting, closing and WhatsApp reply use the same spelling.
 
+Choose **English** or **हिंदी** under **Opening language** before you preview or copy a link. Guests can switch languages at any time. The selection also sets the default language for exported files.
+
 The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` stand for guest, Hindi spelling, language, theme and WhatsApp respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
 
 The builder and [preview](https://its-yogesh-v.github.io/marriage/Preview.html) start with Pawan Thakur. The base invitation stays generic.

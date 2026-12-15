@@ -1,12 +1,29 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yogesh and Naina · Preview</title>
 <style>
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#8d2730,#39051a);min-height:100svh;margin:0;display:grid;place-items:center;color:#ffebbd;font:17px/1.5 Georgia,serif}form{width:min(92vw,430px);text-align:center;box-shadow:inset 0 0 0 5px #560f1d,inset 0 0 0 6px #d5aa63,0 14px 44px #16010a66;border:1px solid #edc785;padding:34px;background:#560f1d}h1{font-weight:400;font-size:2rem;margin:.45em auto}label{text-align:left;display:block;margin-top:16px}input,button,select{display:block;background:#fff2db;color:#50132b;padding:.7em;width:100%;border:none;border-radius:6px;font:inherit;margin-top:4px}button{background:#efc27a;margin:24px 0 12px;cursor:pointer;font-weight:bold}a{color:inherit;font-size:15px}small{display:block;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+
+.openingLanguage{min-width:0;border:0;padding:0;margin:15px 0 0;text-align:left}
+.openingLanguage legend{padding:0;margin:0 0 6px;font:500 14px/1.4 system-ui}
+.openingLanguage div{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid #be9a66;border-radius:28px;background:#0002;padding:3px}
+.openingLanguage label{margin:0;position:relative;cursor:pointer}
+.openingLanguage input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.openingLanguage span{display:grid;place-items:center;min-height:44px;font:600 16px/1.3 system-ui;border-radius:24px;color:#ffebbf}
+.openingLanguage input:checked+span{background:#f8d9a6;color:#39152a;box-shadow:0 1px 4px #0003}
+.openingLanguage input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+@media(forced-colors:active){.openingLanguage input:checked+span{border:2px solid Highlight}}
 </style>
 <form method="get" action="index.html">
 <small>Invitation preview</small><h1>Yogesh &amp; Naina</h1>
+<fieldset class="openingLanguage">
+<legend>Opening language</legend>
+<div>
+<label><input type="radio" name="lang" value="en" checked><span lang="en">English</span></label>
+<label><input type="radio" name="lang" value="hi"><span lang="hi">हिंदी</span></label>
+</div>
+</fieldset>
 <label>Guest name in English<input name="guest" value="Pawan Thakur" maxlength="90"></label>
 <label>हिंदी नाम (वैकल्पिक)<input name="guest_hindi" placeholder="स्वतः · वैकल्पिक" maxlength="90"></label>
-<label>WhatsApp recipient (optional, include country code)<input type="tel" inputmode="tel" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label><label>Opening language<select name="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+<label>WhatsApp recipient (optional, include country code)<input type="tel" inputmode="tel" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label>
 <button>Preview invitation</button><a href="index.html">Continue without a guest name</a>
 <p style="font-size:14px">Anyone with this link can see the names and number.</p></form>
 <script>document.querySelector('form').addEventListener('submit',function(e){const n=this.elements.whatsapp;const digits=n.value.replace(/[+() -]/g,'');if(n.value.trim()&&!/^[1-9][0-9]{7,14}$/.test(digits)){e.preventDefault();n.setCustomValidity('Enter 8 to 15 digits, including the country code');n.reportValidity();n.oninput=()=>n.setCustomValidity('');return}e.preventDefault();const q=new URLSearchParams(),f=this.elements;
