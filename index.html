@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- Set theme to 1 for Banaras or 2 for Shiv-Parvati. -->
 <script id="config" type="application/json">{}</script>
-<script src="config.js?v=a7a88a83"></script>
+<script src="config.js?v=ed0ca971"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <script id="audioPack" type="application/json">{}</script>
@@ -999,6 +999,9 @@ function renderCard(lang){
  venue.querySelector('h2').textContent=t(details.venue);
  venue.querySelector('.date').replaceChildren(prettyDate(details.date,lang,true),document.createElement('br'),t(details.time));
  venue.querySelector('.message').textContent=t(details.address).replace(/\s*\n\s*/g,', ');
+ if(t(details.landmark)){
+  venue.querySelector('.message').append(document.createElement('br'),t(details.landmark));
+ }
  setMap(block('.contact').querySelector('a'),details.map);
 }
 ['en','hi'].forEach(renderCard);
@@ -2041,6 +2044,42 @@ function glow(x,y,r,amount=1){
  const g=ctx.createRadialGradient(x,y,0,x,y,r);
  g.addColorStop(0,'rgba(255,251,212,'+amount+')');g.addColorStop(.37,'rgba(255,214,114,'+.86*amount+')');g.addColorStop(.73,'rgba(255,154,28,'+.41*amount+')');g.addColorStop(1,'#ffbc3300');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)
 }
+// Small gold bursts in the two pockets of sky beside the banquet dome.
+function venueSky(seconds){
+ const phase=seconds%7.4;
+ ctx.save();
+ ctx.lineCap='round';
+ for(const [cx,cy,r,delay] of [[.266,.444,.084,.25],[.738,.451,.071,1.61]]){
+  const u=phase-delay;
+  if(u<0||u>2.32)continue;
+  const x=w*cx,y=h*cy,radius=w*r;
+  if(u<.55){
+   const q=1-(1-u/.55)**2;
+   const py=y+(.502*h-y)*(1-q);
+   ctx.globalAlpha=ramp(q,0,.23);
+   const trail=ctx.createLinearGradient(0,py,0,py+radius*.53);
+   trail.addColorStop(0,'#fff4bf');trail.addColorStop(1,'#ffbd6600');
+   ctx.strokeStyle=trail;ctx.lineWidth=1.25;
+   ctx.beginPath();ctx.moveTo(x,py);ctx.lineTo(x,Math.min(.502*h,py+radius*.53));ctx.stroke();
+   glow(x,py,w*.014,.74);
+   continue;
+  }
+  const t=(u-.55)/1.77,spread=1-(1-t)**4;
+  ctx.globalAlpha=1;
+  glow(x,y,radius*(.34+spread*.67),.64*(1-ramp(t,.015,.29)));
+  for(let j=0;j<36;j++){
+   const angle=j*2.39996+cx, len=radius*(.56+.44*(j*17%37)/36);
+   const dx=len*Math.cos(angle),dy=len*Math.sin(angle);
+   const tail=spread*(.18+.78*ramp(t,.02,.69));
+   const fall=radius*t*t*.44,px=x+spread*dx,py=y+spread*dy+fall;
+   ctx.globalAlpha=(1-ramp(t,.21+(j%4)*.06,.95))*(.63+.24*Math.cos(j+22*t));
+   ctx.lineWidth=w*.0021;ctx.strokeStyle=j%3?'#ffd37d':'#fff4cc';
+   ctx.beginPath();ctx.moveTo(x+dx*tail,y+dy*tail+fall*.65);ctx.lineTo(px,py);ctx.stroke();
+   ctx.fillStyle='#fff0b6';ctx.beginPath();ctx.arc(px,py,w*.0025,0,2*pi);ctx.fill()
+  }
+ }
+ ctx.restore()
+}
 function paint(time){
  if(joining&&time>=joinTime){
   const u=clamp((time-joinTime)/joinDuration);
@@ -2064,6 +2103,7 @@ function paint(time){
  }
  if(ids[selected]==='mehndi')henna((time-wish)*.001);
  if(!reduced){
+  if(ids[selected]==='venue'&&position===selected)venueSky((time-stillSince)/1000);
   if(position<2)tide(t);
   haldiRiver(t);
   if(position>1&&position<2)jewelLights(position-1);

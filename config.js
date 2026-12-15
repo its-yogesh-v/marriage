@@ -10,7 +10,7 @@ window.WEDDING_CONFIG = {
   boatTilt: true,
   boatTiltStrength: 2, // multiplier for sensor-driven travel and rotation
   boatDrift: true, // False for tilt-only movement
-  groomFamily: { en: "S/o Durga Prasad, Varanasi", hi: "सुपुत्र श्री दुर्गा प्रसाद, वाराणसी" },
+  groomFamily: { en: "S/o Durga Prasad (Babloo), Varanasi", hi: "सुपुत्र श्री दुर्गा प्रसाद (बबलू), वाराणसी" },
   brideFamily: { en: "D/o Surendra Sharma, Hajipur", hi: "सुपुत्री श्री सुरेन्द्र शर्मा, हाजीपुर" },
   guest: { en: "", hi: "" }, // A guest name in the URL overrides this greeting.
   wedding: {
@@ -19,6 +19,7 @@ window.WEDDING_CONFIG = {
     city: { en: "Varanasi", hi: "वाराणसी" },
     venue: { en: "Sanskriti Banquet\n& Lawn", hi: "संस्कृति बैंक्वेट\nएंड लॉन" },
     address: { en: "Ring Road, Dandupur, Varanasi, Uttar Pradesh", hi: "रिंग रोड, दांदूपुर, वाराणसी, उत्तर प्रदेश" },
+    landmark: { en: "Near Funtasia Water Park", hi: "फंटासिया वॉटर पार्क के पास" },
     map: "https://maps.app.goo.gl/XPXGkpFxjd3Z4qbH9"
   },
   mehndi: {
