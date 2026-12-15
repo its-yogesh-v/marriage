@@ -1,6 +1,6 @@
 # Yogesh weds Naina
 
-Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest link builder](https://its-yogesh-v.github.io/marriage/#admin). Swipe up to continue or down to go back. A wheel, arrow keys and the on-screen arrows also work. Tap ▶ to play the invitation with music.
+Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest link builder](https://its-yogesh-v.github.io/marriage/#admin). Swipe up to continue or down to go back. A wheel, arrow keys and the on-screen arrows also work. The invitation plays automatically. Use the speaker in the bottom-right corner to mute or unmute music.
 
 ## Choose the sending family
 
@@ -84,7 +84,7 @@ Edit config.js, save and reload. Use YYYY-MM-DD for dates. The greeting, family 
 
 ### Animation and playback
 
-Tap **▶ Play film** to start the music and automatic scene changes. **Pause** holds the picture and music together. **Resume** continues from the same point. Changing scenes by hand takes over from automatic playback. Scroll back from the names to revisit the blessing, then back again to return to the opening. The final family welcome stays on screen. **Replay** keeps the guest, side, dates, language and theme.
+A tap, swipe, scroll or navigation key pauses automatic scene changes. They resume 10 seconds after the last interaction, including when a transition was already underway. Music and interactive effects stay active while you explore. Scroll back from the names to revisit the blessing, then back again to return to the opening. The final family welcome stays on screen. **Replay** keeps the guest, side, dates, language and theme.
 
 The names tilt slightly and catch a moving highlight after the earring reveal on compatible phones. Tap the phone icon on the boat or names scene if the browser requires permission. Set `nameTilt` to false to switch off the lettering effect independently of `boatTilt`. No sensor data is sent anywhere.
 
@@ -93,19 +93,20 @@ The golden light travels from the floating diya to the crescent on Shiva’s hea
 | Setting in `config.js` | Behaviour |
 | --- | --- |
 | `sceneHolds` | Reading time in milliseconds. Greeting 5s, opening 8s, names 7s, story 10s, Haldi 7s, Mehndi 10s and venue 12s. |
+| `resumeAfterIdleSeconds` | Seconds of inactivity before automatic scene changes resume. Defaults to 10. |
 | `autoScrollDelay` | Fallback reading time in milliseconds. Set to 0 to disable auto-advance. |
 | `blessingHold` and `nameReveal` | Second illustration holds for 8s, then both names appear together over 3.65s. Both values are in milliseconds. |
 | `countdown` | Show days until the wedding in India time on a separate line below the venue heading. Set to false to hide. |
 | `crossfade` | Audio overlap in seconds, from 1 to 3. Default 2.4. The last song fades out after one play. |
 | `ambience` | Set to false to turn off soft river and bell sounds while keeping the songs. |
 
-Reduced motion disables tilt and automatic playback on load. Guests can still choose Play film. A hidden tab pauses the film until it becomes visible again. The invitation waits for a guest gesture to start music and does not save a sound preference.
+Reduced motion disables tilt and automatic scene changes. Hiding the tab or opening the builder pauses playback. Music starts automatically where allowed. If the browser blocks audio, tap the invitation or the speaker. Muting lasts for the current visit.
 
 scrollDuration controls wheel transitions in milliseconds, with a range of 1200–4200. Default 2200. Set motion to false to simplify transitions. Phone tilt starts automatically on compatible phones. `boatTiltStrength` defaults to `2` for double the original travel and rotation. Set it to `1` for the original sensitivity. If a permission icon appears, tap it to allow tilt. The boat drifts without sensor input. Use boatDrift and boatTilt to control these settings separately.
 
 ## Audio and local testing
 
-The music settings in `config.js` assign an excerpt to each scene. The opening mantra plays on personalised links. Tap the speaker before scrolling to hear the first track. Some browsers require a tap to begin playback.
+The music settings in `config.js` assign an excerpt to each scene. The opening mantra plays on personalised links.
 
 For local testing, run `python3 -m http.server 8000` in the repository and open [the compact builder](http://localhost:8000/Preview.html). The HTTP server lets the invitation load its music. Use the standalone HTML export for an offline copy.
 
