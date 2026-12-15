@@ -2044,41 +2044,80 @@ function glow(x,y,r,amount=1){
  const g=ctx.createRadialGradient(x,y,0,x,y,r);
  g.addColorStop(0,'rgba(255,251,212,'+amount+')');g.addColorStop(.37,'rgba(255,214,114,'+.86*amount+')');g.addColorStop(.73,'rgba(255,154,28,'+.41*amount+')');g.addColorStop(1,'#ffbc3300');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)
 }
-// Small gold bursts in the two pockets of sky beside the banquet dome.
+// Six staggered blooms per 7.4 seconds. Keep the sparks beside the dome.
+const venueBursts=[
+ // start, x, y, size, rise, bloom duration, pattern, tint
+ [.18,.268,.444,.090,.48,1.56,'peony','#ffcb66'],
+ [1.33,.735,.448,.078,.39,1.36,'ring','#ff9f9a'],
+ [2.12,.326,.447,.071,.45,1.48,'ring','#ffe49b'],
+ [3.34,.686,.446,.098,.53,1.89,'willow','#ffbf58'],
+ [5.04,.265,.448,.094,.43,1.72,'willow','#ffdb85'],
+ [5.42,.735,.449,.086,.43,1.54,'heart','#ffa4a1']
+];
 function venueSky(seconds){
  const phase=seconds%7.4;
  ctx.save();
  ctx.lineCap='round';
- for(const [cx,cy,r,delay] of [[.266,.444,.084,.25],[.738,.451,.071,1.61]]){
+ ctx.globalCompositeOperation='lighter';
+ for(const [delay,cx,cy,size,rise,life,pattern,tint] of venueBursts){
   const u=phase-delay;
-  if(u<0||u>2.32)continue;
-  const x=w*cx,y=h*cy,radius=w*r;
-  if(u<.55){
-   const q=1-(1-u/.55)**2;
+  if(u<0||u>=rise+life)continue;
+  const x=w*cx,y=h*cy,radius=Math.min(w*size,h*.047);
+  ctx.globalAlpha=1;
+  if(u<rise){
+   const q=1-(1-u/rise)**2;
    const py=y+(.502*h-y)*(1-q);
+   const px=x+(cx<.5?-1:1)*radius*.24*(1-q);
    ctx.globalAlpha=ramp(q,0,.23);
    const trail=ctx.createLinearGradient(0,py,0,py+radius*.53);
    trail.addColorStop(0,'#fff4bf');trail.addColorStop(1,'#ffbd6600');
    ctx.strokeStyle=trail;ctx.lineWidth=1.25;
-   ctx.beginPath();ctx.moveTo(x,py);ctx.lineTo(x,Math.min(.502*h,py+radius*.53));ctx.stroke();
-   glow(x,py,w*.014,.74);
+   ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+(cx<.5?-1:1)*radius*.08*(1-q),Math.min(.502*h,py+radius*.53));ctx.stroke();
+   glow(px,py,w*.014,.74);
    continue;
   }
-  const t=(u-.55)/1.77,spread=1-(1-t)**4;
-  ctx.globalAlpha=1;
-  glow(x,y,radius*(.34+spread*.67),.64*(1-ramp(t,.015,.29)));
-  for(let j=0;j<36;j++){
-   const angle=j*2.39996+cx, len=radius*(.56+.44*(j*17%37)/36);
-   const dx=len*Math.cos(angle),dy=len*Math.sin(angle);
-   const tail=spread*(.18+.78*ramp(t,.02,.69));
-   const fall=radius*t*t*.44,px=x+spread*dx,py=y+spread*dy+fall;
-   ctx.globalAlpha=(1-ramp(t,.21+(j%4)*.06,.95))*(.63+.24*Math.cos(j+22*t));
-   ctx.lineWidth=w*.0021;ctx.strokeStyle=j%3?'#ffd37d':'#fff4cc';
-   ctx.beginPath();ctx.moveTo(x+dx*tail,y+dy*tail+fall*.65);ctx.lineTo(px,py);ctx.stroke();
-   ctx.fillStyle='#fff0b6';ctx.beginPath();ctx.arc(px,py,w*.0025,0,2*pi);ctx.fill()
+  const t=(u-rise)/life,spread=1-(1-t)**4;
+  glow(x,y,radius*(.3+.7*spread),.56*(1-ramp(t,.01,.25)));
+  const willow=pattern==='willow',heart=pattern==='heart',ring=pattern==='ring';
+  const count=willow?24:heart?44:48;
+  for(let j=0;j<count;j++){
+   const v=(j*17%37)/37;
+   const angle=2*pi*j/count;
+   let dx,dy;
+   if(heart){
+    // Parametric heart traced by individual glowing points.
+    dx=Math.sin(angle)**3;
+    dy=(-13*Math.cos(angle)+5*Math.cos(2*angle)+2*Math.cos(3*angle)+Math.cos(4*angle)-2)/16;
+   }else if(willow){
+    const a=(j/(count-1)-.5)*3.54;
+    dx=Math.sin(a)*(.67+.32*v);
+    dy=-Math.cos(a)*(.52+.42*v);
+   }else{
+    const a=ring?angle:j*2.39996+cx;
+    const distance=ring?(j%3===0 ? .51 : 1):.48+.52*v;
+    dx=Math.cos(a)*distance;dy=Math.sin(a)*distance;
+   }
+   const fall=willow ? 1.04 : heart ? .12 : .32;
+   const span=willow ? .235 : (heart||ring) ? .052 : .135;
+   const fade=1-ramp(t,.32+v*.17,.83+v*.17);
+   const pulse=.72+.26*Math.cos(26*t+j*9);
+   const px=x+radius*dx*spread,py=y+radius*(dy*spread+fall*t*t);
+   ctx.strokeStyle=j%3?tint:'#fff2c5';
+   ctx.lineWidth=Math.max(.65,w*.0021);
+   ctx.beginPath();
+   for(let k=0;k<=6;k++){
+    const age=Math.max(0,t-span*(1-k/6)),reach=1-(1-age)**4;
+    ctx.lineTo(x+radius*dx*reach,y+radius*(dy*reach+fall*age*age));
+   }
+   ctx.globalAlpha=fade*pulse*(willow ? .81 : .63);
+   ctx.stroke();
+   ctx.globalAlpha=fade*pulse;
+   ctx.fillStyle=j%4?tint:'#fff8d2';
+   ctx.beginPath();ctx.arc(px,py,w*((heart||ring) ? .0033 : .0025),0,2*pi);ctx.fill();
+   if(j%4===0)glow(px,py,w*.011,.42);
   }
  }
- ctx.restore()
+ ctx.restore();
 }
 function paint(time){
  if(joining&&time>=joinTime){
