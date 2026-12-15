@@ -56,9 +56,22 @@ The English names Yogesh and Naina are rendered as complete vector wordmarks set
 
 Edit config.js, save and reload. Use YYYY-MM-DD for dates. The greeting, family details, story, closing, temple invocation, event titles, addresses and maps are editable. Both names appear together in a horizontal reveal. Edit welcomePrayer for the two languages of the guest opening. The illustrated couple, family and venue are artistic depictions.
 
-With no interaction the invitation advances after 10 seconds on each settled scene. The first tap, click, swipe, wheel movement or key press turns this off until reload. An ongoing transition can finish. The family welcome stays on screen. A hidden tab gets a fresh interval when reopened. Automatic scrolling stays off in the builder and with reduced motion. Set `autoScrollDelay` in milliseconds in `config.js`, or use `0` to disable it.
+### Animation and playback
 
-The blessing and name reveal form one scene. `blessingHold` sets the reading pause (5.2 seconds) before `nameReveal` animates the names (3.65 seconds). Both settings use milliseconds. The default Banaras theme uses the earrings as the light sources. The alternate theme starts with Shiva and Parvati and uses floating diyas for the reveal. On the Mehndi page, either palm’s initial reveals the same heart. The initials come from the English names in `config.js`. Edit `mehndiSecret` in each language to change the three lines inside the heart. Separate lines with `\n` and use `{bride}` and `{groom}` for the configured names.
+The invitation advances automatically until the first tap, swipe, scroll or key press. The blessing and name reveal play together as one chapter. A transition already in progress can finish. The family welcome stays on screen until you choose **Replay** or go back. Replay starts at the greeting for personalised invitations and at the first illustration for generic ones. It keeps the guest, language and theme, and enables automatic playback again.
+
+The golden light travels from the floating diya to the crescent on Shiva’s head in the Banaras theme. The Shiv–Parvati theme reverses that journey. On the Mehndi page, either hidden initial reveals the heart and triggers a short vibration on supported phones. The initials come from the English names in `config.js`. Edit `mehndiSecret` for the three lines inside the heart, using `\n` for line breaks and `{bride}` and `{groom}` for names.
+
+| Setting in `config.js` | Behaviour |
+| --- | --- |
+| `sceneHolds` | Reading time in milliseconds. Greeting 5s, opening 8s, names 7s, story 10s, Haldi 7s, Mehndi 10s and venue 12s. |
+| `autoScrollDelay` | Fallback reading time in milliseconds. Set to 0 to disable auto-advance. |
+| `blessingHold` and `nameReveal` | Second illustration holds for 8s, then both names appear together over 3.65s. Both values are in milliseconds. |
+| `countdown` | Show days until the wedding in India time on the venue page. Set to false to hide. |
+| `crossfade` | Audio overlap in seconds, from 1 to 3. Default 2.4. The last song fades out after one play. |
+| `ambience` | Set to false to turn off soft river and bell sounds while keeping the songs. |
+
+Reduced motion disables auto-advance and lets guests move manually between the blessing and the names. A hidden tab gets a fresh reading interval on return. The invitation waits for a guest gesture to start music and does not save a sound preference.
 
 scrollDuration controls wheel transitions in milliseconds, with a range of 1200–4200. Default 2200. Set motion to false to simplify transitions. Phone tilt starts automatically on compatible phones. `boatTiltStrength` defaults to `2` for double the original travel and rotation. Set it to `1` for the original sensitivity. If a permission icon appears, tap it to allow tilt. The boat drifts without sensor input. Use boatDrift and boatTilt to control these settings separately.
 
