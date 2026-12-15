@@ -755,14 +755,14 @@ main{width:100%;height:100%;box-shadow:none}
 <label><input type="radio" name="lang" value="hi"><span lang="hi">हिंदी</span></label>
 </div>
 </fieldset>
-<label>Default WhatsApp number in exported files (optional)<input id="phone" inputmode="tel" type="tel" maxlength="24" autocomplete="off"></label>
+<label>WhatsApp for exports (optional, +91 by default)<input id="phone" placeholder="10 digits or +country code and number" inputmode="tel" type="tel" maxlength="24" autocomplete="off"></label>
 <button id="saveConfig">Download config.js</button><button id="download">Export standalone HTML</button>
 <p id="exportHint">Replace config.js beside index.html and refresh to apply your settings. Leave the number blank to let guests choose a WhatsApp chat. Adding a number makes it public. The export includes the theme, opening language and WhatsApp setting.</p>
 <div class="pair">
 <label>Guest name<input id="englishName" maxlength="90" placeholder="Pawan Thakur" autocomplete="off"></label>
 <label>Hindi spelling (override)<input id="hindiName" maxlength="90" placeholder="वैकल्पिक" autocomplete="off"></label>
 </div><p id="spelling" aria-live="polite"></p>
-<label>WhatsApp for this link only (optional, include country code)<input id="linkPhone" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
+<label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or +country code and number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
 <label>Personalised link<textarea readonly id="shareLink" rows="3"></textarea></label>
 <p id="hint" role="status"></p>
 <div class="tools"><button id="previewLink">Preview</button><button id="copyLink">Copy link</button></div>
@@ -896,12 +896,16 @@ function setMap(a,link){
  a.hidden=true;
 }
 const stage=document.getElementById('stage'), get=id=>document.getElementById(id);
-const first=config.theme===2?'2':'1', opts=new URLSearchParams(location.search);
+// Preserve a literal international prefix without changing spaces in guest names.
+function linkParams(input){
+ return new URLSearchParams(input.replace(/(^|[?&])((?:whatsapp|w)=)\+/g,'$1$2%2B'));
+}
+const first=config.theme===2?'2':'1', opts=linkParams(location.search);
 // Compact links keep guest fields after # so preview requests get only the shared page.
 const compactFields={g:'guest',h:'guest_hindi',l:'lang',t:'theme',w:'whatsapp'};
 const shortHash=/^#[ghltw]=/.test(location.hash)?location.hash:'';
 if(shortHash){
- const fields=new URLSearchParams(shortHash.slice(1));
+ const fields=linkParams(shortHash.slice(1));
  for(const [key,name] of Object.entries(compactFields)){
   if(fields.has(key)&&!opts.has(name))opts.set(name,fields.get(key));
  }
@@ -1262,7 +1266,7 @@ function makeLink(){
  out.value=url?url.href:suffix;
  hint.textContent=url?'Anyone with the link can see the guest name.':'Preview locally, or enter the published address to create a full link. The guest name is visible in the URL.';
  if(rawPhone&&!recipient){
-  hint.textContent='Use 8 to 15 digits with the country code, or clear the number to open the chat picker.';
+  hint.textContent='Enter 10 digits for India or a full international number, or leave blank to choose a chat.';
   out.value='';
  }else if(recipient)hint.textContent='The guest and recipient number are visible to everyone who has this link.';
  byId('copyLink').disabled=byId('previewLink').disabled=!!rawPhone&&!recipient;
@@ -1286,7 +1290,7 @@ byId('localAdmin').onclick=()=>{location.hash='admin';openBuilder()};
 builder.addEventListener('input',makeLink);
 byId('download').onclick=async()=>{
  const phone=waNumber(byId('phone').value);
- if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter the country code and WhatsApp number, using 8 to 15 digits.';byId('phone').focus();return}
+ if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter 10 digits for India or a full international number.';byId('phone').focus();return}
  const newConfig=JSON.stringify(settings(phone)).replace(/</g,'\\u003c');
  const pack={};
  byId('download').disabled=true;
@@ -1321,7 +1325,13 @@ window.addEventListener('hashchange',()=>{
 openBuilder();
 const textFor=(en,hi)=>document.documentElement.lang==='hi'?hi:en;
 const sound=byId('sound');
-function waNumber(raw){const n=String(raw||'').replace(/[\s()+-]/g,'');return /^[1-9]\d{7,14}$/.test(n)?n:''}
+function waNumber(raw){
+ const value=String(raw??'').replace(/[\s()-]/g,'');
+ if(/^0?[1-9]\d{9}$/.test(value))return '91'+value.slice(-10);
+ if(!/^\+?[1-9]\d{7,14}$/.test(value))return '';
+ // Keep the + on a ten-digit international number so a second pass won't add 91.
+ return value.startsWith('+')&&value.length===11?value:value.replace(/^\+/,'');
+}
 function refreshContact(){
  const hi=document.documentElement.lang==='hi';
  const name=hi?guestHi||guest:guest||guestHi;
@@ -1333,7 +1343,7 @@ function refreshContact(){
  byId('rsvpHelp').textContent=textFor('For RSVP, choose our chat in WhatsApp and tap Send.','पुष्टि के लिए WhatsApp पर हमारी चैट चुनें और संदेश भेजें।');
  for(const el of document.querySelectorAll('.rsvp')){
   el.hidden=false;el.rel='noopener noreferrer';el.referrerPolicy='no-referrer';
-  el.href='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
+  el.href='https://wa.me/'+phone.replace(/^\+/,'')+'?text='+encodeURIComponent(msg);
  }
  updateSound();
 }
@@ -2198,8 +2208,8 @@ function settings(phone){
 }
 byId('saveConfig').onclick=()=>{
  const phone=waNumber(byId('phone').value);
- if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter a WhatsApp number with country code.';byId('phone').focus();return}
- const source='// 1 = Banaras, 2 = Shiv–Parvati. WhatsApp includes country code.\nwindow.WEDDING_CONFIG = '+JSON.stringify(settings(phone),null,2)+';\n';
+ if(!phone&&byId('phone').value.trim()){byId('exportHint').textContent='Enter 10 digits for India or a full international number.';byId('phone').focus();return}
+ const source='// 1 = Banaras, 2 = Shiv–Parvati. 10-digit WhatsApp numbers default to +91.\nwindow.WEDDING_CONFIG = '+JSON.stringify(settings(phone),null,2)+';\n';
  const a=document.createElement('a');a.download='config.js';a.href=URL.createObjectURL(new Blob([source],{type:'text/javascript;charset=utf-8'}));document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  byId('exportHint').textContent='Replace config.js in your local folder and refresh to apply the updated settings.';
