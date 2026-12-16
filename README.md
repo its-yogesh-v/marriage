@@ -71,6 +71,7 @@ All query parameters are optional. Start with `?`, join fields with `&` and use 
 | `lang` | `en` or `hi` | Opening language. Otherwise the card uses the saved preference or the configured default. |
 | `side` | `groom` or `bride` | Name order and ceremony schedule. Defaults to groom. |
 | `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the Ganesha greeting. Defaults to the theme in `config.js`. |
+| `v` | Automatic | Deployment timestamp added by the builders. Older links still work. |
 | `whatsapp` | `XXXXXXXXXX` | RSVP recipient for this link. Enter 10 digits for India (+91) or a full international number. |
 
 With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card includes family by default. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
@@ -108,6 +109,12 @@ The golden light travels from the floating diya to the crescent on Shiva’s hea
 Reduced motion disables tilt and automatic scene changes. Hiding the tab or opening the builder pauses playback. Music starts automatically where allowed. If the browser blocks audio, tap the invitation or the speaker. Muting lasts for the current visit.
 
 scrollDuration controls wheel transitions in milliseconds, with a range of 1200–4200. Default 2200. The Mehndi lights take 3650 ms at this setting and scale with scrollDuration up to 5200 ms. Scroll back to reverse the effect. Set motion to false to simplify transitions. Phone tilt starts automatically on compatible phones. `boatTiltStrength` defaults to `2` for double the original travel and rotation. Set it to `1` for the original sensitivity. If a permission icon appears, tap it to allow tilt. The boat drifts without sensor input. Use boatDrift and boatTilt to control these settings separately.
+
+## Getting the latest invitation
+
+The builders add a short release stamp before the guest details, for example `?v=t1abcd#g=Pawan+Thakur`. The invitation checks the publication date on opening, when the tab becomes visible again, on reconnecting and hourly while visible. It requests only the page headers, without guest details. A newer release opens in the same tab and keeps the original guest options. A failed check leaves the current invitation usable. Standalone copies opened offline stay on the exported version.
+
+GitHub Pages supplies the timestamp automatically. When editing `config.js` or `builder.js`, also refresh its `?v=` reference in both HTML files. Use the first eight characters of `git hash-object <filename>`. In-app message thumbnails can refresh separately from the invitation.
 
 ## Audio and local testing
 

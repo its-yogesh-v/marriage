@@ -21,6 +21,10 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   const names=(side==='bride'?[config.bride,config.groom]:[config.groom,config.bride]).map(n=>n[lang]||n.en);
   const theme=choice('theme')||String(config.theme);
   url.search='';url.hash='';
+  // Shared by single, WhatsApp and bulk links. Personal details stay in the fragment.
+  const modified=Date.parse(document.lastModified);
+  if(url.origin===location.origin&&/^https?:$/.test(url.protocol)&&Number.isFinite(modified))
+   url.searchParams.set('v',Math.floor(modified/1000).toString(36));
   return {lang,hi,recipient,url,names,theme,side,withFamily:familyBox?.checked??true};
  }
  function invite(en,override,s){
