@@ -5,6 +5,8 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
  let side=['b','bride'].includes(params.get('side'))?'bride':'groom';
  const status=el('hint'),out=el('shareLink'),bulk=el('bulk'),rows=el('rows'),list=el('guestList');
  let batch=[],revision=0;
+ const familyBox=el('inviteFamily');
+ if(familyBox)familyBox.checked=params.get('family')!=='0';
  root.querySelector('[name=side][value='+side+']').checked=true;
  function selection(){
   const lang=choice('lang'),hi=lang==='hi',phone=el('linkPhone').value.trim(),recipient=waNumber(phone);
@@ -19,7 +21,7 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   const names=(side==='bride'?[config.bride,config.groom]:[config.groom,config.bride]).map(n=>n[lang]||n.en);
   const theme=choice('theme')||String(config.theme);
   url.search='';url.hash='';
-  return {lang,hi,recipient,url,names,theme,side};
+  return {lang,hi,recipient,url,names,theme,side,withFamily:familyBox?.checked??true};
  }
  function invite(en,override,s){
   const q=new URLSearchParams(),auto=hindiName(en),hi=override||auto;
@@ -28,15 +30,16 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   if(s.lang!==config.language||!q.size)q.set('l',s.lang);
   if(s.theme!==String(config.theme))q.set('t',s.theme);
   if(s.side==='bride')q.set('s','b');
+  if(!s.withFamily)q.set('f','0');
   if(s.recipient)q.set('w',s.recipient);
   const url=new URL(s.url);url.hash=q.toString();
   const name=s.hi?hi||en:en||hi;
   const when=new Intl.DateTimeFormat(s.hi?'hi-IN-u-nu-deva':'en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(config.wedding.date));
   const [a,b]=s.names,city=config.wedding.city[s.lang];
-  const greeting=s.hi?(name?'प्रिय '+name+',':'सादर नमस्कार,'):(name?'Dear '+name+',':'Dear friends and family,');
+  const greeting=s.hi?(name?'प्रिय '+name+',':'सादर नमस्कार,'):(name?'Dear '+name+',':'Namaste,');
   const message=s.hi
-   ?'आपको सपरिवार '+a+' और '+b+' के शुभ विवाह पर सादर आमंत्रित करते हैं। '+when+' को '+city+' में आपका इंतज़ार रहेगा।'
-   :'We warmly invite you and your family to celebrate the wedding of '+a+' and '+b+' on '+when+' in '+city+'. We hope you’ll join us!';
+   ?(s.withFamily?'आपको सपरिवार ':'आपको ')+a+' और '+b+' के शुभ विवाह पर सादर आमंत्रित करते हैं। '+when+' को '+city+' में आपका इंतज़ार रहेगा।'
+   :'We warmly invite you'+(s.withFamily?' and your family':'')+' to celebrate the wedding of '+a+' and '+b+' on '+when+' in '+city+'. We hope you’ll join us!';
   return {en,hi,url:url.href,message:greeting+'\n\n'+message+'\n\n'+url.href};
  }
  function share(item){

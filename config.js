@@ -61,6 +61,10 @@ window.WEDDING_CONFIG = {
     request: {en: "It began with a simple request,\nacross two cities, miles apart.", hi: "एक छोटी सी पहल,\nदो शहरों के बीच अनगिनत बातें।"},
     meeting: {en: "What seemed like a coincidence\nwas destiny writing our forever.", hi: "फिर एक मुलाकात,\nऔर तक़दीर ने लिख दी उम्र भर की कहानी।"}
   },
+  unnamedGreeting: {
+    en: "With immense joy, we invite {guest} to celebrate the beginning of our forever.",
+    hi: "हम बड़े हर्ष के साथ {guest} अपने विवाह में सादर आमंत्रित करते हैं।"
+  },
   greeting: {
     en: "Your presence and blessings would make our celebration truly special.",
     hi: "आपके आगमन और आशीर्वाद से हमारा यह शुभ अवसर और भी विशेष हो जाएगा।"
@@ -79,7 +83,7 @@ window.WEDDING_CONFIG = {
     en: "Our families warmly welcome {guest} to Kashi for our wedding.",
     hi: "काशी में हमारे विवाह पर {guest} का हार्दिक स्वागत है।"
   },
-  closing: { en: "Our families welcome you to Kashi. Come bless us as we begin our life together.", hi: "काशी में आप सभी का हार्दिक स्वागत है। हमारे नए जीवन की शुरुआत पर अपना आशीर्वाद देने ज़रूर आइए।" },
+  closing: { en: "Our families welcome {guest} to Kashi. Come bless us as we begin our life together.", hi: "काशी में {guest} हार्दिक स्वागत है। हमारे नए जीवन की शुरुआत पर अपना आशीर्वाद देने ज़रूर आइए।" },
   motion: true,   // false uses simple scene changes
   music: {
     ganesha: "audio/ganesha.mp3",

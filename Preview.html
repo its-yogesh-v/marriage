@@ -50,7 +50,9 @@ small{font-size:10px;letter-spacing:.22em}
 #bulk{margin-bottom:12px}
 .openingLanguage{margin-top:13px}
 .openingLanguage legend{font-size:14px}
-</style><script src="config.js?v=3d05e25d"></script><script src="builder.js?v=f3e689d6"></script>
+label.inviteFamily{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;margin:3px 0;text-align:left;font:500 15px/1.3 system-ui}
+label.inviteFamily #inviteFamily{display:inline-block;width:19px;height:19px;min-height:0;margin:0;flex:none;accent-color:#f2c479;cursor:pointer;padding:0}
+</style><script src="config.js?v=f7538e38"></script><script src="builder.js?v=593d8850"></script>
 <form autocomplete="off"><small>Invitation link builder</small><h1>Wedding invitations</h1>
 <fieldset class="openingLanguage">
 <legend>Opening language</legend>
@@ -69,6 +71,7 @@ small{font-size:10px;letter-spacing:.22em}
 <label>Guest name in English<input id="englishName" name="guest" value="Pawan Thakur" autocomplete="off" maxlength="90"></label>
 <label>Guest name in Hindi<input id="hindiName" name="guest_hindi" lang="hi" aria-describedby="spelling" autocomplete="off" maxlength="90"></label>
 <p id="spelling" aria-live="polite"></p>
+<label class="inviteFamily"><input id="inviteFamily" type="checkbox" checked>Invite with family</label>
 <label>WhatsApp for RSVPs (optional, +91 by default)<input type="tel" inputmode="tel" id="linkPhone" name="whatsapp" maxlength="24" autocomplete="off" placeholder="Leave blank to choose a chat"></label><div class="actions"><button type="button" id="copyLink">Copy link</button><a id="openLink" target="_blank" rel="noopener noreferrer" title="Open invitation in a new tab">Open link</a></div><textarea id="shareLink" hidden readonly rows="2" aria-label="Personalised link"></textarea>
 <button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
 <p id="hint" role="status"></p>

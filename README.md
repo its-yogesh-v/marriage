@@ -1,6 +1,6 @@
 # Yogesh weds Naina
 
-Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest link builder](https://its-yogesh-v.github.io/marriage/#admin). Swipe up to continue or down to go back. A wheel, arrow keys and the on-screen arrows also work. The invitation plays automatically. Use the speaker in the bottom-right corner to mute or unmute music.
+Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest link builder](https://its-yogesh-v.github.io/marriage/#admin). Swipe up to continue or down to go back. A wheel, arrow keys and the on-screen arrows also work. The invitation plays automatically. The speaker is at the top right and the language switch is at the bottom right.
 
 ## Choose the sending family
 
@@ -29,6 +29,10 @@ The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` sta
 
 The builder and [compact builder](https://its-yogesh-v.github.io/marriage/Preview.html) start with Pawan Thakur. The base invitation stays generic.
 
+Every invitation starts with the Ganesha greeting. **Invite with family** is checked by default in both builders. Leave the guest fields blank for “You and your family” or uncheck the box for “You”. The same choice applies to the closing, WhatsApp invitations and all links in the current batch. Names that already end in “and family” keep their original wording.
+
+For an individual invitation, use [Pawan Thakur alone](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&f=0) or [an unnamed invitation for one](https://its-yogesh-v.github.io/marriage/?family=0). The compact field is `f=0`.
+
 ### WhatsApp and bulk invitations
 
 **Share on WhatsApp** prepares a personal message in the selected language. Choose a guest chat, review it and tap Send. The optional RSVP number controls where replies go. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
@@ -41,7 +45,7 @@ Pawan Thakur,पवन ठाकुर
 Krishna Thakur,कृष्ण ठाकुर
 ```
 
-Choose **Generate links** after pasting. Each row has Copy and WhatsApp actions. **Download CSV** saves the names, links and invitation messages. Changing the side, language, theme or RSVP number clears the previous results. Generate them again to apply the changes. The guest list is processed locally. Keep the exported CSV private.
+Choose **Generate links** after pasting. Each row has Copy and WhatsApp actions. **Download CSV** saves the names, links and invitation messages. Changing the family checkbox, side, language, theme or RSVP number clears the previous results. Generate them again to apply the changes. The guest list is processed locally. Keep the exported CSV private.
 
 ### Full query format
 
@@ -62,13 +66,14 @@ All query parameters are optional. Start with `?`, join fields with `&` and use 
 | Parameter | Example | What it controls |
 | --- | --- | --- |
 | `guest` | `Pawan+Thakur` | English name on the Ganesha greeting and the family welcome. |
+| `family` | `0` or `1` | Set to `0` to omit the family wording. Defaults to `1`. |
 | `guest_hindi` | `पवन+ठाकुर` | Optional correction to the suggested Hindi spelling. |
 | `lang` | `en` or `hi` | Opening language. Otherwise the card uses the saved preference or the configured default. |
 | `side` | `groom` or `bride` | Name order and ceremony schedule. Defaults to groom. |
-| `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the optional greeting. Defaults to the theme in `config.js`. |
+| `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the Ganesha greeting. Defaults to the theme in `config.js`. |
 | `whatsapp` | `XXXXXXXXXX` | RSVP recipient for this link. Enter 10 digits for India (+91) or a full international number. |
 
-With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card adds “and family” automatically. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
+With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card includes family by default. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
 
 Both link builders, `whatsapp` query, `w` shortcut and `config.js` add **+91** to a local 10-digit number. A number that already includes 91 and the 10 local digits keeps its prefix. For another country, include the leading `+` (encoded as `%2B` in a URL).
 

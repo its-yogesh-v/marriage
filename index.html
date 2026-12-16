@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- Set theme to 1 for Banaras or 2 for Shiv-Parvati. -->
 <script id="config" type="application/json">{}</script>
-<script src="config.js?v=3d05e25d"></script>
+<script src="config.js?v=f7538e38"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <script id="audioPack" type="application/json">{}</script>
@@ -30,6 +30,8 @@
  #lotus.loading use{transform-origin:50px 72px;animation:breatheLotus 1.4s ease-in-out infinite alternate}
  @keyframes breatheLotus{from{rotate:0deg}to{rotate:var(--spread)}}
 }
+label.inviteFamily{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;margin:3px 0;text-align:left;font:500 15px/1.3 system-ui}
+label.inviteFamily #inviteFamily{display:inline-block;width:19px;height:19px;min-height:0;margin:0;flex:none;accent-color:#f2c479;cursor:pointer;padding:0}
 </style></head><body>
 <div id="lotus" class="loading" role="status" aria-label="Loading invitation · निमंत्रण खुल रहा है">
 <svg viewBox="0 0 100 100" fill="#7c2331" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
@@ -298,7 +300,8 @@ main{width:100%;height:100%;box-shadow:none}
 #stage #venue .contact .action:first-child{background:#ffe7be;color:#631125;box-shadow:0 2px 7px #350c2088,inset 0 0 0 3px #ffedcc,inset 0 0 0 4px #9b57376e}
 #stage #rsvpHelp{font:500 max(12px,3.4cqw)/1.35 system-ui;bottom:calc(5% + max(44px,11.8cqw) + 2.2cqw);left:9%;width:82%;padding:6px 12px;border:0;background:#4e0b1dda}
 #stage #lang,#stage #musicbar,#prev{position:absolute;top:max(1.8%,env(safe-area-inset-top));right:3.5%;background:#590e22f2;border-color:#ffe4ae;box-shadow:0 1px 6px #68141933;z-index:6}
-#stage #musicbar{top:auto;bottom:max(3.2%,env(safe-area-inset-bottom));left:auto;right:max(2.5%,env(safe-area-inset-right));transform-origin:bottom right}
+#stage #musicbar{left:auto;right:max(2.5%,env(safe-area-inset-right));transform-origin:top right}
+#stage #lang{top:auto;bottom:max(3.2%,env(safe-area-inset-bottom));left:auto;right:max(2.5%,env(safe-area-inset-right));transform-origin:bottom right}
 #prev{left:calc(3.5% + 52px);right:auto;width:44px;height:45px;cursor:pointer;border:1px solid #ffe4ae;border-radius:50%;color:#ffe4ae;display:grid;place-items:center}
 #prev svg{width:20px;height:20px}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -375,7 +378,7 @@ main{width:100%;height:100%;box-shadow:none}
 #meter button{position:relative;height:100%;width:8.5%;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
 #meter button i{display:block}
 #stage #lang button{min-width:0;padding-inline:2.35cqw}
-#stage #lang{right:2.5%}
+
 #stage #prev{left:2.5%}
 #stage #blessing .guest{font-size:5.25cqw;overflow-wrap:anywhere}
 #stage .action{cursor:pointer}
@@ -525,7 +528,7 @@ main{width:100%;height:100%;box-shadow:none}
  #stage{width:50dvh;height:100dvh;box-shadow:0 0 5dvh #240b1738}
 }
 @media(max-aspect-ratio:3/5){#vista{display:none}#stage{width:100vw;height:100dvh}}
-@media(max-height:520px) and (orientation:landscape){#stage #lang,#stage #musicbar,#stage #prev{scale:.7;transform-origin:top left}#stage #lang{transform-origin:top right}#stage #musicbar{transform-origin:bottom right}#stage #nudge{height:28px;font-size:8px}}
+@media(max-height:520px) and (orientation:landscape){#stage #lang,#stage #musicbar,#stage #prev{scale:.7;transform-origin:top left}#stage #lang{transform-origin:bottom right}#stage #musicbar{transform-origin:top right}#stage #nudge{height:28px;font-size:8px}}
 #stage .prayer{z-index:2}
 #stage #ganesha .prayer{top:9.3%;font-size:3.5cqw}
 #stage .signature.traced span{padding-top:.2cqw}
@@ -559,7 +562,7 @@ main{width:100%;height:100%;box-shadow:none}
 
 #stage #ganesha .copy{top:37%;height:39%;left:11%;width:78%;text-align:center}
 #stage #ganesha .kicker{font:italic 5.25cqw/1.4 Cormorant;text-transform:none;letter-spacing:0;color:#ffdea4;margin:0 auto 3.3cqw}
-#stage #ganesha .forGuest{font:400 9cqw/1.21 Playfair,serif;letter-spacing:0;color:#ffe9ac;text-wrap:balance}
+#stage #ganesha .forGuest{overflow-wrap:anywhere;font:400 9cqw/1.21 Playfair,serif;letter-spacing:0;color:#ffe9ac;text-wrap:balance}
 #stage #ganesha .kin{font:italic 5.7cqw/1.4 Playfair;margin:1.5cqw auto 2.2cqw}
 #stage #ganesha .message{font:500 5cqw/1.3 Cormorant;max-width:68cqw;text-wrap:balance;color:#ffebcc;margin:3cqw auto 0}
 #stage #ganesha .copy:lang(hi) :is(p,h2){font-family:Kashi;font-style:normal;line-height:1.52}
@@ -854,6 +857,7 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 <label>Guest name<input id="englishName" maxlength="90" placeholder="Pawan Thakur" autocomplete="off"></label>
 <label>Hindi name<input id="hindiName" lang="hi" aria-describedby="spelling" maxlength="90" autocomplete="off"></label>
 </div><p id="spelling" aria-live="polite"></p>
+<label class="inviteFamily"><input id="inviteFamily" type="checkbox" checked>Invite with family</label>
 <label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or +country code and number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
 <label>Personalised link<textarea readonly id="shareLink" rows="3"></textarea></label>
 <div class="tools"><button type="button" id="copyLink">Copy link</button><a id="openLink" target="_blank" rel="noopener noreferrer" title="Open invitation in a new tab">Open link</a></div><button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
@@ -974,7 +978,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="builder.js?v=f3e689d6"></script>
+<script src="builder.js?v=593d8850"></script>
 <script>
 
 const siteTemplate='<!doctype html>\n'+'<html lang="en"><head>'+document.head.innerHTML+'</head><body>'+document.body.innerHTML+'</body></html>';
@@ -1011,8 +1015,8 @@ function linkParams(input){
 }
 const first=config.theme===2?'2':'1', opts=linkParams(location.search);
 // Compact links keep guest fields after # so preview requests get only the shared page.
-const compactFields={g:'guest',h:'guest_hindi',l:'lang',t:'theme',w:'whatsapp',s:'side'};
-const shortHash=/^#[ghltws]=/.test(location.hash)?location.hash:'';
+const compactFields={g:'guest',h:'guest_hindi',l:'lang',t:'theme',w:'whatsapp',s:'side',f:'family'};
+const shortHash=/^#[ghltwsf]=/.test(location.hash)?location.hash:'';
 if(shortHash){
  const fields=linkParams(shortHash.slice(1));
  for(const [key,name] of Object.entries(compactFields)){
@@ -1259,20 +1263,30 @@ const guest=clean(params.get('guest')) || clean(params.get('name')) || (hasGuest
 const overrideHi=clean(params.get('guest_hindi'))||clean(params.get('guest_hi')) || (hasGuest?'':clean(config.guest?.hi));
 const guestHi=overrideHi||hindiName(guest);
 const cover=document.getElementById('blessing');
-if(guest||guestHi){
+const named=!!(guest||guestHi);
+const withFamily=params.get('family')!=='0';
+function recipient(hi){
+ const name=hi?guestHi||guest:guest||guestHi;
+ const family=withFamily&&!/(?:\bfamily|\bparivar|परिवार|सपरिवार)[.।! ]*$/iu.test(name);
+ return {name,family};
+}
+{
  const page=get('closing');page.classList.add('personalized');
  for(const box of page.querySelectorAll('.copy')){
-  const hi=box.lang==='hi',value=hi?guestHi||guest:guest||guestHi;
-  const suffix=/(?:\bfamily|\bparivar|परिवार|सपरिवार)[.।! ]*$/iu.test(value)?'':hi?' एवं परिवार':' and family';
+  const hi=box.lang==='hi',{name,family}=recipient(hi);
+  const value=named?name+(family?(hi?' एवं परिवार':' and family'):'')
+   :hi?(family?'आपका एवं आपके परिवार का':'आपका'):(family?'You and your family':'You');
   const message=box.querySelector('.message');
-  const [opening,closing]=local(config.personalWelcome,box.lang).split('{guest}');
-  const who=document.createElement('p');who.className='recipient';who.textContent=value+suffix;
-  const after=document.createElement('p');after.className='message';after.textContent=closing||'';
-  message.textContent=opening;message.after(who,after);
+  const template=local(named?config.personalWelcome:config.closing,box.lang);
+  if(!template.includes('{guest}'))continue;
+  const [opening,closing]=template.split('{guest}');
+  const who=document.createElement('p');who.className='recipient';who.textContent=value;
+  const after=document.createElement('p');after.className='message';after.textContent=closing.trim();
+  message.textContent=opening.trim();message.after(who,after);
  }
 }
-const personalized=!!(hasGuest&&(guest||guestHi)),firstPage=personalized?-1:0;
-if(personalized){
+const firstPage=-1;
+{
  const gate=document.createElement('section');
  gate.id='ganesha';gate.className='dark';gate.dataset.art='ganesha';
  gate.innerHTML='<div class="art"></div><div class="aura"></div><div class="wick"></div><div class="wick"></div>';
@@ -1304,14 +1318,17 @@ if(personalized){
   const line=document.createElement('div');line.className='prayer';line.lang=lang;
   line.textContent=local(config.welcomePrayer,lang)||config.invocation;
   gate.append(line);
-  const hi=lang==='hi',val=hi?guestHi||guest:guest||guestHi,box=document.createElement('div');
+  const hi=lang==='hi',{name,family}=recipient(hi),box=document.createElement('div');
   box.lang=lang;box.className='copy';
   const add=(tag,cls,value)=>{const elem=document.createElement(tag);elem.className=cls;elem.textContent=value;box.append(elem)};
-  add('p','kicker',hi?'स्नेहिल आमंत्रण':'A heartfelt invitation for');
-  add('h2','forGuest',val);
-  if(!/(?:\bfamily|\bparivar|परिवार|सपरिवार)[.।! ]*$/iu.test(val))add('p','kin',hi?'एवं परिवार':'& Family');
+  const [intro,outro]=named||!config.unnamedGreeting
+   ?[hi?'स्नेहिल आमंत्रण':'A heartfelt invitation for',local(config.greeting,lang)]
+   :local(config.unnamedGreeting,lang).split('{guest}');
+  add('p','kicker',intro.trim());
+  add('h2','forGuest',name||(hi?'आपको':'You'));
+  if(family)add('p','kin',named?(hi?'एवं परिवार':'and family'):(hi?'एवं आपके परिवार को':'and your family'));
   box.insertAdjacentHTML('beforeend',ornament);
-  add('p','message',local(config.greeting,lang));
+  add('p','message',(outro||'').trim());
   gate.append(box);
  }
  get('blessing').before(gate);
@@ -1410,7 +1427,7 @@ byId('download').onclick=async()=>{
 };
 window.addEventListener('hashchange',()=>{
  if(['#admin','#personalize'].includes(location.hash)){openBuilder();return}
- if((shortHash||/^#[ghltws]=/.test(location.hash))&&location.hash!==shortHash)location.reload();
+ if((shortHash||/^#[ghltwsf]=/.test(location.hash))&&location.hash!==shortHash)location.reload();
 });
 openBuilder();
 const textFor=(en,hi)=>document.documentElement.lang==='hi'?hi:en;
@@ -1745,6 +1762,120 @@ function createHaldiRiver(){
  }
 }
 const haldiRiver=reduced?null:createHaldiRiver();
+
+// Keep the garden behind the hands and text. All anchors below use the 490 × 988 portrait.
+function createGarden(){
+ const art=get('mehndi').querySelector('.art'),sheet=sheetFor(art);
+ const surface=document.createElement('canvas'),g=surface.getContext('2d');
+ surface.className='flow';surface.setAttribute('aria-hidden','true');
+ const density=economical?1:1.5;
+ surface.width=490*density;surface.height=988*density;
+ g.scale(density,density);art.append(surface);
+ const pattern=document.createElement('canvas'),p=pattern.getContext('2d');
+ pattern.width=pattern.height=600;
+ p.translate(300,300);p.scale(2,2);p.lineWidth=.7;p.strokeStyle='#ffda85';p.fillStyle='#ffe3a5';
+ for(const r of [51,56,89,95,126,132]){
+  p.beginPath();p.arc(0,0,r,0,pi*2);p.stroke();
+ }
+ for(let i=0;i<24;i++){
+  p.rotate(pi/12);
+  p.beginPath();
+  p.moveTo(0,-52);p.bezierCurveTo(20,-69,2,-75,0,-89);p.bezierCurveTo(-2,-75,-20,-69,0,-52);
+  p.moveTo(0,-96);p.bezierCurveTo(31,-116,7,-127,0,-141);p.bezierCurveTo(-7,-127,-31,-116,0,-96);
+  p.moveTo(0,-105);p.quadraticCurveTo(13,-116,0,-128);p.quadraticCurveTo(-13,-116,0,-105);p.stroke();
+  for(const y of [-64,-92,-115,-145]){p.beginPath();p.arc(0,y,1.65,0,2*pi);p.fill()}
+ }
+ const halo=document.createElement('canvas'),b=halo.getContext('2d');
+ halo.width=halo.height=112;
+ const light=b.createRadialGradient(56,56,0,56,56,56);
+ for(const [q,c] of [[0,'#fff9b9'],[.12,'#ffcc608c'],[.47,'#ff921c47'],[1,'#ff921c00']])light.addColorStop(q,c);
+ b.fillStyle=light;b.fillRect(0,0,112,112);
+ function gleam(x,y,r,alpha){
+  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=alpha;
+  g.drawImage(halo,x-r,y-r,r*2,r*2);g.restore()
+ }
+ function patch(x,y,width,height,dx=0,dy=0){
+  g.drawImage(sheet,1.7+x*622.33/490,3.74+y*1246.52/988,width*622.33/490,height*1246.52/988,x+dx,y+dy,width,height);
+ }
+ function lantern(x,y,pivot,t,phase,fade){
+  const angle=.065*Math.sin(1.65*t+phase)+.014*Math.sin(2.31*t+phase);
+  g.save();g.translate(x,pivot);g.rotate(angle);g.translate(-x,-pivot);
+  patch(x-21,pivot,42,y-pivot+35);
+  gleam(x,y,53,(.5+.12*Math.sin(5*t+phase)+.055*Math.sin(12*t+phase*2))*fade);
+  gleam(x,y,16,.64*fade);g.restore()
+ }
+ function lotus(x,y,scale,open){
+  g.save();g.translate(x,y);g.scale(scale,scale);
+  for(let row=0;row<2;row++){
+   const petal=g.createLinearGradient(0,0,0,-25);
+   petal.addColorStop(0,'#a83642');petal.addColorStop(.55,row?'#f4a193':'#e86d70');petal.addColorStop(1,'#ffe0b2');
+   for(const j of [-2,2,-1,1,0]){
+    g.save();g.rotate(j*(.12+open*(row?.5:.66)));
+    g.scale(.72+.31*open,(row?.77:1)-Math.abs(j)*.048);
+    g.fillStyle=petal;g.strokeStyle='#b14357';g.lineWidth=.65;
+    g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-8,-3,-9,-13,0,-26);
+    g.bezierCurveTo(9,-13,8,-3,0,0);g.fill();g.stroke();
+    g.beginPath();g.moveTo(0,-1);g.quadraticCurveTo(-2,-11,0,-23);g.strokeStyle='#ffe4aa9c';g.stroke();
+    g.restore()
+   }
+  }
+  gleam(0,-5,11,.63*open);g.restore()
+ }
+ let last=-10,start=-10;
+ return (t,f)=>{
+  if(!sheet.naturalWidth||t-last<(economical?.048:.032))return;
+  if(t-last>.65)start=t;
+  last=t;
+  const age=t-start,fade=1-ramp(f,.03,.34);
+  surface.style.opacity=1-ramp(f,.15,.34);
+  g.clearRect(0,0,490,988);
+  if(!fade)return;
+  g.save();g.translate(245,243);g.rotate(t*.042);g.globalAlpha=.142*fade;
+  g.drawImage(pattern,-146,-146,292,292);g.restore();
+  // The strands are anchored at the upper edge. Let the longer ends sway farther.
+  for(let y=0;y<95;y+=3){
+   const offset=2.7*Math.sin(pi*y/96)*Math.sin(t*1.35+y*.009);
+   patch(0,y,490,3,offset)
+  }
+  for(let y=96;y<500;y+=4){
+   const width=y<212?49:y<363?61:29;
+   patch(0,y,width,4,3.7*Math.sin(t*1.12-y*.007)*Math.sin((y-96)*pi/406))
+  }
+  lantern(86,111,66,t,.3,fade);lantern(258,80,28,t,2.4,fade);lantern(404,111,63,t,4.3,fade);
+  // Limit the wave displacement to the lake, leaving the pavilion and banks still.
+  g.save();g.beginPath();g.moveTo(135,715);g.lineTo(490,708);g.lineTo(490,799);
+  g.lineTo(405,853);g.lineTo(342,879);g.lineTo(149,877);g.lineTo(135,812);g.closePath();g.clip();
+  for(let y=708;y<880;y+=2){
+   const dx=(1.9*Math.sin(.17*y+1.68*t)+1.25*Math.sin(.43*y-2.09*t))*ramp(y,708,731);
+   patch(129,y,361,2,dx,.83*Math.sin(2*t+.24*y))
+  }
+  g.fillStyle='#ffdd8d';
+  for(let i=0;i<52;i++){
+   const y=716+i*53%145;
+   const x=346+Math.sin(i*7.78)*(17+(y-714)*.39)+5*Math.sin(t*1.7+i);
+   g.globalAlpha=.52*(.5+.5*Math.sin(t*2.7+i*4))**3;
+   g.fillRect(x,y,i%11+2,1.2)
+  }
+  g.restore();
+  for(const [x,y,size,delay] of [[301,795,.82,.1],[195,823,.89,1],[233,768,.59,1.8]]){
+   const bob=Math.sin(t*1.6+x)*1.3;
+   lotus(x+bob,y+.47*bob,size,ramp(age,delay,delay+3.25))
+  }
+  // The last few fireflies meet the two monograms just as the henna lifts.
+  const gather=ramp(f,0,.235);
+  for(let i=0;i<(economical?14:23);i++){
+   const x=34+(i*137.5)%418+19*Math.sin(t*.51+i);
+   const y=166+(i*93.6)%688+24*Math.cos(.57*t+3*i);
+   const side=i%2?1:-1;
+   const xx=x+gather*(245+side*19.6-x+28*Math.sin(i*5));
+   const yy=y+gather*((.64-side*.2345*w/h)*988-y+33*Math.cos(i*4));
+   const a=(.21+.76*(.5+.5*Math.sin(i*1.8+t*1.94))**2)*fade;
+   gleam(xx,yy,9+4*(i%3),a);gleam(xx,yy,3.6,a);
+  }
+ }
+}
+const gardenMotion=reduced?null:createGarden();
+
 
 river.append(boat);
 const tiltStrength=Number.isFinite(config.boatTiltStrength)?Math.max(0,config.boatTiltStrength):2;
@@ -2216,7 +2347,7 @@ function set(p){
 
  }
  get('prev').hidden=selected===firstPage;
- get('invocation').hidden=personalized;
+ get('invocation').hidden=true;
 }
 // Eight scene stops. The blessing holds for reading and proceeds straight into the names.
 // Prepare only the current and adjacent pages. On slow connections hold the old page while decoding.
@@ -2740,6 +2871,7 @@ function paint(time){
   if(f>0&&i!==3)threshold(i,f);
   if(position<2)tide(t);
   haldiRiver(t);
+  if(position>4&&position<6)gardenMotion(t,position-5);
   if(position>1&&position<2)jewelLights(position-1);
   if(selected===L){ctx.save();ctx.globalAlpha=ramp(position,6.68,7);welcomePetals(age-1.56);ctx.restore()}
   if(scenes[selected]==='banaras'){ctx.save();ctx.globalAlpha=position<0?ramp(position,-.22,0):1-ramp(Math.abs(position-selected),.11,.46);for(let b=0;b<3;b++){
