@@ -72,7 +72,7 @@ window.WEDDING_CONFIG = {
   mehndiSecret: { en: "His name on her palm.\nHer name on his.\nTwo hearts, one destiny.", hi: "{bride} की हथेली पर {groom},\n{groom} की हथेली पर {bride}।\nदो दिल, एक तक़दीर।" },
   resumeAfterIdleSeconds: 10, // Seconds after the last interaction before scenes continue
   autoScrollDelay: 10000, // fallback in ms, 0 disables automatic advance
-  sceneHolds: { ganesha: 5000, banaras: 8000, shiv: 8000, names: 7000, story: 10000, haldi: 7000, mehndi: 10000, venue: 12000 },
+  sceneHolds: { ganesha: 11500, banaras: 8000, shiv: 8000, names: 7000, story: 10000, haldi: 7000, mehndi: 10000, venue: 12000 },
   countdown: true, // Days remaining at the wedding venue, India time
   ambience: true, // Soft river and bell sounds while music is on
   crossfade: 2.4, // seconds
