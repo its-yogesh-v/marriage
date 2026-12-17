@@ -927,6 +927,13 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 #builder #builderLang button:focus-visible,#builder .tools>*:focus-visible{outline:2px solid #fff4de;outline-offset:2px}
 @media(max-width:370px){#builder .pair{grid-template-columns:1fr;gap:0}#builder .pair label+label{margin-top:7px}}
 @media(max-width:360px){#builder .builderHead{gap:4px}#builder .builderHead h2{font-size:18px}#builder .themes{gap:6px}#builder .themes label{font-size:12px}}
+/* Keep the invitation visible during a delayed transition. */
+#waitingLight{position:absolute;bottom:6%;left:50%;z-index:8;pointer-events:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#stage.waiting #nudge{visibility:hidden}
+#stage.waiting #waitingLight{clip-path:none;overflow:visible;font-size:0;color:transparent}
+#stage.waiting #waitingLight:after{content:"";position:absolute;inset:-25px;border-radius:50%;background:radial-gradient(circle,#fffdec 0 6%,#ffde7d 11%,#ffae2dd6 22%,#ec8b1f66 39%,transparent 71%);filter:drop-shadow(0 1px 3px #71341699)}
+#stage.waiting:not(.still) #waitingLight:after{animation:waitingGlow 1.9s ease-in-out infinite}
+@keyframes waitingGlow{0%,100%{transform:scale(.8);opacity:.82}50%{transform:scale(1.22);opacity:1}}
 #artRetry{position:fixed;z-index:10;left:50%;bottom:14%;transform:translateX(-50%);width:min(80vw,330px);border-radius:24px;padding:12px 16px;background:#631125;color:#fff4ce;font:16px system-ui;border:1px solid #edc98e}
 </style><button id="artRetry" hidden></button><div id="stage"><button id="prev" hidden><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div id="lang" role="group" aria-label="Language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="hi" aria-pressed="false">हिंदी</button></div>
 <div id="musicbar"><button type="button" id="sound" aria-label="Play music" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button></div>
@@ -1021,7 +1028,7 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 <p id="rsvpHelp"></p><div class="contact" lang="en"><a class="action" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a><a class="action rsvp" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9.5 9.5 0 1 1 3 3l-5 1.5Z"/><path d="M8 8c0 4 4 8 8 8l1-2-3-1-1 1-3-3 1-1-1-3Z"/></svg>RSVP on WhatsApp</a></div>
 <div class="contact" lang="hi" hidden><a class="action" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>रास्ता देखें</a><a class="action rsvp" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9.5 9.5 0 1 1 3 3l-5 1.5Z"/><path d="M8 8c0 4 4 8 8 8l1-2-3-1-1 1-3-3 1-1-1-3Z"/></svg>आने की पुष्टि करें</a></div>
 </section>
-</main><canvas id="fx" aria-hidden="true"></canvas><button id="replay" hidden type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></svg><span>Replay</span></button><button id="nudge"><span></span></button><nav id="meter"></nav></div>
+</main><canvas id="fx" aria-hidden="true"></canvas><button id="replay" hidden type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></svg><span>Replay</span></button><span id="waitingLight" role="status" aria-live="polite"></span><button id="nudge"><span></span></button><nav id="meter"></nav></div>
 <dialog id="builder" aria-labelledby="builderTitle" lang="en">
 <div class="builderHead"><h2 id="builderTitle">Invitation link builder</h2><div id="builderLang" role="group" aria-label="Builder language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="hi" aria-pressed="false">हिंदी</button></div></div>
 <button id="dismiss" aria-label="Close builder">×</button>
@@ -1162,6 +1169,7 @@ if(!config.wedding){
  const label=splash.querySelector('.inscription');
  label.textContent=label.lang==='hi'?'निमंत्रण नहीं खुल पाया।':'Unable to open your invitation.';
  splash.querySelector('.retry').hidden=false;
+ window.addEventListener('online',()=>location.reload(),{once:true});
  throw new Error('Missing config.js');
 }
 
@@ -1561,6 +1569,10 @@ let builderReady=false;
 function openBuilder(){
  if(!['#admin','#personalize'].includes(location.hash)||builder.open)return;
  if(!builderReady){
+  if(typeof mountInvites!=='function'){
+   window.addEventListener('online',()=>{if(location.hash==='#admin'||location.hash==='#personalize')location.reload()},{once:true});
+   return;
+  }
   byId('linkPhone').value=waNumber(params.get('whatsapp'));
   byId('englishName').value=guest||(!overrideHi?'Pawan Thakur':'');byId('hindiName').value=overrideHi;
   builder.querySelector('input[name="lang"][value="'+document.documentElement.lang+'"]').checked=true;
@@ -1635,10 +1647,12 @@ function getTrack(path){
  }
  if(!storedAudio.has(path)){
   const source=musicVersions[path]?path+'?v='+musicVersions[path]:path;
-  storedAudio.set(path,fetch(source,{priority:'low'}).then(r=>{
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),25000);
+  storedAudio.set(path,fetch(source,{priority:'low',signal:controller.signal}).then(r=>{
    if(!r.ok)throw new Error('Audio unavailable');
    return r.arrayBuffer()
-  }).catch(e=>{storedAudio.delete(path);throw e}));
+  }).finally(()=>clearTimeout(timer)).catch(e=>{storedAudio.delete(path);throw e}));
  }
  return storedAudio.get(path).then(bytes=>bytes.slice(0));
 }
@@ -1698,7 +1712,10 @@ function stopVoice(v,seconds){
 async function loadFile(path){
  if(!path||!audio)return null;
  if(!buffers.has(path)){
-  const p=getTrack(path).then(bytes=>audio.decodeAudioData(bytes)).catch(()=>{buffers.delete(path);return null});
+  const p=getTrack(path).then(bytes=>audio.decodeAudioData(bytes)).catch(()=>{
+   if(buffers.get(path)===p){buffers.delete(path);storedAudio.delete(path)}
+   return null
+  });
   buffers.set(path,p);
  }
  return buffers.get(path);
@@ -1741,11 +1758,37 @@ function sceneClock(key,fallback){
  }
  return fallback
 }
-async function switchScene(){
+// A failed track never silences the previous one. Only the current scene can take over.
+let musicRetry=0,missingSong=false;
+function retryMusic(){
+ if(playing&&missingSong&&!document.hidden&&!builder.open&&navigator.onLine!==false)switchScene();
+}
+async function switchScene(attempt=0){
+ clearTimeout(musicRetry);missingSong=false;
  if(!playing)return;
  const id=++revision,key=scenes[selected],path=config.music?.[key];
+ if(activeVoice?.key===key&&activeVoice.src&&key!=='closing')return;
+ // The closing song normally plays once. Let it bridge a slow reverse swipe, too.
+ if(activeVoice?.key==='closing'&&key!=='closing'){
+  clearTimeout(activeVoice.finish);
+  if(activeVoice.src)activeVoice.src.loop=true;
+  const gain=activeVoice.node.gain,now=audio.currentTime;
+  const level=gain.value;
+  gain.cancelScheduledValues(now);gain.setValueAtTime(level,now);
+  gain.linearRampToValueAtTime(activeVoice.src?.buffer ? .71 : .54,now+.3);
+ }
  const buffer=path?await loadFile(path):null;
  if(!playing||revision!==id)return;
+ if(path&&!buffer){
+  missingSong=true;
+  if(attempt<4&&navigator.onLine!==false){
+   musicRetry=setTimeout(()=>{
+    if(id===revision&&playing&&!document.hidden&&!builder.open)switchScene(attempt+1)
+   },[1800,5000,12000,30000][attempt]);
+  }
+  // Start the local instrumental only if there was no earlier track.
+  if(activeVoice)return;
+ }
  const seconds=activeVoice?Math.max(1,Math.min(3,Number(config.crossfade)||2.4)):.22;
  stopVoice(activeVoice,seconds);
  const now=audio.currentTime,voice={node:audio.createGain(),key,started:now};
@@ -1758,14 +1801,14 @@ async function switchScene(){
  }else sketch(voice,key);
  ambience(voice,key);
  activeVoice=voice;
- if(key==='closing'){
+ if(key==='closing'&&!missingSong){
   const end=Math.max(seconds+3,buffer?.duration||22);
   gain.setValueAtTime(level,now+end-3);
   gain.linearRampToValueAtTime(0,now+end);
   voice.finish=setTimeout(()=>{if(voice===activeVoice&&selected===L)silence()},end*1000);
  }
  const next=config.music?.[scenes[selected+1]];
- if(next&&!gentleNetwork){
+ if(next&&!missingSong&&!gentleNetwork()){
   if(economical)getTrack(next).catch(()=>{});
   else loadFile(next);
  }
@@ -1773,7 +1816,7 @@ async function switchScene(){
  for(const cached of buffers.keys())if(cached!==path&&cached!==next)buffers.delete(cached);
 }
 function silence(){
- playing=false;revision++;stopVoice(activeVoice,.12);activeVoice=null;updateSound();
+ clearTimeout(musicRetry);missingSong=false;playing=false;revision++;stopVoice(activeVoice,.12);activeVoice=null;updateSound();
 }
 function startSound(){
  if(document.hidden||builder.open||pausedAt)return;
@@ -2805,7 +2848,7 @@ function set(p){
 // Canvas animation and the CSS backdrops use the same decoded file for each scene.
 const prepared=new Map(),ready=new Set();
 let revealed=false,lookAhead=0;
-const gentleNetwork=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'');
+const gentleNetwork=()=>navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'');
 const extras={banaras:['boat'],mehndi:['hands','monogram'],closing:['family']};
 const imageJobs=new Map();
 function loadArt(name,priority){
@@ -2867,16 +2910,52 @@ function prepareScene(index,priority='high'){
  prepared.set(index,job);
  return job;
 }
-// Keep the guest's next swipe ahead of the soundtrack and later scenes.
+// Fetch nearby scenes first. Farther scenes wait for both a quiet interval
+// and an idle browser. Navigation invalidates the old queue between scenes.
+function idleTurn(){
+ return new Promise(done=>setTimeout(()=>{
+  if(window.requestIdleCallback)window.requestIdleCallback(()=>done(),{timeout:1800});
+  else done();
+ },850));
+}
 async function nextArt(n){
- if(!revealed||builder.open||document.hidden)return;
+ if(!revealed||builder.open||document.hidden||navigator.onLine===false||pendingScene)return;
  const run=++lookAhead;
- const current=()=>run===lookAhead&&!builder.open&&!document.hidden&&selected===n;
- const queue=gentleNetwork?[n+1]:[n+1,n+2,n-1];
- for(const i of queue){
-  if(!current())return;
+ const current=()=>run===lookAhead&&!builder.open&&!document.hidden&&navigator.onLine!==false&&selected===n&&!moving;
+ const nearby=[n+1,n+2,n-1];
+ for(const i of nearby){
+  if(!current()||(gentleNetwork()&&i!==n+1))return;
   if(i<firstPage||i>L||ready.has(i))continue;
   await prepareScene(i,'low').catch(()=>{});
+ }
+ const remaining=[];
+ for(let i=n+3;i<=L;i++)remaining.push(i);
+ for(let i=n-2;i>=firstPage;i--)remaining.push(i);
+ for(const i of remaining){
+  if(!current()||gentleNetwork())return;
+  if(ready.has(i))continue;
+  await idleTurn();
+  if(!current()||gentleNetwork())return;
+  await prepareScene(i,'low').catch(()=>{});
+ }
+}
+let lightTimer,sceneRetry,pendingScene=null;
+function waiting(on){
+ clearTimeout(lightTimer);
+ const light=get('waitingLight');
+ if(!on){
+  stage.classList.remove('waiting');light.textContent='';
+ }else{
+  lightTimer=setTimeout(()=>{
+   stage.classList.add('waiting');
+   light.textContent=textFor('Loading next scene','अगला दृश्य खुल रहा है');
+  },220);
+ }
+}
+function retryPending(manualRetry=false){
+ if(pendingScene?.failed&&!document.hidden&&!builder.open){
+  const {dest,duration,attempt,automatic}=pendingScene;
+  tween(dest,duration,automatic&&!manualRetry,attempt+1);
  }
 }
 function failedArt(){
@@ -2942,7 +3021,7 @@ function held(){return touching||pressed.size>0}
 function scheduleAutoScroll(){
  clearTimeout(autoTimer);
  if(!revealed)return;
- if(!autoScroll||pausedAt||document.hidden||builder.open||held()||moving||dragging||position!==selected||selected>=L)return;
+ if(pendingScene||!autoScroll||pausedAt||document.hidden||builder.open||held()||moving||dragging||position!==selected||selected>=L)return;
  const normalHold=Number(config.sceneHolds?.[scenes[selected]])||fallbackHold;
  const hold=selected===1?Number(config.blessingHold??normalHold):normalHold;
  // After interaction the idle timer replaces the current hold. Don't add them together.
@@ -2979,7 +3058,10 @@ for(const type of ['pointerdown','pointerup','pointercancel','touchstart','touch
  window.addEventListener(type,activity,{capture:true,passive:true});
 }
 function cancelMotion(){
- transitionToken++;cancelAnimationFrame(animation);moving=automaticMove=false;
+ transitionToken++;lookAhead++;
+ clearTimeout(sceneRetry);pendingScene=null;waiting(false);
+ get('artRetry').hidden=true;
+ cancelAnimationFrame(animation);moving=automaticMove=false;
 }
 function settleOn(dest){
  if(dest===firstPage)blessingStart=null;
@@ -2989,19 +3071,24 @@ function settleOn(dest){
  deadline=0;
  scheduleAutoScroll()
 }
-function tween(dest,duration,automatic=false){
+function tween(dest,duration,automatic=false,attempt=0){
  if(!revealed)return;
- get('artRetry').hidden=true;
  cancelMotion();clearTimeout(autoTimer);deadline=0;
  target=Math.min(L,Math.max(firstPage,dest));
  moving=true;automaticMove=automatic;
  if(!ready.has(target)){
   const token=transitionToken;
-  prepareScene(target).then(()=>{if(transitionToken===token)tween(dest,duration,automatic)},()=>{
+  pendingScene={dest,duration,attempt,automatic,failed:false};
+  waiting(true);
+  prepareScene(target).then(()=>{
+   if(transitionToken===token)tween(dest,duration,automatic);
+  },()=>{
    if(transitionToken!==token)return;
-   moving=automaticMove=false;
-   get('artRetry').onclick=()=>tween(dest,duration);
+   waiting(false);moving=automaticMove=false;
+   pendingScene.failed=true;
+   get('artRetry').onclick=()=>retryPending(true);
    failedArt();
+   if(attempt<2&&navigator.onLine!==false)sceneRetry=setTimeout(retryPending,attempt?10000:3000);
   });
   return
  }
@@ -3063,7 +3150,7 @@ function resumeView(){
  if(document.hidden||builder.open)return;
  if(pausedAt){timeOffset+=performance.now()-pausedAt;pausedAt=0}
  stage.classList.remove('paused');
- unlock();scheduleAutoScroll();if(!moving)nextArt(selected)
+ unlock();scheduleAutoScroll();recoverDownloads()
 }
 document.addEventListener('visibilitychange',()=>document.hidden?suspendView():resumeView());
 builder.addEventListener('close',resumeView);
@@ -3104,7 +3191,7 @@ function endTouch(e){
   const to=dir>0?Math.floor(initialPos)+1:dir<0?Math.ceil(initialPos)-1:basePos;
   unlock();tween(to,Math.max(290,Math.abs(to-position)*1350))
  }
- dragging=false;scheduleAutoScroll();setTimeout(()=>scrolled=false,100)
+ dragging=false;scheduleAutoScroll();if(scrolled&&!moving)nextArt(selected);setTimeout(()=>scrolled=false,100)
 }
 stage.addEventListener('touchend',endTouch);stage.addEventListener('touchcancel',endTouch);
 let wheelDistance=0,consumed=false,wheelSign=0;
@@ -3436,16 +3523,59 @@ document.addEventListener('visibilitychange',()=>{
 const deepLink=ids.indexOf(location.hash.slice(1));
 const opening=deepLink>=0?deepLink:firstPage;
 if(document.hidden)suspendView();
+let openingFailed=false;
+function recoverDownloads(){
+ if(document.hidden||builder.open||navigator.onLine===false)return;
+ if(openingFailed){reveal();return}
+ if(!revealed)return;
+ retryMusic();
+ if(playing&&!missingSong&&!gentleNetwork()){
+  const upcoming=config.music?.[scenes[selected+1]];
+  if(upcoming)getTrack(upcoming).catch(()=>{});
+ }
+ if(pendingScene)retryPending();
+ else if(!moving)nextArt(selected);
+}
+// A CSS font that failed offline stays in the error state. Recreate just
+// that face from its original rule, leaving loaded fonts and layout alone.
+function retryFonts(){
+ if(!document.fonts||!window.CSSFontFaceRule)return;
+ const failed=Array.from(document.fonts).filter(face=>face.status==='error');
+ if(!failed.length)return;
+ for(const style of document.querySelectorAll('style')){
+  const sheet=style.sheet;
+  if(!sheet)continue;
+  for(const rule of Array.from(sheet.cssRules)){
+   if(!(rule instanceof CSSFontFaceRule))continue;
+   const family=rule.style.fontFamily,variant=rule.style.fontStyle||'normal';
+   if(!failed.some(face=>face.family===family&&face.style===variant))continue;
+   const index=Array.from(sheet.cssRules).indexOf(rule);
+   const css=rule.cssText;
+   sheet.deleteRule(index);sheet.insertRule(css,index);
+  }
+ }
+}
+window.addEventListener('online',retryFonts);
+window.addEventListener('online',recoverDownloads);
+navigator.connection?.addEventListener?.('change',()=>{if(!moving)nextArt(selected)});
 async function reveal(){
  const hi=document.documentElement.lang==='hi';
+ if(openingFailed){
+  openingFailed=false;
+  const splash=get('lotus');
+  splash.querySelector('.retry').hidden=true;
+  splash.querySelector('.inscription').textContent=hi?'निमंत्रण खुल रहा है':'Opening your invitation';
+ }
  const faces=hi?['16px Kashi']:['16px Vibes','16px Cormorant','italic 16px Playfair'];
  const fonts=Promise.all(faces.map(face=>document.fonts.load(face,hi?'नमस्ते':'Aa').catch(()=>{})));
  try{
   await Promise.all([prepareScene(opening),Promise.race([fonts,new Promise(done=>setTimeout(done,1400))])]);
  }catch{
+  openingFailed=true;
   const splash=get('lotus');
   splash.querySelector('.inscription').textContent=hi?'चित्र नहीं खुला।':'Could not load the illustration.';
-  splash.querySelector('.retry').hidden=false;
+  const retry=splash.querySelector('.retry');retry.hidden=false;
+  retry.onclick=()=>{if(openingFailed)reveal()};
   return;
  }
  resize();fitCopy();settleOn(opening);
@@ -3455,7 +3585,7 @@ async function reveal(){
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   nextArt(selected);
   const path=config.music?.[scenes[selected]];
-  if(path&&!builder.open&&!document.hidden&&!decided&&!gentleNetwork)getTrack(path).catch(()=>{});
+  if(path&&!builder.open&&!document.hidden&&!decided&&!gentleNetwork())getTrack(path).catch(()=>{});
  }));
 }
 reveal();

@@ -108,7 +108,11 @@ GitHub Pages supplies the timestamp automatically. When editing `config.js` or `
 
 ## Mobile loading
 
-Keep the `assets/` folder alongside `index.html`. The greeting loads its own illustration and fonts first. After the greeting appears, the next two scenes load in order. Browsers reporting Data Saver or a 2G connection fetch just one scene ahead and skip speculative music downloads. If a scene cannot load, guests can retry without losing their place.
+Keep the `assets/` folder alongside `index.html`. The greeting loads its own illustration and fonts first. After the greeting appears, the next two scenes load in order. The remaining artwork loads one scene at a time during idle periods. Navigation changes the download order. Background loading pauses when the page is hidden or the builder is open. Browsers reporting Data Saver or a 2G connection fetch just one scene ahead and skip speculative music downloads.
+
+If artwork takes longer than 220 ms to arrive during navigation, the current scene stays visible and a golden light pulses above the bottom edge. The light stays still with reduced motion. A failed download can be retried automatically or by tapping the retry button. Reconnecting retries the missing artwork, fonts and current music while keeping the guest’s place.
+
+If a song is delayed or unavailable, the previous track continues playing until the new one can crossfade in. When no previous track is playing, a local instrumental covers a failed request. Guests who muted the invitation stay muted. This is progressive loading, so a first visit still needs an internet connection.
 
 The WebP illustrations, SVG and WOFF2 fonts have the first 12 characters of their SHA-256 digest in their filenames. When replacing a file, give it the new digest and update every reference in `index.html`, including the greeting preload. For a changed audio clip, update its digest in `musicVersions` instead. Keep the previous files available for guests who already have the invitation open.
 
