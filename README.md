@@ -88,7 +88,7 @@ The golden light travels from the floating diya to the crescent on Shivaâ€™s hea
 
 | Setting in `config.js` | Behaviour |
 | --- | --- |
-| `sceneHolds` | Reading time in milliseconds. Greeting 5s, opening 8s, names 7s, story 10s, Haldi 7s, Mehndi 10s and venue 12s. |
+| `sceneHolds` | Reading time in milliseconds. Greeting 11.5s, opening 8s, names 7s, story 10s, Haldi 7s, Mehndi 10s and venue 12s. |
 | `resumeAfterIdleSeconds` | Seconds of inactivity before automatic scene changes resume. Defaults to 10. |
 | `autoScrollDelay` | Fallback reading time in milliseconds. Set to 0 to disable auto-advance. |
 | `blessingHold` and `nameReveal` | Second illustration holds for 8s, then both names appear together over 3.65s. Both values are in milliseconds. |
@@ -105,6 +105,12 @@ scrollDuration controls wheel transitions in milliseconds, with a range of 1200â
 The builder adds a short release stamp before the guest details, for example `?v=t1abcd#g=Pawan+Thakur`. The invitation checks the publication date on opening, when the tab becomes visible again, on reconnecting and hourly while visible. It requests only the page headers, without guest details. A newer release opens in the same tab and keeps the original guest options. A failed check leaves the current invitation usable.
 
 GitHub Pages supplies the timestamp automatically. When editing `config.js` or `builder.js`, also refresh its `?v=` reference in `index.html`. Use the first eight characters of `git hash-object <filename>`. In-app message thumbnails can refresh separately from the invitation.
+
+## Mobile loading
+
+Keep the `assets/` folder alongside `index.html`. The greeting loads its own illustration and fonts first. After the greeting appears, the next two scenes load in order. Browsers reporting Data Saver or a 2G connection fetch just one scene ahead and skip speculative music downloads. If a scene cannot load, guests can retry without losing their place.
+
+The WebP illustrations, SVG and WOFF2 fonts have the first 12 characters of their SHA-256 digest in their filenames. When replacing a file, give it the new digest and update every reference in `index.html`, including the greeting preload. For a changed audio clip, update its digest in `musicVersions` instead. Keep the previous files available for guests who already have the invitation open.
 
 ## Audio and local testing
 
