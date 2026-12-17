@@ -79,11 +79,15 @@ window.WEDDING_CONFIG = {
   blessingHold: 8000,  // time to read the blessing in milliseconds
   nameReveal: 3650,    // total travel and reveal time in milliseconds
   scrollDuration: 2200, // milliseconds per laptop transition
+  familyHeading: { en: "Our families", hi: "हमारे दोनों परिवार" },
   personalWelcome: {
-    en: "Our families warmly welcome {guest} to Kashi for our wedding.",
-    hi: "काशी में हमारे विवाह पर {guest} का हार्दिक स्वागत है।"
+    en: "warmly welcome {guest} to Kashi for the wedding.",
+    hi: "काशी में {guest} का हार्दिक स्वागत करते हैं।"
   },
-  closing: { en: "Our families welcome {guest} to Kashi. Come bless us as we begin our life together.", hi: "काशी में {guest} हार्दिक स्वागत है। हमारे नए जीवन की शुरुआत पर अपना आशीर्वाद देने ज़रूर आइए।" },
+  closing: {
+    en: "warmly welcome {guest} to Kashi for the wedding.",
+    hi: "काशी में {guest} हार्दिक स्वागत करते हैं।"
+  },
   motion: true,   // false uses simple scene changes
   music: {
     ganesha: "audio/ganesha.mp3",

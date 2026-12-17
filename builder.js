@@ -5,6 +5,108 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
  let side=['b','bride'].includes(params.get('side'))?'bride':'groom';
  const status=el('hint'),out=el('shareLink'),bulk=el('bulk'),rows=el('rows'),list=el('guestList');
  let batch=[],revision=0;
+ // The builder language is independent of the opening language saved in guest links.
+ const translations=new Map(Object.entries({
+  'Invitation settings':'निमंत्रण की सेटिंग',
+  'Invitation link builder':'निमंत्रण लिंक बनाएँ',
+  'Wedding invitations':'विवाह निमंत्रण',
+  'Builder language':'सेटिंग की भाषा',
+  'Invitation theme':'निमंत्रण की शैली',
+  '1 · Banaras':'१ · बनारस',
+  '2 · Shiv–Parvati':'२ · शिव–पार्वती',
+  'Opening language':'अतिथि का निमंत्रण किस भाषा में खुले?',
+  'Invitation from':'निमंत्रण किसकी ओर से है?',
+  'Groom':'वर पक्ष',
+  'Bride':'वधू पक्ष',
+  'Export settings':'सेटिंग डाउनलोड करें',
+  'WhatsApp for exports (optional, +91 by default)':'डाउनलोड की गई फ़ाइल के लिए WhatsApp नंबर (चाहें तो भरें, देश का कोड +91 है)',
+  '10 digits or +country code and number':'10 अंक या +देश कोड के साथ नंबर',
+  'Download config.js':'config.js डाउनलोड करें',
+  'Export standalone HTML':'पूरा निमंत्रण HTML में डाउनलोड करें',
+  'Replace config.js beside index.html and refresh to apply your settings. Leave the number blank to let guests choose a WhatsApp chat. Adding a number makes it public. The export includes both schedules, theme, opening language and WhatsApp setting.':'नई सेटिंग लागू करने के लिए index.html के पास रखी config.js बदलें और पेज फिर से खोलें। नंबर खाली रहने पर अतिथि खुद WhatsApp चैट चुन सकेंगे। भरा हुआ नंबर सार्वजनिक होगा। फ़ाइल में दोनों पक्षों के कार्यक्रम, शैली, भाषा और WhatsApp की सेटिंग शामिल हैं।',
+  'Guest name':'अतिथि का नाम (अंग्रेज़ी)',
+  'Hindi name':'नाम (हिंदी)',
+  'Guest name in English':'अतिथि का नाम अंग्रेज़ी में',
+  'Guest name in Hindi':'अतिथि का नाम हिंदी में',
+  'Invite with family':'परिवार सहित आमंत्रित करें',
+  'WhatsApp for this link (optional, +91 by default)':'इस लिंक के लिए WhatsApp नंबर (चाहें तो भरें, देश का कोड +91 है)',
+  'WhatsApp for RSVPs (optional, +91 by default)':'उपस्थिति की पुष्टि के लिए WhatsApp नंबर (चाहें तो भरें, देश का कोड +91 है)',
+  'Leave blank to choose a chat':'चैट चुनने के लिए खाली छोड़ें',
+  'Published invitation URL':'प्रकाशित निमंत्रण का पता',
+  'Personalised link':'अतिथि का निमंत्रण लिंक',
+  'Copy link':'लिंक कॉपी करें',
+  'Open link':'लिंक खोलें',
+  'Open invitation in a new tab':'निमंत्रण नए टैब में खोलें',
+  'Share on WhatsApp':'WhatsApp पर भेजें',
+  'Bulk invitations':'कई अतिथियों के लिए लिंक बनाएँ',
+  'Paste one guest per line, or choose a CSV or Excel (.xlsx) file. Use column A for names and column B for optional Hindi spellings.':'हर पंक्ति में एक नाम लिखें या CSV या Excel (.xlsx) फ़ाइल चुनें। कॉलम A में नाम लिखें। चाहें तो कॉलम B में हिंदी नाम भी लिखें।',
+  'Guest list':'अतिथियों की सूची',
+  'Import guest list':'सूची की फ़ाइल चुनें',
+  'All links use the side, language and RSVP number above. Your list stays on this device.':'सभी लिंक में ऊपर चुने गए पक्ष, निमंत्रण की भाषा और पुष्टि के लिए दिए गए नंबर का उपयोग होगा। सूची इसी डिवाइस पर रहेगी।',
+  'Generate links':'लिंक बनाएँ',
+  'Download CSV':'CSV डाउनलोड करें',
+  'Guest link':'अतिथि का लिंक',
+  'Continue without a guest name':'बिना नाम के निमंत्रण खोलें',
+  'Close settings':'सेटिंग बंद करें',
+  'Anyone with this link can see the guest name and RSVP number.':'जिसके पास यह लिंक है, वह अतिथि का नाम और पुष्टि के लिए दिया गया नंबर देख सकता है।',
+  'Anyone with this link can see the guest name.':'जिसके पास यह लिंक है, वह अतिथि का नाम देख सकता है।',
+  'Link copied.':'लिंक कॉपी हो गया।',
+  'Select Copy to copy the highlighted link.':'चुना हुआ लिंक कॉपी करने के लिए कॉपी दबाएँ।',
+  'Enter the full published invitation URL.':'प्रकाशित निमंत्रण का पूरा पता डालें।',
+  'Check the RSVP number or leave it blank.':'पुष्टि के लिए दिया गया नंबर जाँचें या खाली छोड़ें।',
+  'Enter 10 digits for India or a full international number.':'भारत के लिए 10 अंक या देश के कोड सहित पूरा नंबर डालें।',
+  'Audio unavailable. Open the published page or the offline preview and try again.':'संगीत उपलब्ध नहीं है। प्रकाशित पेज या ऑफ़लाइन निमंत्रण खोलकर फिर से कोशिश करें।',
+  'Replace config.js in your local folder and refresh to apply the updated settings.':'नई सेटिंग लागू करने के लिए अपने फ़ोल्डर में config.js बदलें और पेज फिर से खोलें।',
+  'Check the quotation marks in your list.':'सूची में उद्धरण चिह्न जाँचें।',
+  'Choose a file under 5 MB.':'5 MB से छोटी फ़ाइल चुनें।',
+  'Reading guest list…':'सूची पढ़ी जा रही है…',
+  'Unable to read this file. Paste two columns or choose a CSV instead.':'फ़ाइल नहीं खुली। दो कॉलम पेस्ट करें या CSV फ़ाइल चुनें।',
+  'Enter one guest per line.':'हर पंक्ति में एक अतिथि का नाम लिखें।',
+  'Please split the list into groups of up to 2,000.':'एक बार में अधिकतम 2,000 नाम डालें।',
+  'No names found in the first two columns.':'पहले दो कॉलम में कोई नाम नहीं मिला।',
+  'Copy':'कॉपी करें'
+ }));
+ const ui=el('builderLang'),bindings=[],messages=new Map();
+ let uiLang='en';
+ const localText=(en,hi=translations.get(en))=>uiLang==='hi'&&hi?hi:en;
+ // Capture static labels only once, before any names or generated rows are added.
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ for(let node=walker.nextNode();node;node=walker.nextNode()){
+  const en=node.data.trim();
+  if(translations.has(en))bindings.push(()=>{node.data=localText(en)});
+ }
+ for(const node of root.querySelectorAll('[placeholder],[aria-label],[title]')){
+  for(const key of ['placeholder','aria-label','title']){
+   const en=node.getAttribute(key);
+   if(translations.has(en))bindings.push(()=>node.setAttribute(key,localText(en)));
+  }
+ }
+ function show(node,en,hi){
+  messages.set(node,[en,hi]);
+  node.textContent=localText(en,hi);
+ }
+ function rowLabel(button,action,name){
+  button.textContent=localText(action);
+  button.setAttribute('aria-label',button.textContent+' · '+name);
+ }
+ function applyLocale(lang){
+  uiLang=lang==='hi'?'hi':'en';
+  root.lang=uiLang;
+  if(root.tagName==='FORM'){
+   document.documentElement.lang=uiLang;
+   document.title=localText('Yogesh and Naina · Link builder','योगेश और नैना · निमंत्रण लिंक बनाएँ');
+  }
+  for(const b of ui.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.lang===uiLang));
+  bindings.forEach(render=>render());
+  for(const [node,args] of messages)node.textContent=localText(...args);
+  for(const row of rows.children)rowLabel(row.querySelector('button'),'Copy',row.firstChild.textContent);
+ }
+ for(const b of ui.querySelectorAll('button'))b.onclick=()=>{
+  applyLocale(b.lang);
+  try{localStorage.setItem('yn-builder-language',uiLang)}catch{}
+ };
+ try{uiLang=localStorage.getItem('yn-builder-language')||'en'}catch{}
+ applyLocale(uiLang);
  const familyBox=el('inviteFamily');
  if(familyBox)familyBox.checked=params.get('family')!=='0';
  root.querySelector('[name=side][value='+side+']').checked=true;
@@ -50,16 +152,16 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   window.open('https://wa.me/?text='+encodeURIComponent(item.message),'_blank','noopener,noreferrer');
  }
  async function copy(item,feedback){
-  try{await navigator.clipboard.writeText(item.url);feedback.textContent='Link copied.'}
+  try{await navigator.clipboard.writeText(item.url);show(feedback,'Link copied.')}
   catch{
    const field=feedback===status?out:el('bulkFallback');
    field.value=item.url;field.hidden=false;field.focus();field.select();
-   feedback.textContent='Select Copy to copy the highlighted link.';
+   show(feedback,'Select Copy to copy the highlighted link.');
   }
  }
  function update(){
   const en=clean(el('englishName').value),hi=clean(el('hindiName').value);
-  showHindiSuggestion(en,el('hindiName'),el('spelling'));
+  showHindiSuggestion(en,el('hindiName'),el('spelling'),show);
   const lang=choice('lang'),names=side==='bride'?[config.bride,config.groom]:[config.groom,config.bride];
   el('sideNames').textContent=names.map(n=>n[lang]).join(lang==='hi'?' संग ':' weds ');
   let item;
@@ -67,8 +169,8 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
    const s=selection();
    item=invite(en,hi,s);
    out.value=item.url;
-   status.textContent=s.recipient?'Anyone with this link can see the guest name and RSVP number.':'Anyone with this link can see the guest name.';
-  }catch(e){out.value='';status.textContent=e.message}
+   show(status,s.recipient?'Anyone with this link can see the guest name and RSVP number.':'Anyone with this link can see the guest name.');
+  }catch(e){out.value='';show(status,e.message)}
   const openLink=el('openLink');
   if(item){
    openLink.href=item.url;
@@ -81,7 +183,7 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   return item;
  }
  function invalidate(){
-  batch=[];rows.replaceChildren();el('bulkActions').hidden=true;el('bulkStatus').textContent='';el('bulkFallback').hidden=true;
+  batch=[];rows.replaceChildren();el('bulkActions').hidden=true;show(notice,'');el('bulkFallback').hidden=true;
  }
  root.addEventListener('input',e=>{
   if(e.target===el('sheet'))return;
@@ -165,13 +267,13 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
  el('sheet').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   invalidate();const id=++revision;e.target.value='';
-  if(file.size>5000000){notice.textContent='Choose a file under 5 MB.';return}
-  notice.textContent='Reading guest list…';
+  if(file.size>5000000){show(notice,'Choose a file under 5 MB.');return}
+  show(notice,'Reading guest list…');
   try{
    const text=/\.xlsx$/i.test(file.name)?await workbook(file):await file.text();
    if(id!==revision)return;
    list.value=text.replace(/^\uFEFF/,'');generate();
-  }catch{if(id===revision)notice.textContent='Unable to read this file. Paste two columns or choose a CSV instead.'}
+  }catch{if(id===revision)show(notice,'Unable to read this file. Paste two columns or choose a CSV instead.')}
  };
  function generate(){
   invalidate();
@@ -182,20 +284,20 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
    if(data.length>2000)throw Error('Please split the list into groups of up to 2,000.');
    batch=data.map(([name,hindi])=>invite(clean(name),clean(hindi),s)).filter(o=>o.en||o.hi);
    if(!batch.length)throw Error('No names found in the first two columns.');
-   notice.textContent=batch.length+' invitation'+(batch.length===1?'':'s')+' ready.';
+   show(notice,batch.length+' invitation'+(batch.length===1?'':'s')+' ready.',batch.length+' निमंत्रण तैयार हैं।');
    const frag=document.createDocumentFragment();
    for(const item of batch){
     const row=document.createElement('div'),label=document.createElement('span');
     label.textContent=(s.hi?item.hi:item.en)||item.hi;
     row.append(label);
     for(const [text,fn] of [['Copy',()=>copy(item,notice)],['WhatsApp',()=>share(item)]]){
-     const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;
-     b.setAttribute('aria-label',text+' · '+label.textContent);row.append(b);
+     const b=document.createElement('button');b.type='button';b.onclick=fn;
+     rowLabel(b,text,label.textContent);row.append(b);
     }
     frag.append(row);
    }
    rows.append(frag);el('bulkActions').hidden=false;
-  }catch(e){notice.textContent=e.message}
+  }catch(e){show(notice,e.message)}
  }
  el('generate').onclick=generate;
  el('csv').onclick=()=>{
@@ -205,5 +307,5 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   a.download='wedding-'+side+'-invitations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
  };
  update();
- return {update};
+ return {update,show};
 }

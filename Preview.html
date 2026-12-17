@@ -94,8 +94,21 @@ small{font-size:10px;letter-spacing:.22em}
 .openingLanguage legend{font-size:14px}
 label.inviteFamily{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;margin:3px 0;text-align:left;font:500 15px/1.3 system-ui}
 label.inviteFamily #inviteFamily{display:inline-block;width:19px;height:19px;min-height:0;margin:0;flex:none;accent-color:#f2c479;cursor:pointer;padding:0}
-</style><script src="config.js?v=372c59e1"></script><script src="builder.js?v=3ffdd4c7"></script>
-<form autocomplete="off"><small>Invitation link builder</small><h1>Wedding invitations</h1>
+.builderHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#builder .builderHead{padding-right:34px;margin-bottom:15px}
+#builder .builderHead h2{margin:0;padding:0;font-size:clamp(22px,6vw,29px)}
+#builder[lang=hi] .builderHead h2,form[lang=hi] h1{font-family:Kashi,serif;line-height:1.4}
+form .builderHead small{letter-spacing:.12em;text-align:left}
+form[lang=hi] .builderHead small{font:500 14px system-ui;letter-spacing:0}
+#builderLang{display:flex;align-items:center;flex:none;gap:0;background:#590e22f2;border:1px solid #ffe4ae;color:#fff2ce;border-radius:30px;padding:2px;box-shadow:0 1px 6px #68141933}
+#builderLang button,#builder #builderLang button{display:grid;place-items:center;position:relative;min-width:30px;width:auto;height:27px;padding:0 6px;margin:0;border:0;border-radius:22px;font:600 10px/1 system-ui;cursor:pointer;background:transparent;color:inherit;box-shadow:none}
+#builderLang button[lang=hi],#builder #builderLang button[lang=hi]{font:500 11.2px/1 Kashi,system-ui;padding-top:2px}
+#builderLang button[aria-pressed=true],#builder #builderLang button[aria-pressed=true]{background:#ffe1a0;color:#440e19}
+#builderLang button:focus-visible{outline:2px solid white;outline-offset:1px}
+#builderLang button:after{content:"";position:absolute;inset:-8px 0}
+#builder[lang=hi] .tools>*{padding-inline:6px}
+</style><script src="config.js?v=b1580945"></script><script src="builder.js?v=21b5c64f"></script>
+<form autocomplete="off"><div class="builderHead"><small>Invitation link builder</small><div id="builderLang" role="group" aria-label="Builder language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="hi" aria-pressed="false">हिंदी</button></div></div><h1>Wedding invitations</h1>
 <fieldset class="openingLanguage">
 <legend>Opening language</legend>
 <div>
@@ -183,12 +196,13 @@ agarwal,agrawal,aggarwal:अग्रवाल arora:अरोड़ा banerjee
  return text=>text.replace(/[A-Za-z]+/g,word).replace(/\s*&\s*/g,' एवं ').trim();
 })();
 
-function showHindiSuggestion(english,input,help){
- const suggestion=hindiName(clean(english));
+function showHindiSuggestion(english,input,help,show){
+ const suggestion=hindiName(clean(english)),typed=clean(input.value);
  input.placeholder=suggestion||'हिंदी नाम';
- help.textContent=clean(input.value)
-  ? (suggestion?'Clear this field to use '+suggestion+'.':'This name will appear in both languages.')
-  : (suggestion?'Type here to override the suggested Hindi name.':'Enter an English name for a suggestion or type a Hindi name here.');
+ if(typed&&suggestion)show(help,'Clear this field to use '+suggestion+'.','“'+suggestion+'” रखने के लिए यह फ़ील्ड खाली करें।');
+ else if(typed)show(help,'This name will appear in both languages.','यही नाम दोनों भाषाओं में दिखेगा।');
+ else if(suggestion)show(help,'Type here to override the suggested Hindi name.','सुझाया गया हिंदी नाम बदलने के लिए यहाँ लिखें।');
+ else show(help,'Enter an English name for a suggestion or type a Hindi name here.','हिंदी नाम का सुझाव पाने के लिए अंग्रेज़ी में नाम भरें या यहाँ हिंदी में लिखें।');
  return suggestion;
 }
 
