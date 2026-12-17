@@ -295,11 +295,9 @@ html[data-theme="1"] #blessing.long .guest{font-size:3.8cqw}
 #builder .pair label{min-width:0}
 #builder button,#builder #openLink{font-size:14px}
 #builder #dismiss{font-size:26px}
-#builder #download{display:block;width:100%;background:transparent;border-color:#b99a64;color:#ffe1a0;margin-top:12px}
 #builder p{font-size:14px;line-height:1.3;margin:9px 0}
 #builder .tools{display:flex;gap:10px}
 .tools button,.tools #openLink{flex:1}
-#localAdmin{margin:20px auto;display:block;color:#ffdfa8;background:#221328;border:1px solid #af915f;border-radius:25px;font:16px system-ui;padding:12px 18px;cursor:pointer}
 html{--w:min(100vw,56svh,510px)}
 @media(max-width:540px) and (orientation:portrait){html{--w:100vw}section{min-height:167cqw;max-height:238cqw}}
 @media(orientation:landscape) and (max-height:600px){html{--w:min(380px,80vw)}}
@@ -360,8 +358,6 @@ html::-webkit-scrollbar{display:none}
  html[data-theme="1"] #blessing.long h1:lang(hi){font-size:9.3cqw}
  #venue .copy{top:12.1%;height:30.8%}
 }
-#saveConfig{width:100%;margin-top:12px}
-#builder #download{margin-top:8px}
 #builder .pair{gap:7px}
 #venue .contact .action{padding-inline:3.3cqw}
 #venue .contact .action:lang(hi){padding-inline:3.75cqw}
@@ -445,7 +441,6 @@ main{width:100%;height:100%;box-shadow:none}
  section.live .embers .lamp{animation-duration:1.1s}
  @keyframes flick{from{opacity:.2;scale:.86}to{opacity:1;scale:1.06}}
 }
-#localAdmin{display:none!important}
 #stage{height:min(100dvh,227vw,1180px);width:min(100vw,59dvh,540px);touch-action:pan-x pinch-zoom}
 #stage #invocation{position:absolute;left:50%;transform:translateX(-50%);font:400 clamp(10px,3.1cqw,15px)/1.5 Kashi;top:4.2%;white-space:nowrap;color:inherit}
 #stage #blessing .copy{top:10%;height:28.3%}
@@ -847,20 +842,10 @@ main{width:100%;height:100%;box-shadow:none}
 
 #builder #sideNames,#sideNames{margin:8px 0 12px;font:italic 17px Georgia,serif;color:#ffe6ad;text-align:center}
 #shareWhatsApp{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;background:#165846;color:#fff9db;border:1px solid #8eae87;padding:12px 5px}
-#bulk,details.exports{text-align:left;border-top:1px solid #edc47d66;margin-top:16px;padding-top:5px;min-width:0}
-summary{cursor:pointer;padding:11px 0;font:600 16px/1.4 Georgia,serif;color:#f4d299}
-#bulk p,#hint,#spelling{font:14px/1.45 system-ui;overflow-wrap:anywhere}
-#bulk input[type=file]{font:13px system-ui;max-width:100%;padding:9px}
-#bulk button{margin:8px 0 0;font-size:15px;width:100%;cursor:pointer}
-#rows{max-height:38vh;overflow:auto;overscroll-behavior:contain;margin-top:10px}
-#rows>div{display:flex;gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid #edc47d55}
-#rows span{min-width:0;flex:1;overflow-wrap:anywhere;font:15px/1.4 system-ui}
-#rows button{margin:0;width:auto;font:13px system-ui;padding:8px 9px}
-#rows button:last-child{background:transparent;color:#ffedbe;border:1px solid #f3c479}
+#hint,#spelling{font:14px/1.45 system-ui;overflow-wrap:anywhere}
 #openLink{display:flex;align-items:center;justify-content:center;text-decoration:none}
 #openLink::after{content:"";width:.76em;height:.76em;margin-left:.44em;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,86% 85%,86% 24%,10% 100%,0 90%,76% 14%,15% 14%)}
 button:disabled,#openLink[aria-disabled=true]{opacity:.5;cursor:default}
-#bulk textarea,#shareLink{font:15px/1.4 system-ui;width:100%;resize:vertical;padding:10px;box-sizing:border-box}
 html[data-side=bride] #stage #blessing .scriptCover svg:first-child{width:17.95cqh}
 html[data-side=bride] #stage #blessing .scriptCover svg:last-child{width:19cqh}
 html[data-side=bride] #stage #names .signature:first-of-type:lang(en){height:16cqw}
@@ -903,9 +888,7 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 .builderHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #builder .builderHead{padding-right:34px;margin-bottom:15px}
 #builder .builderHead h2{margin:0;padding:0;font-size:clamp(22px,6vw,29px)}
-#builder[lang=hi] .builderHead h2,form[lang=hi] h1{font-family:Kashi,serif;line-height:1.4}
-form .builderHead small{letter-spacing:.12em;text-align:left}
-form[lang=hi] .builderHead small{font:500 14px system-ui;letter-spacing:0}
+#builder[lang=hi] .builderHead h2{font-family:Kashi,serif;line-height:1.4}
 #builderLang{display:flex;align-items:center;flex:none;gap:0;background:#590e22f2;border:1px solid #ffe4ae;color:#fff2ce;border-radius:30px;padding:2px;box-shadow:0 1px 6px #68141933}
 #builderLang button,#builder #builderLang button{display:grid;place-items:center;position:relative;min-width:30px;width:auto;height:27px;padding:0 6px;margin:0;border:0;border-radius:22px;font:600 10px/1 system-ui;cursor:pointer;background:transparent;color:inherit;box-shadow:none}
 #builderLang button[lang=hi],#builder #builderLang button[lang=hi]{font:500 11.2px/1 Kashi,system-ui;padding-top:2px}
@@ -920,6 +903,29 @@ form[lang=hi] .builderHead small{font:500 14px system-ui;letter-spacing:0}
 #stage #lang button:first-child:after{left:-8px}
 #stage #lang button:last-child:after{right:-8px}
 @media(max-height:520px) and (orientation:landscape){#stage #lang{scale:.49}#stage #lang button:after{inset:-24px 0}}
+#builder{background:radial-gradient(ellipse at top,#7a2033,#490e21 68%);color:#ffebbd;box-shadow:inset 0 0 0 5px #560f1d,inset 0 0 0 6px #d5aa63,0 14px 44px #16010a66;padding:clamp(18px,5vw,26px);overscroll-behavior:contain}
+#builder .builderHead{margin:0 0 12px;padding-right:31px}
+#builder .builderHead h2{font-size:clamp(19px,5.75vw,28px)}
+#builder .themes label{border-color:#bc885a;background:#400b1c}
+#builder .themes label:has(:checked){background:#ffe1a0;color:#50132b;border-color:#ffdf96}
+#builder .themes i{height:clamp(68px,10svh,100px)}
+#builder .themes input{accent-color:#8d243e}
+#builder .openingLanguage{margin-top:12px}
+#builder .openingLanguage input:checked+span{color:#50132b;background:#ffe1a0}
+#builder .openingLanguage span{min-height:37px}
+#builder .pair{border-top:1px solid #e8ba7666;margin-top:10px}
+#builder input:not([type=radio]):not([type=checkbox]){background:#fff4de;color:#50132b;border-color:#ffdca4;font:16px/1.35 system-ui;padding:9px;min-width:0}
+#builder input::placeholder,#builder #hindiName::placeholder{color:#775452;opacity:1}
+#builder label.inviteFamily{margin:0}
+#builder label.inviteFamily+label{margin-top:4px}
+#builder .tools{margin-top:16px}
+#builder .tools>*{min-height:44px;padding:9px 5px}
+#builder #copyLink{background:#ffe1a0;color:#50132b}
+#builder #shareWhatsApp{min-height:44px;margin-top:10px}
+#builder #hint,#builder #spelling{font:400 13px/1.42 system-ui;color:#ffe8c3;margin:6px 0 0}
+#builder #builderLang button:focus-visible,#builder .tools>*:focus-visible{outline:2px solid #fff4de;outline-offset:2px}
+@media(max-width:370px){#builder .pair{grid-template-columns:1fr;gap:0}#builder .pair label+label{margin-top:7px}}
+@media(max-width:360px){#builder .builderHead{gap:4px}#builder .builderHead h2{font-size:18px}#builder .themes{gap:6px}#builder .themes label{font-size:12px}}
 </style><div id="stage"><button id="prev" hidden><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div id="lang" role="group" aria-label="Language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="hi" aria-pressed="false">हिंदी</button></div>
 <div id="musicbar"><button type="button" id="sound" aria-label="Play music" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button></div>
 <div id="petals" class="fire" aria-hidden="true"></div>
@@ -1015,8 +1021,8 @@ form[lang=hi] .builderHead small{font:500 14px system-ui;letter-spacing:0}
 </section>
 </main><canvas id="fx" aria-hidden="true"></canvas><button id="replay" hidden type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></svg><span>Replay</span></button><button id="nudge"><span></span></button><nav id="meter"></nav></div>
 <dialog id="builder" aria-labelledby="builderTitle" lang="en">
-<div class="builderHead"><h2 id="builderTitle">Invitation settings</h2><div id="builderLang" role="group" aria-label="Builder language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="hi" aria-pressed="false">हिंदी</button></div></div>
-<button id="dismiss" aria-label="Close settings">×</button>
+<div class="builderHead"><h2 id="builderTitle">Invitation link builder</h2><div id="builderLang" role="group" aria-label="Builder language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="hi" aria-pressed="false">हिंदी</button></div></div>
+<button id="dismiss" aria-label="Close builder">×</button>
 <div role="radiogroup" aria-label="Invitation theme" class="themes">
 <label><i></i><input type="radio" name="theme" value="1">1 · Banaras</label>
 <label><i></i><input type="radio" name="theme" value="2">2 · Shiv–Parvati</label>
@@ -1036,35 +1042,15 @@ form[lang=hi] .builderHead small{font:500 14px system-ui;letter-spacing:0}
 </div>
 </fieldset>
 <p id="sideNames" aria-live="polite"></p>
-<details class="exports"><summary>Export settings</summary>
-<label>WhatsApp for exports (optional, +91 by default)<input id="phone" placeholder="10 digits or +country code and number" inputmode="tel" type="tel" maxlength="24" autocomplete="off"></label>
-<button id="saveConfig">Download config.js</button><button id="download">Export standalone HTML</button>
-<p id="exportHint">Replace config.js beside index.html and refresh to apply your settings. Leave the number blank to let guests choose a WhatsApp chat. Adding a number makes it public. The export includes both schedules, theme, opening language and WhatsApp setting.</p></details>
 <div class="pair">
 <label>Guest name<input id="englishName" maxlength="90" placeholder="Pawan Thakur" autocomplete="off"></label>
 <label>Hindi name<input id="hindiName" lang="hi" aria-describedby="spelling" maxlength="90" autocomplete="off"></label>
 </div><p id="spelling" aria-live="polite"></p>
 <label class="inviteFamily"><input id="inviteFamily" type="checkbox" checked>Invite with family</label>
-<label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or +country code and number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label><label id="baseLabel">Published invitation URL<input id="baseUrl" type="url" placeholder="https://…"></label>
-<label>Personalised link<textarea readonly id="shareLink" rows="3"></textarea></label>
+<label>WhatsApp for this link (optional, +91 by default)<input id="linkPhone" placeholder="10 digits or full number" type="tel" inputmode="tel" maxlength="24" autocomplete="off"></label>
 <div class="tools"><button type="button" id="copyLink">Copy link</button><a id="openLink" target="_blank" rel="noopener noreferrer" title="Open invitation in a new tab">Open link</a></div><button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
 <p id="hint" role="status"></p>
-<details id="bulk">
-<summary>Bulk invitations</summary>
-<p>Paste one guest per line, or choose a CSV or Excel (.xlsx) file. Use column A for names and column B for optional Hindi spellings.</p>
-<label>Guest list<textarea rows="4" id="guestList" placeholder="Pawan Thakur&#10;Krishna Thakur" autocomplete="off"></textarea></label>
-<label class="fileLabel">Import guest list<input type="file" accept=".csv,.xlsx,.txt,.tsv" id="sheet"></label>
-<p>All links use the side, language and RSVP number above. Your list stays on this device.</p>
-<button type="button" id="generate">Generate links</button>
-<p role="status" id="bulkStatus"></p>
-<div id="bulkActions" hidden>
-<button type="button" id="csv">Download CSV</button>
-<textarea id="bulkFallback" readonly hidden aria-label="Guest link"></textarea>
-<div id="rows"></div>
-</div>
-</details>
 </dialog>
-<button id="localAdmin" hidden>Invitation settings</button>
 <!-- Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org
 https://openfontlicense.org
@@ -1165,10 +1151,9 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="builder.js?v=21b5c64f"></script>
+<script src="builder.js?v=f644e078"></script>
 <script>
 
-const siteTemplate='<!doctype html>\n'+'<html lang="en"><head>'+document.head.innerHTML+'</head><body>'+document.body.innerHTML+'</body></html>';
 const config=window.WEDDING_CONFIG || JSON.parse(document.getElementById('config').textContent);
 if(!config.wedding){
  const splash=document.getElementById('lotus');
@@ -1378,8 +1363,6 @@ const params=opts;
 const activeTheme=['1','2'].includes(params.get('theme')) ? params.get('theme') : (config.theme===1?'1':'2');
 document.documentElement.dataset.theme=activeTheme;
 document.querySelector('input[name="theme"][value="'+activeTheme+'"]').checked=true;
-const chosenLanguage=()=>document.querySelector('input[name="lang"]:checked').value;
-const chosenTheme=()=>document.querySelector('input[name="theme"]:checked').value;
 function clean(value){
   return Array.from((value||'').normalize('NFC').replace(/[\u0000-\u001f\u007f\u202A-\u202E\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()).slice(0,90).join('');
 }
@@ -1554,16 +1537,16 @@ control.querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>{
  }
 }));
 const byId=id=>document.getElementById(id);
-const builder=byId('builder'),base=byId('baseUrl');
-let invitations;
+const builder=byId('builder');
+let builderReady=false;
 function openBuilder(){
  if(!['#admin','#personalize'].includes(location.hash)||builder.open)return;
- if(!invitations){
-  byId('linkPhone').value=waNumber(params.get('whatsapp'));byId('phone').value=config.whatsapp;
+ if(!builderReady){
+  byId('linkPhone').value=waNumber(params.get('whatsapp'));
   byId('englishName').value=guest||(!overrideHi?'Pawan Thakur':'');byId('hindiName').value=overrideHi;
   builder.querySelector('input[name="lang"][value="'+document.documentElement.lang+'"]').checked=true;
-  if(location.protocol!=='file:')base.value=location.origin+location.pathname;
-  invitations=mountInvites({root:builder,config,clean,hindiName,showHindiSuggestion,waNumber,params,defaultURL:location.href});
+  mountInvites({root:builder,config,clean,hindiName,showHindiSuggestion,waNumber,params});
+  builderReady=true;
  }
  builder.showModal();queueMicrotask(()=>{if(builder.open)suspendView()});
 }
@@ -1574,28 +1557,6 @@ builder.addEventListener('close',()=>{
  }
 });
 
-byId('localAdmin').onclick=()=>{location.hash='admin';openBuilder()};
-
-byId('download').onclick=async()=>{
- const phone=waNumber(byId('phone').value);
- if(!phone&&byId('phone').value.trim()){invitations.show(byId('exportHint'),'Enter 10 digits for India or a full international number.');byId('phone').focus();return}
- const newConfig=JSON.stringify(settings(phone)).replace(/</g,'\\u003c');
- const pack={};
- byId('download').disabled=true;
- try{
-  for(const path of Object.values(config.music||{})){
-   if(path)pack[path]=embeddedAudio[path]||encodeAudio(await getTrack(path));
-  }
- }catch{
-  invitations.show(byId('exportHint'),'Audio unavailable. Open the published page or the offline preview and try again.');
-  return;
- }finally{byId('download').disabled=false}
- const page=siteTemplate.replace(/<script src="builder\.js(?:\?v=[\w.-]+)?"><\/script>/,()=>'<script>'+mountInvites.toString()+'<\/script>').replace(/<!--offline-->[\s\S]*?<!--end-offline-->/,'').replace(/(<script id="audioPack" type="application\/json">)[^<]+/,(_,tag)=>tag+JSON.stringify(pack)).replace(/<script src="config\.js(?:\?v=[\w.-]+)?"><\/script>/,'').replace(/(<script id="config" type="application\/json">)[^<]+/,(_,tag)=>tag+newConfig);
- const objectURL=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}));
- const a=document.createElement('a');a.href=objectURL;a.download='index.html';document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(objectURL),30000);
- invitations.show(byId('exportHint'),'Exported index.html with theme '+chosenTheme()+'. It includes the invitation details and music.','शैली '+chosenTheme()+' में index.html डाउनलोड हो गई। इसमें निमंत्रण और संगीत शामिल हैं।');
-};
 window.addEventListener('hashchange',()=>{
  if(['#admin','#personalize'].includes(location.hash)){openBuilder();return}
  if((shortHash||/^#[ghltwsf]=/.test(location.hash))&&location.hash!==shortHash)location.reload();
@@ -1650,12 +1611,6 @@ function getTrack(path){
  }
  return storedAudio.get(path).then(bytes=>bytes.slice(0));
 }
-function encodeAudio(bytes){
- let raw='';const u=new Uint8Array(bytes);
- for(let i=0;i<u.length;i+=16384)raw+=String.fromCharCode(...u.subarray(i,i+16384));
- return btoa(raw);
-}
-
 function updateSound(){
  sound.setAttribute('aria-pressed',String(playing));
  sound.setAttribute('aria-label',playing?textFor('Mute music','संगीत बंद करें'):textFor('Play music','संगीत बजाएँ'));
@@ -3377,17 +3332,4 @@ paintHandle=requestAnimationFrame(paint);
 
 new MutationObserver(refreshContact).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 refreshContact();
-function settings(phone){
- return {...config,theme:Number(chosenTheme()),whatsapp:phone,language:chosenLanguage()};
-}
-byId('saveConfig').onclick=()=>{
- const phone=waNumber(byId('phone').value);
- if(!phone&&byId('phone').value.trim()){invitations.show(byId('exportHint'),'Enter 10 digits for India or a full international number.');byId('phone').focus();return}
- const source='// 1 = Banaras, 2 = Shiv–Parvati. 10-digit WhatsApp numbers default to +91.\nwindow.WEDDING_CONFIG = '+JSON.stringify(settings(phone),null,2)+';\n';
- const a=document.createElement('a');a.download='config.js';a.href=URL.createObjectURL(new Blob([source],{type:'text/javascript;charset=utf-8'}));document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(a.href),30000);
- invitations.show(byId('exportHint'),'Replace config.js in your local folder and refresh to apply the updated settings.');
-};
-
-
 </script></body></html>

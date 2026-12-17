@@ -4,14 +4,14 @@ Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest li
 
 ## Choose the sending family
 
-Both builders start with **Groom**. Switching to **Bride** changes the order of the names throughout the card and the WhatsApp message. Each name keeps its own family details.
+The link builder starts with **Groom**. Switching to **Bride** changes the order of the names throughout the card and the WhatsApp message. Each name keeps its own family details.
 
 | Invitation | Haldi | Mehndi |
 | --- | --- | --- |
 | [Yogesh weds Naina](https://its-yogesh-v.github.io/marriage/) | 23 April 2027 | 24 April 2027 |
 | [Naina weds Yogesh](https://its-yogesh-v.github.io/marriage/#s=b) | 24 April 2027 | 24 April 2027 |
 
-Choose **Groom** or **Bride** once for a single invitation or a batch. Each side uses its fixed schedule from `config.js`. Haldi appears first even when both events fall on 24 April. Older links with custom dates now follow the selected family’s schedule.
+Choose **Groom** or **Bride** for the invitation. Each side uses its fixed schedule from `config.js`. Haldi appears first even when both events fall on 24 April. Older links with custom dates now follow the selected family’s schedule.
 
 ## Guest links
 
@@ -23,29 +23,19 @@ https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur
 
 The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. The Hindi field shows the suggested spelling as you type. Type your own spelling to override it, or clear the field to restore the suggestion. The greeting, closing and WhatsApp reply use the same spelling.
 
-The **EN / हिंदी** switch at the top of each builder changes only the builder interface. Your browser remembers that preference separately. Choose **English** or **हिंदी** under **Opening language** to set the language guests see first. **Copy link** copies the personalised URL. **Open link** opens it in a new tab and keeps your entries in the builder. Guests can switch languages at any time. The selection also sets the default language for exported files.
+The **EN / हिंदी** switch at the top of the builder changes only the builder interface. Your browser remembers that preference separately. Choose **English** or **हिंदी** under **Opening language** to set the language guests see first. **Copy link** copies the personalised URL. **Open link** opens it in a new tab and keeps your entries in the builder. Guests can switch languages at any time.
 
 The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` stand for guest, Hindi spelling, language, theme and WhatsApp respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. Use `s=b` for the bride. [Pawan Thakur’s bride-side invitation in Hindi](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&l=hi&s=b) uses the bride’s dates. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
 
-The builder and [compact builder](https://its-yogesh-v.github.io/marriage/Preview.html) start with Pawan Thakur. The base invitation stays generic.
+The link builder starts with Pawan Thakur. The base invitation stays generic.
 
-Every invitation starts with the Ganesha greeting. **Invite with family** is checked by default in both builders. Leave the guest fields blank for “You and your family” or uncheck the box for “You”. The same choice applies to the closing, WhatsApp invitations and all links in the current batch. Names that already end in “and family” keep their original wording.
+Every invitation starts with the Ganesha greeting. **Invite with family** is checked by default in the builder. Leave the guest fields blank for “You and your family” or uncheck the box for “You”. The same choice applies to the closing, WhatsApp invitations and all links in the current batch. Names that already end in “and family” keep their original wording.
 
 For an individual invitation, use [Pawan Thakur alone](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&f=0) or [an unnamed invitation for one](https://its-yogesh-v.github.io/marriage/?family=0). The compact field is `f=0`.
 
-### WhatsApp and bulk invitations
+### WhatsApp invitations
 
 **Share on WhatsApp** prepares a personal message in the selected language. Choose a guest chat, review it and tap Send. The optional RSVP number controls where replies go. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
-
-Open **Bulk invitations** to paste one guest per line or import CSV, TSV, text or Excel (.xlsx, first sheet). Column A holds the English name and optional column B holds the Hindi spelling. A header of `Name,Hindi` is accepted. Use up to 2,000 guests and files under 5 MB.
-
-```csv
-Name,Hindi
-Pawan Thakur,पवन ठाकुर
-Krishna Thakur,कृष्ण ठाकुर
-```
-
-Choose **Generate links** after pasting. Each row has Copy and WhatsApp actions. **Download CSV** saves the names, links and invitation messages. Changing the family checkbox, side, language, theme or RSVP number clears the previous results. Generate them again to apply the changes. The guest list is processed locally. Keep the exported CSV private.
 
 ### Full query format
 
@@ -71,16 +61,16 @@ All query parameters are optional. Start with `?`, join fields with `&` and use 
 | `lang` | `en` or `hi` | Opening language. Otherwise the card uses the saved preference or the configured default. |
 | `side` | `groom` or `bride` | Name order and ceremony schedule. Defaults to groom. |
 | `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the Ganesha greeting. Defaults to the theme in `config.js`. |
-| `v` | Automatic | Deployment timestamp added by the builders. Older links still work. |
+| `v` | Automatic | Deployment timestamp added by the builder. Older links still work. |
 | `whatsapp` | `XXXXXXXXXX` | RSVP recipient for this link. Enter 10 digits for India (+91) or a full international number. |
 
 With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card includes family by default. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
 
-Both link builders, `whatsapp` query, `w` shortcut and `config.js` add **+91** to a local 10-digit number. A number that already includes 91 and the 10 local digits keeps its prefix. For another country, include the leading `+` (encoded as `%2B` in a URL).
+The builder, the `whatsapp` query, `w` shortcut and `config.js` add **+91** to a local 10-digit number. A number that already includes 91 and the 10 local digits keeps its prefix. For another country, include the leading `+` (encoded as `%2B` in a URL).
 
 The WhatsApp field overrides the configured number. The default is blank, so omitting it opens the chat picker. Blank or invalid values also open the picker. Guests tap Send in WhatsApp. Anyone with the link can see the name and any number in it.
 
-Press **A** or append `#admin` to open the link builder. The older `#personalize` shortcut also works. Put these shortcuts after any query parameters or open them on the base address.
+The old `Preview.html` bookmark redirects to the same builder. Press **A** or append `#admin` to open the link builder. The older `#personalize` shortcut also works. Put these shortcuts after any query parameters or open them on the base address.
 
 ## Invitation settings
 
@@ -112,14 +102,14 @@ scrollDuration controls wheel transitions in milliseconds, with a range of 1200�
 
 ## Getting the latest invitation
 
-The builders add a short release stamp before the guest details, for example `?v=t1abcd#g=Pawan+Thakur`. The invitation checks the publication date on opening, when the tab becomes visible again, on reconnecting and hourly while visible. It requests only the page headers, without guest details. A newer release opens in the same tab and keeps the original guest options. A failed check leaves the current invitation usable. Standalone copies opened offline stay on the exported version.
+The builder adds a short release stamp before the guest details, for example `?v=t1abcd#g=Pawan+Thakur`. The invitation checks the publication date on opening, when the tab becomes visible again, on reconnecting and hourly while visible. It requests only the page headers, without guest details. A newer release opens in the same tab and keeps the original guest options. A failed check leaves the current invitation usable.
 
-GitHub Pages supplies the timestamp automatically. When editing `config.js` or `builder.js`, also refresh its `?v=` reference in both HTML files. Use the first eight characters of `git hash-object <filename>`. In-app message thumbnails can refresh separately from the invitation.
+GitHub Pages supplies the timestamp automatically. When editing `config.js` or `builder.js`, also refresh its `?v=` reference in `index.html`. Use the first eight characters of `git hash-object <filename>`. In-app message thumbnails can refresh separately from the invitation.
 
 ## Audio and local testing
 
 The music settings in `config.js` assign an excerpt to each scene. The opening mantra plays on personalised links.
 
-For local testing, run `python3 -m http.server 8000` in the repository and open [the compact builder](http://localhost:8000/Preview.html). The HTTP server lets the invitation load its music. Use the standalone HTML export for an offline copy.
+For local testing, run `python3 -m http.server 8000` in the repository and open [the link builder](http://localhost:8000/#admin). The HTTP server lets the invitation load its music.
 
 GitHub Pages serves the root of `gh-pages`. Make edits on `main`, then fast-forward `gh-pages` to the reviewed commit to publish them. No local build step is required.
