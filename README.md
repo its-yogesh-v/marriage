@@ -27,9 +27,9 @@ The **EN / हिंदी** switch at the top of the builder changes only the b
 
 The builder uses short fields after `#`. The keys `g`, `h`, `l` and `t` stand for guest, Hindi spelling, language and theme respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. Use `s=b` for the bride. [Pawan Thakur’s bride-side invitation in Hindi](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&l=hi&s=b) uses the bride’s dates. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
 
-The link builder starts with Pawan Thakur. The base invitation stays generic.
+The guest name starts blank. Enter a name to personalise the invitation or leave it empty for a generic link.
 
-Every invitation starts with the Ganesha greeting. **Invite with family** is checked by default in the builder. Leave the guest fields blank for “You and your family” or uncheck the box for “You”. The same choice applies to the closing, WhatsApp invitations and all links in the current batch. Names that already end in “and family” keep their original wording.
+Every invitation starts with the Ganesha greeting. **Invite with family** is checked by default in the builder. Leave the guest fields blank for “You and your family” or uncheck the box for “You”. The same choice applies to the closing and WhatsApp invitations. Names that already end in “and family” keep their original wording.
 
 For an individual invitation, use [Pawan Thakur alone](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&f=0) or [an unnamed invitation for one](https://its-yogesh-v.github.io/marriage/?family=0). The compact field is `f=0`.
 

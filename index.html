@@ -918,6 +918,7 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 #builder #hint:empty{margin:0}
 #builder input:not([type=radio]):not([type=checkbox]){background:#fff4de;color:#50132b;border-color:#ffdca4;font:16px/1.35 system-ui;padding:9px;min-width:0}
 #builder input::placeholder{color:#775452;opacity:1}
+#builder #englishName::placeholder{font-size:clamp(12px,3.8vw,15px)}
 #builder label.inviteFamily{margin:0}
 #builder .tools{margin-top:16px}
 #builder .tools>*{min-height:44px;padding:9px 5px}
@@ -1051,7 +1052,7 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 </fieldset>
 <p id="sideNames" aria-live="polite"></p>
 <div class="guestFields">
-<label>Guest name<input id="englishName" maxlength="90" placeholder="Pawan Thakur" autocomplete="off"></label>
+<label>Guest name<input id="englishName" maxlength="90" placeholder="Enter a name to personalise the invite" autocomplete="off"></label>
 <details>
 <summary>Hindi spelling</summary>
 <input id="hindiName" lang="hi" aria-label="Hindi name" maxlength="90" autocomplete="off">
@@ -1161,7 +1162,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="builder.js?v=b3bc92e8"></script>
+<script src="builder.js?v=3a546612"></script>
 <script>
 
 const config=window.WEDDING_CONFIG || JSON.parse(document.getElementById('config').textContent);
@@ -1561,7 +1562,7 @@ function openBuilder(){
    window.addEventListener('online',()=>{if(location.hash==='#admin'||location.hash==='#personalize')location.reload()},{once:true});
    return;
   }
-  byId('englishName').value=guest||(!overrideHi?'Pawan Thakur':'');byId('hindiName').value=overrideHi;
+  byId('englishName').value=guest;byId('hindiName').value=overrideHi;
   builder.querySelector('input[name="lang"][value="'+document.documentElement.lang+'"]').checked=true;
   mountInvites({root:builder,config,clean,hindiName,params});
   builderReady=true;

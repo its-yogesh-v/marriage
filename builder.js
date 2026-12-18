@@ -15,6 +15,7 @@ function mountInvites({root,config,clean,hindiName,params}){
   'Groom':'वर पक्ष',
   'Bride':'वधू पक्ष',
   'Guest name':'अतिथि का नाम (अंग्रेज़ी)',
+  'Enter a name to personalise the invite':'निमंत्रण में नाम जोड़ने के लिए यहाँ लिखें',
   'Hindi spelling':'हिंदी में नाम',
   'Hindi name':'अतिथि का नाम (हिंदी)',
   'Invite with family':'परिवार सहित आमंत्रित करें',
