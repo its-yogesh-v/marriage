@@ -4,7 +4,7 @@
 window.WEDDING_CONFIG = {
   theme: 1,                  // 1 = Banaras, 2 = Shiv–Parvati
   language: "en",            // "en" or "hi" on a first visit
-  whatsapp: "",              // Blank opens the chat picker. Any number added here is public.
+  whatsapp: "918787070897",  // Public RSVP number for all invitations. Leave blank for the chat picker.
   groom: { en: "Yogesh", hi: "योगेश" },
   bride: { en: "Naina", hi: "नैना" },
   boatTilt: true,

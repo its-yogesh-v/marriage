@@ -1,4 +1,4 @@
-function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,params}){
+function mountInvites({root,config,clean,hindiName,showHindiSuggestion,params}){
  const el=id=>root.querySelector('#'+id);
  const choice=name=>root.querySelector('input[name="'+name+'"]:checked')?.value;
  let side=['b','bride'].includes(params.get('side'))?'bride':'groom';
@@ -14,21 +14,17 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   'Invitation from':'निमंत्रण किसकी ओर से है?',
   'Groom':'वर पक्ष',
   'Bride':'वधू पक्ष',
-  '10 digits or full number':'10 अंक या पूरा नंबर',
   'Guest name':'अतिथि का नाम (अंग्रेज़ी)',
   'Hindi name':'नाम (हिंदी)',
   'Invite with family':'परिवार सहित आमंत्रित करें',
-  'WhatsApp for this link (optional, +91 by default)':'इस लिंक के लिए WhatsApp नंबर (चाहें तो भरें, देश का कोड +91 है)',
   'Copy link':'लिंक कॉपी करें',
   'Open link':'लिंक खोलें',
   'Open invitation in a new tab':'निमंत्रण नए टैब में खोलें',
   'Share on WhatsApp':'WhatsApp पर भेजें',
   'Close builder':'बंद करें',
-  'Anyone with this link can see the guest name and RSVP number.':'जिसके पास यह लिंक है, वह अतिथि का नाम और पुष्टि के लिए दिया गया नंबर देख सकता है।',
   'Anyone with this link can see the guest name.':'जिसके पास यह लिंक है, वह अतिथि का नाम देख सकता है।',
   'Use Open link to open the invitation and copy its address.':'लिंक खोलें दबाएँ और खुले हुए निमंत्रण का पता कॉपी करें।',
   'Link copied.':'लिंक कॉपी हो गया।',
-  'Check the RSVP number or leave it blank.':'पुष्टि के लिए दिया गया नंबर जाँचें या खाली छोड़ें।',
  }));
  const ui=el('builderLang'),bindings=[],messages=new Map();
  let uiLang='en';
@@ -66,17 +62,16 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
  if(familyBox)familyBox.checked=params.get('family')!=='0';
  root.querySelector('[name=side][value='+side+']').checked=true;
  function selection(){
-  const lang=choice('lang'),hi=lang==='hi',phone=el('linkPhone').value.trim(),recipient=waNumber(phone);
+  const lang=choice('lang'),hi=lang==='hi';
   // Use the invitation directory without forwarding the builder's query or hash.
   const url=new URL(location.protocol==='file:'?'index.html':'./',location.href);
-  if(phone&&!recipient)throw Error('Check the RSVP number or leave it blank.');
   const names=(side==='bride'?[config.bride,config.groom]:[config.groom,config.bride]).map(n=>n[lang]||n.en);
   const theme=choice('theme')||String(config.theme);
   // Personal details stay in the fragment.
   const modified=Date.parse(document.lastModified);
   if(url.origin===location.origin&&/^https?:$/.test(url.protocol)&&Number.isFinite(modified))
    url.searchParams.set('v',Math.floor(modified/1000).toString(36));
-  return {lang,hi,recipient,url,names,theme,side,withFamily:familyBox?.checked??true};
+  return {lang,hi,url,names,theme,side,withFamily:familyBox?.checked??true};
  }
  function invite(en,override,s){
   const q=new URLSearchParams(),auto=hindiName(en),hi=override||auto;
@@ -86,7 +81,6 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   if(s.theme!==String(config.theme))q.set('t',s.theme);
   if(s.side==='bride')q.set('s','b');
   if(!s.withFamily)q.set('f','0');
-  if(s.recipient)q.set('w',s.recipient);
   const url=new URL(s.url);url.hash=q.toString();
   const name=s.hi?hi||en:en||hi;
   const when=new Intl.DateTimeFormat(s.hi?'hi-IN-u-nu-deva':'en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(config.wedding.date));
@@ -125,7 +119,7 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,waNumber,
   try{
    const s=selection();
    item=invite(en,hi,s);
-   show(status,s.recipient?'Anyone with this link can see the guest name and RSVP number.':'Anyone with this link can see the guest name.');
+   show(status,'Anyone with this link can see the guest name.');
   }catch(e){show(status,e.message)}
   const openLink=el('openLink');
   if(item){

@@ -25,7 +25,7 @@ The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hi
 
 The **EN / हिंदी** switch at the top of the builder changes only the builder interface. Your browser remembers that preference separately. Choose **English** or **हिंदी** under **Opening language** to set the language guests see first. **Copy link** copies the personalised URL. **Open link** opens it in a new tab and keeps your entries in the builder. Guests can switch languages at any time.
 
-The builder uses short fields after `#`. The keys `g`, `h`, `l`, `t` and `w` stand for guest, Hindi spelling, language, theme and WhatsApp respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. Use `s=b` for the bride. [Pawan Thakur’s bride-side invitation in Hindi](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&l=hi&s=b) uses the bride’s dates. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
+The builder uses short fields after `#`. The keys `g`, `h`, `l` and `t` stand for guest, Hindi spelling, language and theme respectively. For example, `#g=Pawan+Thakur&l=hi` opens in Hindi. Use `s=b` for the bride. [Pawan Thakur’s bride-side invitation in Hindi](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&l=hi&s=b) uses the bride’s dates. These fields stay out of the web server's request, but anyone with the link can read them. A shared cover image, wedding date and title are available to WhatsApp. Normal WhatsApp messages still display their link. When changing the date or names, update the preview tags in `index.html` and replace `invitation.jpg` too.
 
 The link builder starts with Pawan Thakur. The base invitation stays generic.
 
@@ -35,7 +35,7 @@ For an individual invitation, use [Pawan Thakur alone](https://its-yogesh-v.gith
 
 ### WhatsApp invitations
 
-**Share on WhatsApp** prepares a personal message in the selected language. Choose a guest chat, review it and tap Send. The optional RSVP number controls where replies go. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
+**Share on WhatsApp** prepares a personal message in the selected language. Choose a guest chat, review it and tap Send. The invitation’s WhatsApp button directs guest replies to the number in `config.js`. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
 
 ### Full query format
 
@@ -62,13 +62,12 @@ All query parameters are optional. Start with `?`, join fields with `&` and use 
 | `side` | `groom` or `bride` | Name order and ceremony schedule. Defaults to groom. |
 | `theme` | `1` or `2` | Opens with Banaras (1) or Shiv and Parvati (2) after the Ganesha greeting. Defaults to the theme in `config.js`. |
 | `v` | Automatic | Deployment timestamp added by the builder. Older links still work. |
-| `whatsapp` | `XXXXXXXXXX` | RSVP recipient for this link. Enter 10 digits for India (+91) or a full international number. |
 
 With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card includes family by default. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
 
-The builder, the `whatsapp` query, `w` shortcut and `config.js` add **+91** to a local 10-digit number. A number that already includes 91 and the 10 local digits keeps its prefix. For another country, include the leading `+` (encoded as `%2B` in a URL).
+Set `whatsapp` in `config.js` to change the RSVP recipient for all invitations. Use a 10-digit Indian number (the invitation adds +91), or a full international number with country code. A blank or invalid setting opens the WhatsApp chat picker. Guests review the message and tap Send.
 
-The WhatsApp field overrides the configured number. The default is blank, so omitting it opens the chat picker. Blank or invalid values also open the picker. Guests tap Send in WhatsApp. Anyone with the link can see the name and any number in it.
+The configured number is public in the site source and Git history. The builder omits it from guest links. Older `whatsapp` and `w` parameters are ignored, so existing invitations use the same recipient.
 
 The old `Preview.html` bookmark redirects to the same builder. Press **A** or append `#admin` to open the link builder. The older `#personalize` shortcut also works. Put these shortcuts after any query parameters or open them on the base address.
 
