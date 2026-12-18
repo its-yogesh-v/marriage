@@ -4,7 +4,7 @@ Open the [invitation](https://its-yogesh-v.github.io/marriage/) or the [guest li
 
 ## Choose the sending family
 
-The link builder starts with **Groom**. Switching to **Bride** changes the order of the names throughout the card and the WhatsApp message. Each name keeps its own family details.
+The link builder starts with **Groom**. Switching to **Bride** changes the order of the names throughout the card and the WhatsApp RSVP reply. Each name keeps its own family details.
 
 | Invitation | Haldi | Mehndi |
 | --- | --- | --- |
@@ -29,13 +29,13 @@ The builder uses short fields after `#`. The keys `g`, `h`, `l` and `t` stand fo
 
 The guest name starts blank. Enter a name to personalise the invitation or leave it empty for a generic link.
 
-Every invitation starts with the Ganesha greeting. **Invite with family** is checked by default in the builder. Leave the guest fields blank for “You and your family” or uncheck the box for “You”. The same choice applies to the closing and WhatsApp invitations. Names that already end in “and family” keep their original wording.
+Every invitation starts with the Ganesha greeting. **Invite with family** is checked by default in the builder. Leave the guest fields blank for “You and your family” or uncheck the box for “You”. The same choice applies to the closing. Names that already end in “and family” keep their original wording.
 
 For an individual invitation, use [Pawan Thakur alone](https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur&f=0) or [an unnamed invitation for one](https://its-yogesh-v.github.io/marriage/?family=0). The compact field is `f=0`.
 
 ### WhatsApp invitations
 
-**Share on WhatsApp** prepares a personal message in the selected language. Choose a guest chat, review it and tap Send. The invitation’s WhatsApp button directs guest replies to the number in `config.js`. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
+**Share on WhatsApp** shares only the URL from **Copy link**. Choose a guest chat, wait for the preview if available and tap Send. WhatsApp controls the preview and can display the URL alongside it. The invitation’s WhatsApp button directs guest replies to the number in `config.js`. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
 
 ### Full query format
 
