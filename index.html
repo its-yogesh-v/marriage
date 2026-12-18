@@ -169,7 +169,7 @@ label.inviteFamily #inviteFamily{display:inline-block;width:19px;height:19px;min
  },14000);
 })();
 </script>
-<script src="config.js?v=3b4a1266"></script>
+<script src="config.js?v=902571eb"></script>
 
 <style>
 @font-face{font-family:Cormorant;src:url(assets/cormorant.0c413a64f201.woff2) format('woff2');font-display:swap}
@@ -1595,7 +1595,7 @@ function refreshContact(){
  const lang=hi?'hi':'en', t=v=>local(v,lang);
  const fields={groom:t(config[lead]),bride:t(config[partner]),date:prettyDate(details.date,lang),city:t(details.city),venue:t(details.venue).replace(/\n/g,' '),time:t(details.time),guest:name?(hi?'यह संदेश '+name+' की ओर से है। ':'RSVP from '+name+'. '):''};
  const msg=t(words.rsvp).replace(/\{(\w+)\}/g,(_,k)=>fields[k]??'');
- const phone=waNumber(config.whatsapp);
+ const phone=waNumber(brideFirst ? config.brideWhatsapp : config.whatsapp);
  byId('rsvpHelp').hidden=!!phone;
  byId('rsvpHelp').textContent=textFor('For RSVP, choose our chat in WhatsApp and tap Send.','पुष्टि के लिए WhatsApp पर हमारी चैट चुनें और संदेश भेजें।');
  for(const el of document.querySelectorAll('.rsvp')){

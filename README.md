@@ -35,7 +35,7 @@ For an individual invitation, use [Pawan Thakur alone](https://its-yogesh-v.gith
 
 ### WhatsApp invitations
 
-**Share on WhatsApp** shares only the URL from **Copy link**. Choose a guest chat, wait for the preview if available and tap Send. WhatsApp controls the preview and can display the URL alongside it. The invitation’s WhatsApp button directs guest replies to the number in `config.js`. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
+**Share on WhatsApp** shares only the URL from **Copy link**. Choose a guest chat, wait for the preview if available and tap Send. WhatsApp controls the preview and can display the URL alongside it. The invitation’s WhatsApp button directs guest replies to the selected family’s number in `config.js`. WhatsApp may show the same public cover for either family. The personalised invitation opens in the selected order.
 
 ### Full query format
 
@@ -65,9 +65,9 @@ All query parameters are optional. Start with `?`, join fields with `&` and use 
 
 With only a Hindi spelling, the same name appears in English. Omit both names for the generic invitation. The card includes family by default. Older links can use `name` for `guest` and `guest_hi` for `guest_hindi`.
 
-Set `whatsapp` in `config.js` to change the RSVP recipient for all invitations. Use a 10-digit Indian number (the invitation adds +91), or a full international number with country code. A blank or invalid setting opens the WhatsApp chat picker. Guests review the message and tap Send.
+In `config.js`, set `whatsapp` for groom-side and default invitations and `brideWhatsapp` for bride-side invitations (`#s=b` or `?side=bride`). Use a 10-digit Indian number (the invitation adds +91), or a full international number with country code. A blank or invalid setting opens the WhatsApp chat picker. Guests review the message and tap Send.
 
-The configured number is public in the site source and Git history. The builder omits it from guest links. Older `whatsapp` and `w` parameters are ignored, so existing invitations use the same recipient.
+Both numbers are public in the site source and Git history. The builder omits them from guest links. Older `whatsapp` and `w` parameters are ignored, so existing invitations use the number for the selected family.
 
 The old `Preview.html` bookmark redirects to the same builder. Press **A** or append `#admin` to open the link builder. The older `#personalize` shortcut also works. Put these shortcuts after any query parameters or open them on the base address.
 
