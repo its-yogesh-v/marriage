@@ -21,7 +21,7 @@ Choose **Groom** or **Bride** for the invitation. Each side uses its fixed sched
 https://its-yogesh-v.github.io/marriage/#g=Pawan+Thakur
 ```
 
-The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. The Hindi field shows the suggested spelling as you type. Type your own spelling to override it, or clear the field to restore the suggestion. The greeting, closing and WhatsApp reply use the same spelling.
+The [link builder](https://its-yogesh-v.github.io/marriage/#admin) suggests a Hindi spelling on your device. Check it before sharing, as English spellings can be ambiguous. For example, Pawan Thakur becomes पवन ठाकुर. Expand **Hindi spelling** to see the automatic spelling or enter a correction. Closing the dropdown keeps your correction. Clearing it or editing the guest name restores automatic spelling. The greeting, closing and WhatsApp reply use the same spelling.
 
 The **EN / हिंदी** switch at the top of the builder changes only the builder interface. Your browser remembers that preference separately. Choose **English** or **हिंदी** under **Opening language** to set the language guests see first. **Copy link** copies the personalised URL. **Open link** opens it in a new tab and keeps your entries in the builder. Guests can switch languages at any time.
 

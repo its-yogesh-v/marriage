@@ -298,8 +298,6 @@ html[data-theme="1"] #blessing.long .guest{font-size:3.8cqw}
 .openingLanguage input:checked+span{background:#f8d9a6;color:#39152a;box-shadow:0 1px 4px #0003}
 .openingLanguage input:focus-visible+span{outline:2px solid white;outline-offset:2px}
 @media(forced-colors:active){.openingLanguage input:checked+span{border:2px solid Highlight}}
-#builder .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#builder .pair label{min-width:0}
 #builder button,#builder #openLink{font-size:14px}
 #builder #dismiss{font-size:26px}
 #builder p{font-size:14px;line-height:1.3;margin:9px 0}
@@ -365,7 +363,6 @@ html::-webkit-scrollbar{display:none}
  html[data-theme="1"] #blessing.long h1:lang(hi){font-size:9.3cqw}
  #venue .copy{top:12.1%;height:30.8%}
 }
-#builder .pair{gap:7px}
 #venue .contact .action{padding-inline:3.3cqw}
 #venue .contact .action:lang(hi){padding-inline:3.75cqw}
 
@@ -736,8 +733,6 @@ main{width:100%;height:100%;box-shadow:none}
 #stage #names .signature span.handType svg.runethia{position:static;width:100%;max-height:none}
 #stage #names .signature span.handType{line-height:0}
 #stage #names .pairing p:lang(en){margin:1.85cqw 0 1.6cqw}
-#builder #spelling{margin:.5rem 0 1rem;font:500 15px/1.6 system-ui;color:#f0ddc5;overflow-wrap:anywhere}
-#builder #hindiName::placeholder{color:#ffe2a7;opacity:1}
 /* Position each hand at its own monogram, keeping the artwork proportional. */
 #stage #mehndi .palms{position:absolute;inset:0;pointer-events:none;z-index:1}
 #mehndi .palms i{
@@ -843,7 +838,7 @@ main{width:100%;height:100%;box-shadow:none}
 
 #builder #sideNames,#sideNames{margin:8px 0 12px;font:italic 17px Georgia,serif;color:#ffe6ad;text-align:center}
 #shareWhatsApp{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;background:#165846;color:#fff9db;border:1px solid #8eae87;padding:12px 5px}
-#hint,#spelling{font:14px/1.45 system-ui;overflow-wrap:anywhere}
+#hint{font:14px/1.45 system-ui;overflow-wrap:anywhere}
 #openLink{display:flex;align-items:center;justify-content:center;text-decoration:none}
 #openLink::after{content:"";width:.76em;height:.76em;margin-left:.44em;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,86% 85%,86% 24%,10% 100%,0 90%,76% 14%,15% 14%)}
 button:disabled,#openLink[aria-disabled=true]{opacity:.5;cursor:default}
@@ -914,18 +909,22 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 #builder .openingLanguage{margin-top:12px}
 #builder .openingLanguage input:checked+span{color:#50132b;background:#ffe1a0}
 #builder .openingLanguage span{min-height:37px}
-#builder .pair{border-top:1px solid #e8ba7666;margin-top:10px}
+#builder .guestFields{border-top:1px solid #e8ba7666;margin-top:10px;text-align:left}
+#builder .guestFields summary{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;list-style:none;font:500 14px/1.4 system-ui;color:#ffe1a0}
+#builder .guestFields summary::-webkit-details-marker{display:none}
+#builder .guestFields summary:before{content:"";width:7px;height:7px;transform:rotate(-45deg);border:solid currentColor;border-width:0 2px 2px 0;margin-left:4px}
+#builder .guestFields details[open] summary:before{transform:rotate(45deg)}
+#builder .guestFields summary:focus-visible{outline:2px solid #ffe1a0;outline-offset:1px}
+#builder #hint:empty{margin:0}
 #builder input:not([type=radio]):not([type=checkbox]){background:#fff4de;color:#50132b;border-color:#ffdca4;font:16px/1.35 system-ui;padding:9px;min-width:0}
-#builder input::placeholder,#builder #hindiName::placeholder{color:#775452;opacity:1}
+#builder input::placeholder{color:#775452;opacity:1}
 #builder label.inviteFamily{margin:0}
-#builder label.inviteFamily+label{margin-top:4px}
 #builder .tools{margin-top:16px}
 #builder .tools>*{min-height:44px;padding:9px 5px}
 #builder #copyLink{background:#ffe1a0;color:#50132b}
 #builder #shareWhatsApp{min-height:44px;margin-top:10px}
-#builder #hint,#builder #spelling{font:400 13px/1.42 system-ui;color:#ffe8c3;margin:6px 0 0}
+#builder #hint{font:400 13px/1.42 system-ui;color:#ffe8c3;margin:6px 0 0}
 #builder #builderLang button:focus-visible,#builder .tools>*:focus-visible{outline:2px solid #fff4de;outline-offset:2px}
-@media(max-width:370px){#builder .pair{grid-template-columns:1fr;gap:0}#builder .pair label+label{margin-top:7px}}
 @media(max-width:360px){#builder .builderHead{gap:4px}#builder .builderHead h2{font-size:18px}#builder .themes{gap:6px}#builder .themes label{font-size:12px}}
 /* Keep the invitation visible during a delayed transition. */
 #waitingLight{position:absolute;bottom:6%;left:50%;z-index:8;pointer-events:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -1051,10 +1050,13 @@ html[data-side=bride] #stage #names .signature:last-of-type span{color:#92611a}
 </div>
 </fieldset>
 <p id="sideNames" aria-live="polite"></p>
-<div class="pair">
+<div class="guestFields">
 <label>Guest name<input id="englishName" maxlength="90" placeholder="Pawan Thakur" autocomplete="off"></label>
-<label>Hindi name<input id="hindiName" lang="hi" aria-describedby="spelling" maxlength="90" autocomplete="off"></label>
-</div><p id="spelling" aria-live="polite"></p>
+<details>
+<summary>Hindi spelling</summary>
+<input id="hindiName" lang="hi" aria-label="Hindi name" maxlength="90" autocomplete="off">
+</details>
+</div>
 <label class="inviteFamily"><input id="inviteFamily" type="checkbox" checked>Invite with family</label>
 <div class="tools"><button type="button" id="copyLink">Copy link</button><a id="openLink" target="_blank" rel="noopener noreferrer" title="Open invitation in a new tab">Open link</a></div><button type="button" id="shareWhatsApp"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.4 17A9.3 9.3 0 1 1 8 20.4L3 21.6Z"/><path d="M8 7c-1 1-1 3 1.5 6s5.1 4.1 7.2 2l-2.6-2-1.5.7a8 8 0 0 1-3-3L10 9Z"/></svg>Share on WhatsApp</button>
 <p id="hint" role="status"></p>
@@ -1159,7 +1161,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
-<script src="builder.js?v=7a4a4171"></script>
+<script src="builder.js?v=b3bc92e8"></script>
 <script>
 
 const config=window.WEDDING_CONFIG || JSON.parse(document.getElementById('config').textContent);
@@ -1419,16 +1421,6 @@ agarwal,agrawal,aggarwal:अग्रवाल arora:अरोड़ा banerjee
  return text=>text.replace(/[A-Za-z]+/g,word).replace(/\s*&\s*/g,' एवं ').trim();
 })();
 
-function showHindiSuggestion(english,input,help,show){
- const suggestion=hindiName(clean(english)),typed=clean(input.value);
- input.placeholder=suggestion||'हिंदी नाम';
- if(typed&&suggestion)show(help,'Clear this field to use '+suggestion+'.','“'+suggestion+'” रखने के लिए यह फ़ील्ड खाली करें।');
- else if(typed)show(help,'This name will appear in both languages.','यही नाम दोनों भाषाओं में दिखेगा।');
- else if(suggestion)show(help,'Type here to override the suggested Hindi name.','सुझाया गया हिंदी नाम बदलने के लिए यहाँ लिखें।');
- else show(help,'Enter an English name for a suggestion or type a Hindi name here.','हिंदी नाम का सुझाव पाने के लिए अंग्रेज़ी में नाम भरें या यहाँ हिंदी में लिखें।');
- return suggestion;
-}
-
 const hasGuest=['guest','name','guest_hindi','guest_hi'].some(k=>params.has(k));
 const guest=clean(params.get('guest')) || clean(params.get('name')) || (hasGuest?'':clean(config.guest?.en));
 const overrideHi=clean(params.get('guest_hindi'))||clean(params.get('guest_hi')) || (hasGuest?'':clean(config.guest?.hi));
@@ -1571,7 +1563,7 @@ function openBuilder(){
   }
   byId('englishName').value=guest||(!overrideHi?'Pawan Thakur':'');byId('hindiName').value=overrideHi;
   builder.querySelector('input[name="lang"][value="'+document.documentElement.lang+'"]').checked=true;
-  mountInvites({root:builder,config,clean,hindiName,showHindiSuggestion,params});
+  mountInvites({root:builder,config,clean,hindiName,params});
   builderReady=true;
  }
  builder.showModal();queueMicrotask(()=>{if(builder.open)suspendView()});

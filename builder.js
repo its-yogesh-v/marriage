@@ -1,4 +1,4 @@
-function mountInvites({root,config,clean,hindiName,showHindiSuggestion,params}){
+function mountInvites({root,config,clean,hindiName,params}){
  const el=id=>root.querySelector('#'+id);
  const choice=name=>root.querySelector('input[name="'+name+'"]:checked')?.value;
  let side=['b','bride'].includes(params.get('side'))?'bride':'groom';
@@ -15,14 +15,14 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,params}){
   'Groom':'वर पक्ष',
   'Bride':'वधू पक्ष',
   'Guest name':'अतिथि का नाम (अंग्रेज़ी)',
-  'Hindi name':'नाम (हिंदी)',
+  'Hindi spelling':'हिंदी में नाम',
+  'Hindi name':'अतिथि का नाम (हिंदी)',
   'Invite with family':'परिवार सहित आमंत्रित करें',
   'Copy link':'लिंक कॉपी करें',
   'Open link':'लिंक खोलें',
   'Open invitation in a new tab':'निमंत्रण नए टैब में खोलें',
   'Share on WhatsApp':'WhatsApp पर भेजें',
   'Close builder':'बंद करें',
-  'Anyone with this link can see the guest name.':'जिसके पास यह लिंक है, वह अतिथि का नाम देख सकता है।',
   'Use Open link to open the invitation and copy its address.':'लिंक खोलें दबाएँ और खुले हुए निमंत्रण का पता कॉपी करें।',
   'Link copied.':'लिंक कॉपी हो गया।',
  }));
@@ -112,14 +112,14 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,params}){
  }
  function update(){
   const en=clean(el('englishName').value),hi=clean(el('hindiName').value);
-  showHindiSuggestion(en,el('hindiName'),el('spelling'),show);
+  el('hindiName').placeholder=hindiName(en)||'हिंदी नाम';
   const lang=choice('lang'),names=side==='bride'?[config.bride,config.groom]:[config.groom,config.bride];
   el('sideNames').textContent=names.map(n=>n[lang]).join(lang==='hi'?' संग ':' weds ');
   let item;
   try{
    const s=selection();
    item=invite(en,hi,s);
-   show(status,'Anyone with this link can see the guest name.');
+   show(status,'');
   }catch(e){show(status,e.message)}
   const openLink=el('openLink');
   if(item){
@@ -133,6 +133,8 @@ function mountInvites({root,config,clean,hindiName,showHindiSuggestion,params}){
   return item;
  }
  root.addEventListener('input',e=>{
+  // A collapsed correction must never carry over to the next guest.
+  if(e.target===el('englishName'))el('hindiName').value='';
   if(e.target.name==='side')side=choice('side');
   update();
  });
