@@ -1604,27 +1604,31 @@ function refreshContact(){
  }
  updateSound();
 }
-const sketches={
- shiv:[.48,[0,null,null,7,9,null,7,null,4,null,2,4,0,null,null,null,-5,null,0,null,2,4,7,null,4,null,2,null,0,null,null,null]],
- banaras:[.35,[0,null,2,4,7,null,9,7,4,null,2,null,0,null,-3,null,2,4,7,null,9,12,9,null,7,4,2,null,4,null,2,null]],
- festivities:[.245,[7,9,7,4,7,9,12,null,12,14,12,9,7,4,2,null,4,7,4,2,4,7,9,7,4,null,2,4,0,null,0,null]],
- venue:[.41,[0,4,7,null,9,null,12,null,11,9,7,null,4,null,null,null,2,4,7,9,12,null,14,null,12,9,7,null,4,2,0,null]]
-};
 let audio=null,playing=false,decided=false,activeVoice=null,selected=firstPage,revision=0;
 const buffers=new Map();
 const embeddedAudio=window.OFFLINE_AUDIO||JSON.parse(byId('audioPack').textContent);
 const storedAudio=new Map();
+// Keep the old per-scene configuration available to cached invitations.
+// This player selects one continuous recording per chapter.
+function chapterMusic(key){
+ switch(key){
+  case 'ganesha':return 'audio/ganesha-instrumental.mp3';
+  case 'banaras':case 'shiv':case 'names':case 'story':return 'audio/tum-tak-story.mp3';
+  case 'haldi':case 'mehndi':case 'venue':case 'closing':return 'audio/kudmayi-celebration.mp3';
+ }
+}
 const musicVersions={
- "audio/ganesha.mp3": "432b81d8642c",
- "audio/kesariya.mp3": "01a877a909cb",
- "audio/kudmayi.mp3": "f6cdafd03713",
- "audio/mehendi.mp3": "9d52e4062dc1",
- "audio/navrai.mp3": "e8fb536cba39",
- "audio/nazm.mp3": "ff2aefa081b2",
- "audio/shubh.mp3": "d7ffcc9ecbdc",
- "audio/sundar-hain-shiv.mp3": "e50d4a9bdc4f",
- "audio/tum-tak.mp3": "212d8aea32e8"
+ "audio/ganesha-instrumental.mp3": "5c141d737e1f",
+ "audio/kudmayi-celebration.mp3": "d08c4257f07e",
+ "audio/tum-tak-story.mp3": "733024a3c937"
 };
+function nextMusic(){
+ const current=chapterMusic(scenes[selected]);
+ for(let i=selected+1;i<scenes.length;i++){
+  const path=chapterMusic(scenes[i]);
+  if(path&&path!==current)return path;
+ }
+}
 function getTrack(path){
  if(embeddedAudio[path]){
   const raw=atob(embeddedAudio[path]);
@@ -1647,35 +1651,6 @@ function updateSound(){
  sound.setAttribute('aria-pressed',String(playing));
  sound.setAttribute('aria-label',playing?textFor('Mute music','संगीत बंद करें'):textFor('Play music','संगीत बजाएँ'));
 }
-function sketch(voice,key){
- const [step,melody]=sketches[key]||sketches.festivities;
- let beat=0,at=audio.currentTime+.06;
- function note(f,t,d,v,b=1,attack=.02){
-  const src=audio.createOscillator(),env=audio.createGain();
-  src.frequency.setValueAtTime(f,t);src.frequency.exponentialRampToValueAtTime(f*b,t+.09);
-  env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(v,t+attack);
-  env.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(env);env.connect(voice.node);src.start(t);src.stop(t+d+.04);
- }
- if(key==='shiv')for(const f of [587.33,880,1174.66,1762])note(f,at+.06,3.6,.08);
- function loop(){
-  if(at<audio.currentTime)at=audio.currentTime+.03;
-  while(at<audio.currentTime+.4){
-   const n=melody[beat%melody.length],bass=[146.83,220,293.66,220][beat%4];
-   note(bass,at,1.18,.065);note(bass*2.005,at,.64,.02);
-   if(n!==null){
-    const f=293.66*Math.pow(2,n/12);
-    note(f*.983,at,1.08,.12,1.017,key==='festivities'?.015:.07);
-    note(f*2,at,.6,.023);note(f,at+.22,.71,.019);
-    if(key==='venue')note(f/2,at,1.85,.088,1.002,.12);
-   }
-   if(key!=='shiv'&&[0,3,6].includes(beat%8))note(152,at,.22,.14,.53,.008);
-   if(key==='festivities'&&beat%2)note(352,at,.115,.088,.84,.004);
-   beat++;at+=step;
-  }
-  voice.timer=setTimeout(loop,180);
- }
- loop();
-}
 // Use complementary sine and cosine ramps so the music holds its level through a dissolve.
 function volumeCurve(gain,start,seconds,level,incoming){
  for(let i=1;i<=12;i++){
@@ -1684,17 +1659,20 @@ function volumeCurve(gain,start,seconds,level,incoming){
   gain.linearRampToValueAtTime(level*value,start+seconds*u);
  }
 }
+function holdLevel(g,now){
+ const level=g.value;
+ if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);
+ else{g.cancelScheduledValues(now);g.setValueAtTime(level,now)}
+ return level;
+}
 function stopVoice(v,seconds){
  if(!v)return;
- clearTimeout(v.timer);clearTimeout(v.finish);
+ clearTimeout(v.finish);
  const now=audio.currentTime,g=v.node.gain;
- if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);
- else{const current=g.value;g.cancelScheduledValues(now);g.setValueAtTime(current,now)}
- volumeCurve(g,now,seconds,g.value,false);
- if(v.src)v.src.stop(now+seconds+.04);
- if(v.water)v.water.stop(now+seconds+.04);
- if(v.src&&audio.currentTime-v.started<v.src.buffer.duration)v.src.onended=()=>v.node.disconnect();
- else setTimeout(()=>v.node.disconnect(),(seconds+.1)*1000);
+ volumeCurve(g,now,seconds,holdLevel(g,now),false);
+ v.src.onended=()=>v.node.disconnect();
+ v.src.stop(now+seconds+.04);
+ v.water?.stop(now+seconds+.04);
 }
 async function loadFile(path){
  if(!path||!audio)return null;
@@ -1740,70 +1718,101 @@ function ambience(voice,key){
 }
 function sceneClock(key,fallback){
  if(playing&&activeVoice?.key===key&&activeVoice.src){
-  const elapsed=audio.currentTime-activeVoice.started;
+  const elapsed=audio.currentTime-activeVoice.sceneStarted;
   if(Math.abs(elapsed-fallback)<.4)return elapsed;
  }
  return fallback
 }
-// A failed track never silences the previous one. Only the current scene can take over.
-let musicRetry=0,missingSong=false;
+// A scene has its own visual clock, but only a new chapter starts a new source.
+const sceneLevels={ganesha:.69,banaras:.58,shiv:.60,names:.76,story:.53,haldi:.59,mehndi:.64,venue:.79,closing:.60};
+let musicRetry=0,missingSong=false,finishedMusic=false;
 function retryMusic(){
  if(playing&&missingSong&&!document.hidden&&!builder.open&&navigator.onLine!==false)switchScene();
 }
+function enterMusicScene(v,key,fade){
+ const now=audio.currentTime,g=v.node.gain,level=sceneLevels[key]??.68;
+ if(v.key===key)return;
+ if(v.water){
+  v.water.stop();v.water=null;
+ }
+ v.key=key;v.sceneStarted=now;
+ if(fade){
+  g.setValueAtTime(0,now);
+  volumeCurve(g,now,fade,level,true);
+ }else{
+  holdLevel(g,now);
+  g.linearRampToValueAtTime(level,now+1.15);
+ }
+ ambience(v,key);
+ if(key==='closing'){
+  // Finish the current phrase without restarting. Audio time pauses with the tab.
+  const duration=v.src.buffer.duration;
+  const remaining=duration-(now-v.started)%duration;
+  const end=now+Math.min(15,Math.max(remaining,1.5));
+  const fadeStart=Math.max(now+(fade||1.15),end-4);
+  if(fadeStart<end)g.setValueAtTime(level,fadeStart);
+  g.linearRampToValueAtTime(0,end);
+  function finish(){
+   if(activeVoice!==v||selected!==L)return;
+   const ms=(end-audio.currentTime)*1000;
+   if(ms>0){
+    v.finish=setTimeout(finish,Math.max(ms,200));
+    return;
+   }
+   v.src.stop();v.node.disconnect();
+   activeVoice=null;playing=false;finishedMusic=true;updateSound();
+  }
+  v.finish=setTimeout(finish,(end-now)*1000);
+ }
+}
+function leaveClosing(v){
+ // A swipe away from the last scene cancels its scheduled end.
+ const now=audio.currentTime,g=v.node.gain;
+ clearTimeout(v.finish);
+ holdLevel(g,now);
+ g.linearRampToValueAtTime(.62,now+.4);
+ v.key=null;
+}
 async function switchScene(attempt=0){
  clearTimeout(musicRetry);missingSong=false;
+ if(finishedMusic&&selected!==L){
+  finishedMusic=false;startSound();return;
+ }
  if(!playing)return;
- const id=++revision,key=scenes[selected],path=config.music?.[key];
- if(activeVoice?.key===key&&activeVoice.src&&key!=='closing')return;
- // The closing song normally plays once. Let it bridge a slow reverse swipe, too.
- if(activeVoice?.key==='closing'&&key!=='closing'){
-  clearTimeout(activeVoice.finish);
-  if(activeVoice.src)activeVoice.src.loop=true;
-  const gain=activeVoice.node.gain,now=audio.currentTime;
-  const level=gain.value;
-  gain.cancelScheduledValues(now);gain.setValueAtTime(level,now);
-  gain.linearRampToValueAtTime(activeVoice.src?.buffer ? .71 : .54,now+.3);
+ const id=++revision,key=scenes[selected],path=chapterMusic(key);
+ if(activeVoice?.key==='closing'&&key!=='closing')leaveClosing(activeVoice);
+ if(activeVoice&&activeVoice.path===path){
+  enterMusicScene(activeVoice,key,0);
+  return;
  }
  const buffer=path?await loadFile(path):null;
  if(!playing||revision!==id)return;
- if(path&&!buffer){
+ if(!buffer){
   missingSong=true;
   if(attempt<4&&navigator.onLine!==false){
    musicRetry=setTimeout(()=>{
     if(id===revision&&playing&&!document.hidden&&!builder.open)switchScene(attempt+1)
    },[1800,5000,12000,30000][attempt]);
   }
-  // Start the local instrumental only if there was no earlier track.
-  if(activeVoice)return;
+  return;
  }
  const seconds=activeVoice?Math.max(1,Math.min(3,Number(config.crossfade)||2.4)):.22;
  stopVoice(activeVoice,seconds);
- const now=audio.currentTime,voice={node:audio.createGain(),key,started:now};
- voice.node.connect(audio.destination);
- const gain=voice.node.gain,level=buffer ? .71 : .54;
- gain.setValueAtTime(0,now);
- volumeCurve(gain,now,seconds,level,true);
- if(buffer){
-  const src=audio.createBufferSource();src.buffer=buffer;src.loop=key!=='closing';src.connect(voice.node);src.start();voice.src=src;
- }else sketch(voice,key);
- ambience(voice,key);
- activeVoice=voice;
- if(key==='closing'&&!missingSong){
-  const end=Math.max(seconds+3,buffer?.duration||22);
-  gain.setValueAtTime(level,now+end-3);
-  gain.linearRampToValueAtTime(0,now+end);
-  voice.finish=setTimeout(()=>{if(voice===activeVoice&&selected===L)silence()},end*1000);
- }
- const next=config.music?.[scenes[selected+1]];
- if(next&&!missingSong&&!gentleNetwork()){
+ const src=audio.createBufferSource(),node=audio.createGain();
+ const voice={node,src,path,started:audio.currentTime};
+ src.buffer=buffer;src.loop=true;src.connect(node);node.connect(audio.destination);
+ src.start();activeVoice=voice;
+ enterMusicScene(voice,key,seconds);
+ const next=nextMusic();
+ if(next&&!gentleNetwork()){
   if(economical)getTrack(next).catch(()=>{});
   else loadFile(next);
  }
- // Decoded stereo clips take much more memory than the compressed tracks.
  for(const cached of buffers.keys())if(cached!==path&&cached!==next)buffers.delete(cached);
 }
 function silence(){
- clearTimeout(musicRetry);missingSong=false;playing=false;revision++;stopVoice(activeVoice,.12);activeVoice=null;updateSound();
+ clearTimeout(musicRetry);missingSong=false;finishedMusic=false;playing=false;revision++;
+ stopVoice(activeVoice,.12);activeVoice=null;updateSound();
 }
 function startSound(){
  if(document.hidden||builder.open||pausedAt)return;
@@ -1815,7 +1824,7 @@ function startSound(){
   const begin=()=>{
    if(audio.state!=='running'||playing||document.hidden||builder.open||pausedAt)return;
    if(parent!==window&&window.name.startsWith('review-'))parent.postMessage('playing','*');
-   decided=true;playing=true;updateSound();switchScene()
+   finishedMusic=false;decided=true;playing=true;updateSound();switchScene()
   };
   if(audio.state==='running')begin();
   else{
@@ -3517,7 +3526,7 @@ function recoverDownloads(){
  if(!revealed)return;
  retryMusic();
  if(playing&&!missingSong&&!gentleNetwork()){
-  const upcoming=config.music?.[scenes[selected+1]];
+  const upcoming=nextMusic();
   if(upcoming)getTrack(upcoming).catch(()=>{});
  }
  if(pendingScene)retryPending();
@@ -3571,7 +3580,7 @@ async function reveal(){
  // Allow a full paint of the greeting before competing for the connection.
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   nextArt(selected);
-  const path=config.music?.[scenes[selected]];
+  const path=chapterMusic(scenes[selected]);
   if(path&&!builder.open&&!document.hidden&&!decided&&!gentleNetwork())getTrack(path).catch(()=>{});
  }));
 }
